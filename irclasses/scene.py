@@ -1,0 +1,14 @@
+from dataclasses import dataclass
+from irclasses.entities import Player
+import arcade
+
+
+@dataclass
+class Scene:
+    player: Player
+    player_list: arcade.SpriteList
+    generator: arcade.SpriteList
+    guns: arcade.SpriteList
+    enemys: arcade.SpriteList
+    walls: arcade.SpriteList
+    sprites: arcade.SpriteList

@@ -1,0 +1,21 @@
+"""Движок игры, мост между drawing и game_logic"""
+from modules import drawing as Drawing
+from modules import game_logic as GameLogic
+from irclasses.scene import *
+import arcade
+
+scene: Scene
+
+
+def init():
+    GameLogic.init()
+    Drawing.init(GameLogic.update, GameLogic.on_key_press, GameLogic.on_key_release)
+
+
+def set_scene(_scene: Scene):
+    Drawing.set_scene(_scene)
+    GameLogic.set_scene(_scene)
+
+
+def start():
+    arcade.run()

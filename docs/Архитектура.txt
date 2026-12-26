@@ -1,0 +1,46 @@
+# Общее
+Игра на arcade
+По итогу соберём в .exe
+сейвы, настройки и результаты будем хранить в json
+
+# Всего 3 модуля
+draving.py # модуль отрисовки
+game_logic.py # игровая логика
+engine.py # Мост между draving.py и game_logic.py
+Модули будут располагаться в папке "modules"
+
+# О Классах
+Scene - игровая сцена, хранит в себе список сущностей и сам уровень, без игровой логики.
+Entity, наследники Player, Enemy, Boss и тд. Виды врагов. Сам Entity наследуется от спрайта.
+отличаются параметрами и поведением.
+Классы будем хранить в папке "classes", чтобы не захламлять модули.
+
+Экраны: StartView, GameView, PauseView, FinalView.
+
+Оружие: базовый Weapon, наследники Pistol, Shotgun, Rifle; отдельный класс 
+Bullet.
+
+# Структура папок
+
+Корневая папка игры/
+game.py
+requirements.txt
+assets/
+    images/
+    sounds/
+    music/
+    levels/
+modules/
+    engine.py # мост между game_logic и drawing
+    game_logic.py # Игровая логика
+    drawing.py # Отрисовка
+    storage.py # Сейвы и настройки, если будут
+classes/
+    scene.py
+    entity.py
+    player.py
+    enemy.py
+    boss.py
+    weapon.py
+    bullet.py
+    generator.py
