@@ -43,6 +43,7 @@ def draw(_scene: Scene, window: GameView):
         _scene.bullets.draw()
         _scene.enemys.draw()
         _scene.player_list.draw()
+        _scene.effects.draw()
 
 
 def set_scene(_scene: Scene):
