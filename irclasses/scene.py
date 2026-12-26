@@ -14,6 +14,7 @@ class Scene:
     enemys: arcade.SpriteList = arcade.SpriteList()
     walls: arcade.SpriteList = arcade.SpriteList()
     sprites: arcade.SpriteList = arcade.SpriteList()
+    effects: arcade.SpriteList = arcade.SpriteList()
     exits: arcade.SpriteList = arcade.SpriteList()
     _is_init: bool = False
 
@@ -25,6 +26,7 @@ class Scene:
         self.enemys = arcade.SpriteList()
         self.walls = arcade.SpriteList()
         self.sprites = arcade.SpriteList()
+        self.effects = arcade.SpriteList()
         self.exits = arcade.SpriteList()
 
     def from_json(self, path: str):
