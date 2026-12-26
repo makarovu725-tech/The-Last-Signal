@@ -4,7 +4,7 @@ import arcade
 
 
 @dataclass
-class GameScene:
+class Scene:
     player: Player
     player_list: arcade.SpriteList
     generator: arcade.SpriteList

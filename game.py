@@ -13,7 +13,7 @@ player_list = arcade.SpriteList()
 player_list.append(player)
 
 scene = Scene(player, player_list, arcade.SpriteList(), arcade.SpriteList(), arcade.SpriteList(),
-              arcade.SpriteList(), arcade.SpriteList())
+              arcade.SpriteList(), arcade.SpriteList(), arcade.SpriteList(), arcade.SpriteList())
 
 # Устанавливаем сцену
 Engine.set_scene(scene)
