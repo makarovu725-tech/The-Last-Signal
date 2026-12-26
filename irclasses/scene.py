@@ -17,23 +17,27 @@ class Scene:
     exits: arcade.SpriteList = arcade.SpriteList()
     _is_init: bool = False
 
+    def __post_init__(self):
+        self.player_list = arcade.SpriteList()
+        self.generator = arcade.SpriteList()
+        self.guns = arcade.SpriteList()
+        self.bullets = arcade.SpriteList()
+        self.enemys = arcade.SpriteList()
+        self.walls = arcade.SpriteList()
+        self.sprites = arcade.SpriteList()
+        self.exits = arcade.SpriteList()
+
     def from_json(self, path: str):
         with open(path, encoding='utf8') as f:
             d: dict = json.load(f)
+
+        # Игрок
         self.player = Player(d['player']['texture'], 1,
                              d['player']['pos'][0],
                              d['player']['pos'][1])
-        self.player_list = arcade.SpriteList()
         self.player_list.append(self.player)
 
-        generator = arcade.SpriteList()
-        guns = arcade.SpriteList()
-        bullets = arcade.SpriteList()
-        enemys = arcade.SpriteList()
-        walls = arcade.SpriteList()
-        sprites = arcade.SpriteList()
-        exits = arcade.SpriteList()
-
+        # Стандартные спрайты
         if 'sprites' in d.keys():
             for json_sprite in d['sprites']:
                 sprite = arcade.Sprite(json_sprite['texture'],
@@ -45,6 +49,7 @@ class Scene:
                     sprite.center_y += sprite.height / 2
                 self.sprites.append(sprite)
 
+        # Враги
         if 'enemys' in d.keys():
             for json_sprite in d['enemys']:
                 sprite = arcade.Sprite(json_sprite['texture'],
