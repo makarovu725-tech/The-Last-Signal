@@ -2,18 +2,22 @@ import arcade
 from irclasses.scene import *
 
 WINDOW = None
+WIDTH = 1920
+HEIGHT = 1080
 scene: Scene = None
+# UI_CAMERA = arcade.Camera2D()
 
 
 class GameView(arcade.Window):
-    def __init__(self, update_def, key_press_def, key_release_def, width = 1280, height = 720, title = "The Last"):
+    def __init__(self, update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last Signal"):
         super().__init__(width, height, title)
         self.update_def = update_def
         self.key_press_def = key_press_def
         self.key_release_def = key_release_def
 
     def on_draw(self):
-        draw(scene, self)
+        if scene:
+            draw(scene, self)
 
     def on_update(self, delta_time):
         self.update_def(delta_time)
@@ -25,25 +29,31 @@ class GameView(arcade.Window):
         self.key_release_def(self, symbol, modifiers)
 
 
-def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last"):
+def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last Signal"):
     """Инициализирует модуль отрисовки"""
     global WINDOW
+    global WIDTH
+    global HEIGHT
+    # global UI_CAMERA
+
     WINDOW = GameView(update_def, key_press_def, key_release_def, width, height, title)
+    WIDTH = width
+    HEIGHT = height
 
 
-def draw(_scene: Scene, window: GameView):
+def draw(game_scene: Scene, window: GameView):
     """Отрисовывает то, что в игре"""
     window.clear()
-    if scene:
-        _scene.sprites.draw()
-        _scene.walls.draw()
-        _scene.generator.draw()
-        _scene.guns.draw()
-        _scene.exits.draw()
-        _scene.bullets.draw()
-        _scene.enemys.draw()
-        _scene.player_list.draw()
-        _scene.effects.draw()
+    scene.camera.use()
+    game_scene.sprites.draw()
+    game_scene.walls.draw()
+    game_scene.generator.draw()
+    game_scene.guns.draw()
+    game_scene.exits.draw()
+    game_scene.bullets.draw()
+    game_scene.enemys.draw()
+    game_scene.player_list.draw()
+    game_scene.effects.draw()
 
 
 def set_scene(_scene: Scene):

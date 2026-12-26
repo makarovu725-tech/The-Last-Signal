@@ -17,5 +17,9 @@ def set_scene(_scene: Scene):
     GameLogic.set_scene(_scene)
 
 
+def get_screen_size() -> list[int, int]:
+    return Drawing.WIDTH, Drawing.HEIGHT
+
+
 def start():
     arcade.run()

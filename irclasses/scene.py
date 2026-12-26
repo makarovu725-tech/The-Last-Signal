@@ -7,6 +7,7 @@ import json
 @dataclass
 class Scene:
     player: Player = None
+    camera: arcade.Camera2D = None
     player_list: arcade.SpriteList = arcade.SpriteList()
     generator: arcade.SpriteList = arcade.SpriteList()
     guns: arcade.SpriteList = arcade.SpriteList()
@@ -17,17 +18,6 @@ class Scene:
     effects: arcade.SpriteList = arcade.SpriteList()
     exits: arcade.SpriteList = arcade.SpriteList()
     _is_init: bool = False
-
-    def __post_init__(self):
-        self.player_list = arcade.SpriteList()
-        self.generator = arcade.SpriteList()
-        self.guns = arcade.SpriteList()
-        self.bullets = arcade.SpriteList()
-        self.enemys = arcade.SpriteList()
-        self.walls = arcade.SpriteList()
-        self.sprites = arcade.SpriteList()
-        self.effects = arcade.SpriteList()
-        self.exits = arcade.SpriteList()
 
     def from_json(self, path: str):
         with open(path, encoding='utf8') as f:
@@ -60,8 +50,13 @@ class Scene:
                                        json_sprite['pos'][1])
                 self.enemys.append(sprite)
 
+    def setup(self, screen_size: list[int, int]):
+        self.camera = arcade.Camera2D()
+
     def init(self):
         if not self.player:
+            return
+        if not self.camera:
             return
         if not self.player_list:
             return
@@ -76,6 +71,8 @@ class Scene:
         if not self.walls:
             return
         if not self.sprites:
+            return
+        if not self.effects:
             return
         if not self.exits:
             return

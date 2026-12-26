@@ -11,6 +11,7 @@ Engine.init()
 scene = Scene()
 
 scene.from_json("assets/levels/level1.json")
+scene.setup()
 scene.init()
 
 # Устанавливаем сцену
