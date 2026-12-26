@@ -13,3 +13,4 @@ class Scene:
     enemys: arcade.SpriteList
     walls: arcade.SpriteList
     sprites: arcade.SpriteList
+    exits: arcade.SpriteList
