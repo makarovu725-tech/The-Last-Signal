@@ -50,7 +50,7 @@ class Scene:
                                        json_sprite['pos'][1])
                 self.enemys.append(sprite)
 
-    def setup(self, screen_size: list[int, int]):
+    def setup(self):
         self.camera = arcade.Camera2D()
 
     def init(self):
