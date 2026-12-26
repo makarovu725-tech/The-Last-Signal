@@ -9,6 +9,7 @@ class Scene:
     player_list: arcade.SpriteList
     generator: arcade.SpriteList
     guns: arcade.SpriteList
+    bullets: arcade.SpriteList
     enemys: arcade.SpriteList
     walls: arcade.SpriteList
     sprites: arcade.SpriteList
