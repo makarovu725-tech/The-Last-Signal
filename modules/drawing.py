@@ -5,7 +5,7 @@ WINDOW = None
 WIDTH = 1920
 HEIGHT = 1080
 scene: Scene = None
-# UI_CAMERA = arcade.Camera2D()
+UI_CAMERA = None
 
 
 class GameView(arcade.Window):
@@ -34,11 +34,12 @@ def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080
     global WINDOW
     global WIDTH
     global HEIGHT
-    # global UI_CAMERA
+    global UI_CAMERA
 
     WINDOW = GameView(update_def, key_press_def, key_release_def, width, height, title)
     WIDTH = width
     HEIGHT = height
+    UI_CAMERA = arcade.Camera2D()
 
 
 def draw(game_scene: Scene, window: GameView):
