@@ -1,5 +1,5 @@
 {
-    "player": {"texture": "", "pos": [100, 300]},
+    "player": {"texture": "assets/images/player/player.png", "pos": [100, 300]},
     "sprites": [
         {"texture": "assets/images/warehouse/bg.png", "pos": [0, 0], "scale": 1, "center": false}
     ],
