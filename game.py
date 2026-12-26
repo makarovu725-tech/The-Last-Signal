@@ -7,13 +7,11 @@ print("Последний сигнал 2026 - все права зищищены
 print("Инициализация движка...")
 Engine.init()
 
-# Создаём игрока и сцену
-player = Player(":resources:images/animated_characters/male_person/malePerson_idle.png", 1, 100, 100)
-player_list = arcade.SpriteList()
-player_list.append(player)
+# Создаём сцену из json файла
+scene = Scene()
 
-scene = Scene(player, player_list, arcade.SpriteList(), arcade.SpriteList(), arcade.SpriteList(),
-              arcade.SpriteList(), arcade.SpriteList(), arcade.SpriteList(), arcade.SpriteList())
+scene.from_json("assets/levels/level1.json")
+scene.init()
 
 # Устанавливаем сцену
 Engine.set_scene(scene)

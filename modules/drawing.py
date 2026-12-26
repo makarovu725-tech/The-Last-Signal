@@ -25,7 +25,7 @@ class GameView(arcade.Window):
         self.key_release_def(self, symbol, modifiers)
 
 
-def init(update_def, key_press_def, key_release_def, width = 1280, height = 720, title = "The Last"):
+def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last"):
     """Инициализирует модуль отрисовки"""
     global WINDOW
     WINDOW = GameView(update_def, key_press_def, key_release_def, width, height, title)
@@ -35,6 +35,13 @@ def draw(_scene: Scene, window: GameView):
     """Отрисовывает то, что в игре"""
     window.clear()
     if scene:
+        _scene.sprites.draw()
+        _scene.walls.draw()
+        _scene.generator.draw()
+        _scene.guns.draw()
+        _scene.exits.draw()
+        _scene.bullets.draw()
+        _scene.enemys.draw()
         _scene.player_list.draw()
 
 

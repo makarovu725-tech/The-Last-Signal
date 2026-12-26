@@ -1,0 +1,9 @@
+{
+    "player": {"texture": "", "pos": [100, 300]},
+    "sprites": [
+        {"texture": "assets/images/warehouse/bg.png", "pos": [0, 0], "scale": 1, "center": false}
+    ],
+    "enemys": [
+        {"texture": "assets/images/tiranides/low.png", "pos": [700, 400], "scale": 1}
+    ]
+}
