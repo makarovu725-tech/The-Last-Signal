@@ -9,6 +9,8 @@ from iris_editor import scene_selector as SceneSelector
 from iris_editor.scene_editor_window import *
 from iris_editor import scene_editor as SceneEditorModule
 
+from libs.signal import *
+
 import arcade
 import sys
 
@@ -32,6 +34,7 @@ def init() -> None:
     SCENE_EDITOR = SceneEditor(APP)
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)
     SCENE_EDITOR.sprite_action.triggered.connect(SceneEditorModule.add_sprite_to_scene)
+    SceneEditorModule.update.connect(SCENE_EDITOR.setup)
 
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
