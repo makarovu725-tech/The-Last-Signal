@@ -40,8 +40,15 @@ def init() -> None:
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)
     SCENE_EDITOR.sprite_action.triggered.connect(SceneEditorModule.add_sprite_to_scene)
     SceneEditorModule.update.connect(SCENE_EDITOR.setup)
+    SCENE_EDITOR.selected.connect(lambda arg: ObjectEditorWindow.setup(OBJECT_EDITOR, arg))
+    SCENE_EDITOR.selected.connect(lambda arg: ObjectEditor.set_obj(arg))
 
     OBJECT_EDITOR = ObjectEditorWindow(APP)
+    OBJECT_EDITOR.name.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.name.text(): ObjectEditor.set_name(arg))
+    OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.texture_entry.text(): ObjectEditor.change_texture(arg))
+    OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.pos_x.text(): ObjectEditor.change_x(float(arg)))
+    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.pos_y.text(): ObjectEditor.change_y(float(arg)))
+    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.scale.text(): ObjectEditor.change_scale(float(arg)))
 
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))

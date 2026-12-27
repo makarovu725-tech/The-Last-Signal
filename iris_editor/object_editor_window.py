@@ -12,6 +12,8 @@ class ObjectEditorWindow(QWidget):
         self.app = app
         self.setWindowTitle("Редактор Обектов")
 
+        self.obj: arcade.Sprite = None
+
         # Получаем список экранов
         screens = app.screens()
 
@@ -48,14 +50,8 @@ class ObjectEditorWindow(QWidget):
         self.scale.resize(400, self.scale.height())
         self.scale.move(0, 4 * 30)
 
-        # Центр
-        self.center = QComboBox(parent=self)
-        self.center.resize(400, self.center.height())
-        self.center.addItem("False", False)
-        self.center.addItem("True", True)
-        self.center.move(0, 5 * 30)
-
     def setup(self, obj: arcade.Sprite):
+        self.obj = obj
         if isinstance(obj, Entity):
             self.name.setText(obj.entity_name)
         self.pos_x.setText(str(obj.center_x))
