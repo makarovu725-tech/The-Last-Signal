@@ -20,13 +20,16 @@ class GameView(arcade.Window):
             draw(scene, self)
 
     def on_update(self, delta_time):
-        self.update_def(delta_time)
+        if self.update_def:
+            self.update_def(delta_time)
 
     def on_key_press(self, symbol, modifiers):
-        self.key_press_def(self, symbol, modifiers)
+        if self.key_press_def:
+            self.key_press_def(self, symbol, modifiers)
 
     def on_key_release(self, symbol, modifiers):
-        self.key_release_def(self, symbol, modifiers)
+        if self.key_release_def:
+            self.key_release_def(self, symbol, modifiers)
 
 
 def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last Signal"):

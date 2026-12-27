@@ -8,6 +8,7 @@ scene: Scene
 
 
 def init():
+    print("Iris Engine 2026 - Все права защищены")
     GameLogic.init()
     Drawing.init(GameLogic.update, GameLogic.on_key_press, GameLogic.on_key_release)
 
