@@ -1,0 +1,32 @@
+from irclasses.scene import Scene
+import arcade
+
+dragging_sprite = None
+scene: Scene = None
+
+
+def on_mouse_press(self, x, y, button, modifiers):
+    global dragging_sprite
+    if button == arcade.MOUSE_BUTTON_LEFT:
+        # проверяем попадание по пикселям; hit_box учитывает прозрачность PNG
+        hits = arcade.get_sprites_at_point((x, y), scene.sprites)
+        if hits:
+            dragging_sprite = hits[-1]
+
+
+def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
+    global dragging_sprite
+    if dragging_sprite:
+        dragging_sprite.center_x += dx
+        dragging_sprite.center_y += dy
+
+
+def on_mouse_release(self, x, y, button, modifiers):
+    global dragging_sprite
+    if dragging_sprite:
+        dragging_sprite = None
+
+
+def set_scene(_scene: Scene):
+    global scene
+    scene = _scene

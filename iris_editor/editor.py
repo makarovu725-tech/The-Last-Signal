@@ -13,6 +13,8 @@ from iris_editor import scene_editor as SceneEditorModule
 from iris_editor import object_editor as ObjectEditor
 from iris_editor.object_editor_window import *
 
+from iris_editor import editor_logic as EditorLogic
+
 from libs.signal import *
 
 import arcade
@@ -55,12 +57,13 @@ def init() -> None:
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
 
-    Drawing.init(None, None, None)
+    Drawing.init(None, None, None, EditorLogic.on_mouse_press,
+                 EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release)
     Drawing.closed.connect(APP.quit)
 
 
 def update():
-    Drawing.W
+    Drawing.update()
 
 
 def init_editor_ui(all) -> None:
@@ -89,4 +92,8 @@ def set_scene(_scene: Scene) -> None:
     Drawing.set_scene(_scene)
     SceneEditorModule.set_scene(_scene)
     SCENE_EDITOR.setup(_scene)
+    scene = _scene
+
+def set_scene(_scene: Scene):
+    global scene
     scene = _scene
