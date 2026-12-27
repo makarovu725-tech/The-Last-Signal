@@ -4,8 +4,8 @@ from irclasses.scene import *
 WINDOW = None
 WIDTH = 1920
 HEIGHT = 1080
-scene: Scene = None
 UI_CAMERA = None
+scene: Scene = None
 
 
 class GameView(arcade.Window):
@@ -51,9 +51,9 @@ def draw(game_scene: Scene, window: GameView):
     game_scene.generator.draw()
     game_scene.guns.draw()
     game_scene.exits.draw()
-    game_scene.bullets.draw()
     game_scene.enemys.draw()
     game_scene.player_list.draw()
+    game_scene.bullets.draw()
     game_scene.effects.draw()
 
 

@@ -1,5 +1,5 @@
 """Модуль, заускающий игру"""
-from modules import engine as Engine
+from engine import engine as Engine
 from irclasses.scene import *
 from irclasses.entities import *
 
