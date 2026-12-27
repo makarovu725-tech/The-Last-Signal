@@ -15,20 +15,29 @@ LEVEL_WINDOW = None
 scene: Scene
 
 
-def init():
+def init() -> None:
     global APP
     global LEVEL_WINDOW
+
     APP = QApplication(sys.argv)
+    
     LEVEL_WINDOW = LevelSelector(APP)
     LEVEL_WINDOW.setup(Scenes.get_scenes())
+    LEVEL_WINDOW.show()
+
     Drawing.init(None, None, None)
 
+def init_editor_ui(all) -> None:
+    global APP
+    sys.exit(APP.exec())
 
-def start():
+
+def start() -> None:
+    arcade.schedule(init_editor_ui, 3.0)
     arcade.run()
 
 
-def set_scene(_scene: Scene):
+def set_scene(_scene: Scene) -> None:
     global scene
     Drawing.set_scene(_scene)
     scene = _scene
