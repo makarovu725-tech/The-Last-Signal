@@ -1,6 +1,5 @@
 """Окно для выбора уровней"""
 from PyQt6.QtWidgets import QApplication, QWidget, QPushButton
-from PyQt6.QtCore import QSize
 import sys
 
 
@@ -8,7 +7,7 @@ class LevelSelector(QWidget):
     def __init__(self, app):
         super().__init__()
         self.app = app
-        self.setWindowTitle("Выбор уровней")
+        self.setWindowTitle("Проводник")
 
         # Получаем список экранов
         screens = app.screens()
@@ -17,7 +16,8 @@ class LevelSelector(QWidget):
         screen = screens[0]
         height = screen.size().height()
 
-        self.resize(400, height)
+        self.resize(400, height // 2)
+        self.move(0, height // 2)
 
         button = QPushButton("Выбрать папку с уровнями", parent=self)
         button.move(0, 0)

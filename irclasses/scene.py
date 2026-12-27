@@ -50,9 +50,6 @@ class Scene:
                                        json_sprite['scale'],
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
-                if not json_sprite['center']:
-                    sprite.center_x += sprite.width / 2
-                    sprite.center_y += sprite.height / 2
                 self.sprites.append(sprite)
 
         # Враги

@@ -20,10 +20,9 @@ class SceneEditor(QWidget):
         # Берём первый (обычно основной) экран
         screen = screens[0]
         height = screen.size().height()
-        width = screen.size().width()
 
-        self.resize(400, height)
-        self.move(width - 400, 0)
+        self.resize(400, height // 2)
+        self.move(0, 0)
 
         # Добавить в сцену что-то
         button = QToolButton(parent=self)

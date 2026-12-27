@@ -1,11 +1,13 @@
 import arcade
 from irclasses.scene import *
+from libs.signal import *
 
 WINDOW = None
 WIDTH = 1920
 HEIGHT = 1080
 UI_CAMERA = None
 scene: Scene = None
+closed = Signal()
 
 
 class GameView(arcade.Window):
@@ -30,6 +32,10 @@ class GameView(arcade.Window):
     def on_key_release(self, symbol, modifiers):
         if self.key_release_def:
             self.key_release_def(self, symbol, modifiers)
+
+    def on_close(self):
+        closed.emit()
+        super().on_close()
 
 
 def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last Signal"):
