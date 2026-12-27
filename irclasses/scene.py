@@ -2,7 +2,9 @@ from dataclasses import dataclass
 from irclasses.entities import Player
 import arcade
 import json
-
+#Константы
+WIDTH = 1920
+HEIGHT = 1080
 
 @dataclass
 class Scene:
@@ -49,6 +51,13 @@ class Scene:
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
                 self.enemys.append(sprite)
+                
+        # Пол
+        floor = arcade.Sprite("assets/images/warehouse/floor.png", 1)
+        floor.center_x = WIDTH / 2
+        floor.center_y = floor.height / 2
+        self.walls.append(floor)
+
 
     def setup(self):
         self.camera = arcade.Camera2D()

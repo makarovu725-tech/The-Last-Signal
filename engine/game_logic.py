@@ -1,8 +1,8 @@
 """Модуль, отвечающий за игровую логику"""
 import arcade
 from irclasses.scene import Scene
-GRAVITY = 50
-JUMP_SPEED = 250
+GRAVITY = 500
+JUMP_SPEED = 450
 PLAYER_SPEED = 800
 scene: Scene = None
 is_on_ground = True
@@ -22,6 +22,7 @@ def update(delta_time):
         print('Столкновение!')
         is_on_ground = True
         velocity_y = 0
+        scene.player.bottom = collisions[0].top
 
 
 def on_key_press(self, key, modifiers):
