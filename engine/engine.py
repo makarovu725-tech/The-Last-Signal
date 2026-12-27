@@ -1,6 +1,6 @@
 """Движок игры, мост между drawing и game_logic"""
-from modules import drawing as Drawing
-from modules import game_logic as GameLogic
+from engine import drawing as Drawing
+from engine import game_logic as GameLogic
 from irclasses.scene import *
 import arcade
 
