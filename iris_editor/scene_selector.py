@@ -18,6 +18,5 @@ def get_scene(level_name: str) -> Scene:
     return scene
 
 
-def save_scene(level_name: str, scene: dict) -> None:
-    with open(levels_folder + level_name, encoding='utf8', mode='w') as f:
-        json.dump(scene, f, ensure_ascii=False)
+def save_scene(level_name: str, scene: Scene) -> None:
+    scene.to_json(levels_folder + level_name)

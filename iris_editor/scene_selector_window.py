@@ -2,7 +2,6 @@
 from PyQt6.QtWidgets import QApplication, QWidget, QPushButton
 from PyQt6.QtCore import QSize
 import sys
-import os
 
 
 class LevelSelector(QWidget):

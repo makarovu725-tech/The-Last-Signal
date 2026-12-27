@@ -61,6 +61,9 @@ class Scene:
                                        json_sprite['pos'][1])
                 self.enemys.append(sprite)
 
+    def to_json(file_path: str):
+        pass
+
     def setup(self):
         self.camera = arcade.Camera2D()
         if self.player and len(self.player_list) == 0:

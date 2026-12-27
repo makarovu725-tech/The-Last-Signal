@@ -3,8 +3,8 @@ from PyQt6.QtWidgets import QApplication
 from engine import drawing as Drawing
 from irclasses.scene import *
 
-from iris_editor.scenes_window import *
-from iris_editor import scenes as Scenes
+from iris_editor.scene_selector_window import *
+from iris_editor import scene_selector as Scenes
 
 import arcade
 import sys
