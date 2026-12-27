@@ -1,4 +1,5 @@
 """Выбор уровней"""
+import json
 import os
 
 levels_folder: str = "assets/levels"
@@ -9,8 +10,11 @@ def get_scenes() -> list[str]:
 
 
 def get_scene(level_name: str) -> dict:
-    pass
+    with open(levels_folder + level_name, encoding='utf8') as f:
+        d = json.load(f)
+    return d
 
 
-def save_scene(scene: dict) -> None:
-    pass
+def save_scene(level_name: str, scene: dict) -> None:
+    with open(levels_folder + level_name, encoding='utf8', mode='w') as f:
+        json.dump(scene, f, ensure_ascii=False)

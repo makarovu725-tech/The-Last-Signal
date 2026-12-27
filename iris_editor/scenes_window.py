@@ -15,13 +15,14 @@ class LevelSelector(QWidget):
         button = QPushButton("Выбрать папку с уровнями", parent=self)
         button.move(0, 0)
 
-        self.buttons = []
+        self.buttons: list[QPushButton] = []
 
     def setup(self, folder: list[str]):
         y = 1
         for file in folder:
             button = QPushButton(file, parent=self)
             button.move(0, y * 30)
+            button.id = file
             self.buttons.append(button)
             y += 1
 

@@ -24,6 +24,11 @@ def init() -> None:
     LEVEL_WINDOW = LevelSelector(APP)
     LEVEL_WINDOW.setup(Scenes.get_scenes())
 
+    for btn in LEVEL_WINDOW.buttons:
+        d = {'id': btn.id}
+        print('d; ', d)
+        btn.clicked.connect(lambda arg=d: set_scene(Scenes.get_scene(arg['id'])))
+
     Drawing.init(None, None, None)
 
 
@@ -36,7 +41,7 @@ def init_editor_ui(all) -> None:
 
 
 def start() -> None:
-    arcade.schedule(init_editor_ui, 1.0)
+    arcade.schedule(init_editor_ui, 0.1)
     arcade.run()
 
 
