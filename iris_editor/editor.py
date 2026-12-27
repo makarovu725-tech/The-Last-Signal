@@ -80,7 +80,7 @@ def init_editor_ui(all) -> None:
 def start() -> None:
     arcade.schedule(init_editor_ui, 0.1)
 
-    TIMER.setInterval(100)
+    TIMER.setInterval(10)
     TIMER.timeout.connect(Drawing.update)
     TIMER.start()
 
@@ -91,5 +91,6 @@ def set_scene(_scene: Scene) -> None:
     global scene
     Drawing.set_scene(_scene)
     SceneEditorModule.set_scene(_scene)
+    EditorLogic.set_scene(_scene)
     SCENE_EDITOR.setup(_scene)
     scene = _scene
