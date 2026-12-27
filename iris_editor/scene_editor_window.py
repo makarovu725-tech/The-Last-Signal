@@ -25,23 +25,32 @@ class SceneEditor(QWidget):
         # Добавить в сцену что-то
 
         # Списки
+        self.scene_buttons: list[QPushButton] = []
 
     def setup(self, scene: Scene):
+        # Очищаем старые кнопки
+        for button in self.scene_buttons:
+            button.deleteLater()
+            self.scene_buttons.clear()
+        
         # Игрок
         player_button = QPushButton('Игрок', parent=self)
         player_button.move(0, 0)
+        self.scene_buttons.append(player_button)
 
         # Враги
         y = 2
         for enemy in scene.enemys:
             enemy_button = QPushButton(enemy.entity_name, parent=self)
-            button.move(0, y * 30)
+            enemy_button.move(0, y * 30)
+            self.scene_buttons.append(enemy_button)
             y += 1
 
         # Спрайты
         for sprite in scene.sprites:
-            button = QPushButton(str(y), parent=self)
-            button.move(0, y * 30)
+            sprite_button = QPushButton(str(y), parent=self)
+            sprite_button.move(0, y * 30)
+            self.scene_buttons.append(sprite_button)
             y += 1
 
 
