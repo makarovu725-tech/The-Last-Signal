@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from irclasses.entities import Player
+from irclasses.entities import *
 import arcade
 import json
 
@@ -8,7 +8,6 @@ import json
 class Scene:
     player: Player = None
     camera: arcade.Camera2D = None
-    player_list: arcade.SpriteList = None
     generator: arcade.SpriteList = None
     guns: arcade.SpriteList = None
     bullets: arcade.SpriteList = None
@@ -29,6 +28,9 @@ class Scene:
         self.sprites: arcade.SpriteList = arcade.SpriteList()
         self.effects: arcade.SpriteList = arcade.SpriteList()
         self.exits: arcade.SpriteList = arcade.SpriteList()
+        if self.player and len(self.player_list) == 0:
+            self.player_list.append(self.player)
+        
 
     def from_json(self, path: str):
         with open(path, encoding='utf8') as f:
@@ -55,7 +57,7 @@ class Scene:
         # Враги
         if 'enemys' in d.keys():
             for json_sprite in d['enemys']:
-                sprite = arcade.Sprite(json_sprite['texture'],
+                sprite = Enemy(json_sprite['texture'],
                                        json_sprite['scale'],
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])

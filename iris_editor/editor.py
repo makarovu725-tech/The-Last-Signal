@@ -4,13 +4,17 @@ from engine import drawing as Drawing
 from irclasses.scene import *
 
 from iris_editor.scene_selector_window import *
-from iris_editor import scene_selector as Scenes
+from iris_editor import scene_selector as SceneSelector
+
+from iris_editor.scene_editor_window import *
+from iris_editor import scene_editor as SceneEditorModule
 
 import arcade
 import sys
 
 APP = None
 LEVEL_WINDOW = None
+SCENE_EDITOR = None
 
 scene: Scene
 
@@ -18,14 +22,17 @@ scene: Scene
 def init() -> None:
     global APP
     global LEVEL_WINDOW
+    global SCENE_EDITOR
 
     APP = QApplication(sys.argv)
 
     LEVEL_WINDOW = LevelSelector(APP)
-    LEVEL_WINDOW.setup(Scenes.get_scenes())
+    LEVEL_WINDOW.setup(SceneSelector.get_scenes())
+
+    SCENE_EDITOR = SceneEditor(APP)
 
     for btn in LEVEL_WINDOW.buttons:
-        btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(Scenes.get_scene(arg)))
+        btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
 
     Drawing.init(None, None, None)
 
@@ -35,6 +42,7 @@ def init_editor_ui(all) -> None:
     global LEVEL_WINDOW
 
     LEVEL_WINDOW.show()
+    SCENE_EDITOR.show()
     sys.exit(APP.exec())
 
 
@@ -46,4 +54,6 @@ def start() -> None:
 def set_scene(_scene: Scene) -> None:
     global scene
     Drawing.set_scene(_scene)
+    SceneEditorModule.set_scene(_scene)
+    SCENE_EDITOR.setup(_scene)
     scene = _scene

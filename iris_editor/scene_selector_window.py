@@ -9,7 +9,15 @@ class LevelSelector(QWidget):
         super().__init__()
         self.app = app
         self.setWindowTitle("Выбор уровней")
-        self.resize(400, 700)
+
+        # Получаем список экранов
+        screens = app.screens()
+
+        # Берём первый (обычно основной) экран
+        screen = screens[0]
+        height = screen.size().height()
+
+        self.resize(400, height)
 
         button = QPushButton("Выбрать папку с уровнями", parent=self)
         button.move(0, 0)
@@ -21,7 +29,6 @@ class LevelSelector(QWidget):
         for file in folder:
             button = QPushButton(file, parent=self)
             button.move(0, y * 30)
-            button.id = file
             self.buttons.append(button)
             y += 1
 
