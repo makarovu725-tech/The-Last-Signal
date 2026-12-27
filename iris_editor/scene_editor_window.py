@@ -1,4 +1,4 @@
-"""Окно для выбора уровней"""
+"""Окно для редактирования сцены"""
 from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QToolButton, QMenu
 from PyQt6.QtCore import pyqtSignal
 from irclasses.scene import *
@@ -33,11 +33,11 @@ class SceneEditor(QWidget):
         button.show()
 
         menu = QMenu(button)
-        menu.addMenu("Враг")
-        menu.addMenu("Спрайт")
-        menu.show()
+        self.enemy_action = menu.addAction("Враг")
+        self.sprite_action = menu.addAction("Спрайт")
 
         button.setMenu(menu)
+        button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
 
         # Списки
         self.scene_buttons: list[QPushButton] = []
@@ -46,7 +46,7 @@ class SceneEditor(QWidget):
         # Очищаем старые кнопки
         for button in self.scene_buttons:
             button.deleteLater()
-            self.scene_buttons.clear()
+        self.scene_buttons.clear()
 
         y = 1
         
@@ -80,7 +80,11 @@ class SceneEditor(QWidget):
 def main():
     app = QApplication(sys.argv)
     window = SceneEditor(app)
-    window.setup("assets/levels")
+    scene = Scene()
+    scene.from_json("assets/levels")
+    scene.setup()
+    scene.init()
+    window.setup(scene)
     window.show()
     sys.exit(app.exec())
 
