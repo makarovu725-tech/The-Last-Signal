@@ -93,7 +93,3 @@ def set_scene(_scene: Scene) -> None:
     SceneEditorModule.set_scene(_scene)
     SCENE_EDITOR.setup(_scene)
     scene = _scene
-
-def set_scene(_scene: Scene):
-    global scene
-    scene = _scene
