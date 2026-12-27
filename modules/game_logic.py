@@ -1,30 +1,43 @@
 """Модуль, отвечающий за игровую логику"""
 import arcade
 from irclasses.scene import Scene
-PLAYER_SPEED = 300
+GRAVITY = 50
+JUMP_SPEED = 250
+PLAYER_SPEED = 800
 scene: Scene = None
-
+is_on_ground = True
+velocity_y = 0
 
 def init():
     pass
 
 
 def update(delta_time):
+    global velocity_y, is_on_ground
     scene.player.center_x += scene.player.change_x * delta_time
-    scene.player.center_y += scene.player.change_y * delta_time
+    velocity_y -= GRAVITY * delta_time
+    scene.player.center_y += velocity_y * delta_time
+    collisions = arcade.check_for_collision_with_list(scene.player, scene.walls)
+    if collisions:
+        print('Столкновение!')
+        is_on_ground = True
+        velocity_y = 0
 
 
 def on_key_press(self, key, modifiers):
+    global is_on_ground, velocity_y
     # symbol — нажатая клавиша (значение из arcade.key)
     # modifiers — битовая маска (Shift, Ctrl, Alt и т.п.)
     if key == arcade.key.D:
         scene.player.change_x = PLAYER_SPEED
     elif key == arcade.key.A:
         scene.player.change_x = -PLAYER_SPEED
-    elif key == arcade.key.W:
-        scene.player.change_y = PLAYER_SPEED
-    elif key == arcade.key.S:
-        scene.player.change_y = -PLAYER_SPEED  
+    if key == arcade.key.SPACE and is_on_ground:
+        velocity_y = JUMP_SPEED
+        is_on_ground = False
+
+
+
 
 
 def on_key_release(self, key, modifiers):
