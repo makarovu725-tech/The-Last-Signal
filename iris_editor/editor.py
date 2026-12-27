@@ -1,4 +1,5 @@
 from PyQt6.QtWidgets import QApplication
+from PyQt6.QtCore import QTimer
 
 from engine import drawing as Drawing
 from irclasses.scene import *
@@ -21,6 +22,7 @@ APP = None
 LEVEL_WINDOW = None
 SCENE_EDITOR = None
 OBJECT_EDITOR = None
+TIMER = QTimer()
 
 scene: Scene
 
@@ -44,17 +46,21 @@ def init() -> None:
     SCENE_EDITOR.selected.connect(lambda arg: ObjectEditor.set_obj(arg))
 
     OBJECT_EDITOR = ObjectEditorWindow(APP)
-    OBJECT_EDITOR.name.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.name.text(): ObjectEditor.set_name(arg))
-    OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.texture_entry.text(): ObjectEditor.change_texture(arg))
-    OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.pos_x.text(): ObjectEditor.change_x(float(arg)))
-    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.pos_y.text(): ObjectEditor.change_y(float(arg)))
-    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False, arg=OBJECT_EDITOR.scale.text(): ObjectEditor.change_scale(float(arg)))
+    OBJECT_EDITOR.name.editingFinished.connect(lambda checked=False: ObjectEditor.set_name(OBJECT_EDITOR.name.text()))
+    OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_texture(OBJECT_EDITOR.texture_entry.text()))
+    OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_x(float(OBJECT_EDITOR.pos_x.text())))
+    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(float(OBJECT_EDITOR.pos_y.text())))
+    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale(float(OBJECT_EDITOR.scale.text())))
 
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
 
     Drawing.init(None, None, None)
     Drawing.closed.connect(APP.quit)
+
+
+def update():
+    Drawing.W
 
 
 def init_editor_ui(all) -> None:
@@ -70,6 +76,11 @@ def init_editor_ui(all) -> None:
 
 def start() -> None:
     arcade.schedule(init_editor_ui, 0.1)
+
+    TIMER.setInterval(100)
+    TIMER.timeout.connect(Drawing.update)
+    TIMER.start()
+
     arcade.run()
 
 

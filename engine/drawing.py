@@ -33,6 +33,11 @@ class GameView(arcade.Window):
         if self.key_release_def:
             self.key_release_def(self, symbol, modifiers)
 
+    def refresh(self):
+        if scene:
+            self.on_draw()
+            self.flip()
+
     def on_close(self):
         closed.emit()
         super().on_close()
@@ -64,6 +69,10 @@ def draw(game_scene: Scene, window: GameView):
     game_scene.player_list.draw()
     game_scene.bullets.draw()
     game_scene.effects.draw()
+
+
+def update():
+    WINDOW.refresh()
 
 
 def set_scene(_scene: Scene):
