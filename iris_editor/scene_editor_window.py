@@ -35,6 +35,7 @@ class SceneEditor(QWidget):
         menu = QMenu(button)
         menu.addMenu("Враг")
         menu.addMenu("Спрайт")
+        menu.show()
 
         button.setMenu(menu)
 
