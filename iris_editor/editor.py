@@ -25,8 +25,8 @@ def init() -> None:
     LEVEL_WINDOW.setup(Scenes.get_scenes())
 
     for btn in LEVEL_WINDOW.buttons:
-        d = {'id': btn.id}
-        btn.clicked.connect(lambda arg=d.copy(): set_scene(Scenes.get_scene(d['id'])))
+        d = {'id': btn.text()}
+        btn.clicked.connect(lambda arg=d.copy(): set_scene(Scenes.get_scene(arg['id'])))
 
     Drawing.init(None, None, None)
 
