@@ -37,7 +37,8 @@ class Scene:
             d: dict = json.load(f)
 
         # Игрок
-        self.player = Player(d['player']['texture'], 1,
+        self.player = Player(d['player']['texture'],
+                             d['player']['scale'],
                              d['player']['pos'][0],
                              d['player']['pos'][1])
         self.player_list.append(self.player)
