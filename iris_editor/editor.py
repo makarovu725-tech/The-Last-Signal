@@ -23,9 +23,6 @@ def init():
     LEVEL_WINDOW.setup(Scenes.get_scenes())
     Drawing.init(None, None, None)
 
-    
-
-
 
 def start():
     arcade.run()
