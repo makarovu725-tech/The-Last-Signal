@@ -8,16 +8,27 @@ import json
 class Scene:
     player: Player = None
     camera: arcade.Camera2D = None
-    player_list: arcade.SpriteList = arcade.SpriteList()
-    generator: arcade.SpriteList = arcade.SpriteList()
-    guns: arcade.SpriteList = arcade.SpriteList()
-    bullets: arcade.SpriteList = arcade.SpriteList()
-    enemys: arcade.SpriteList = arcade.SpriteList()
-    walls: arcade.SpriteList = arcade.SpriteList()
-    sprites: arcade.SpriteList = arcade.SpriteList()
-    effects: arcade.SpriteList = arcade.SpriteList()
-    exits: arcade.SpriteList = arcade.SpriteList()
+    player_list: arcade.SpriteList = None
+    generator: arcade.SpriteList = None
+    guns: arcade.SpriteList = None
+    bullets: arcade.SpriteList = None
+    enemys: arcade.SpriteList = None
+    walls: arcade.SpriteList = None
+    sprites: arcade.SpriteList = None
+    effects: arcade.SpriteList = None
+    exits: arcade.SpriteList = None
     _is_init: bool = False
+
+    def __post_init__(self):
+        self.player_list: arcade.SpriteList = arcade.SpriteList()
+        self.generator: arcade.SpriteList = arcade.SpriteList()
+        self.guns: arcade.SpriteList = arcade.SpriteList()
+        self.bullets: arcade.SpriteList = arcade.SpriteList()
+        self.enemys: arcade.SpriteList = arcade.SpriteList()
+        self.walls: arcade.SpriteList = arcade.SpriteList()
+        self.sprites: arcade.SpriteList = arcade.SpriteList()
+        self.effects: arcade.SpriteList = arcade.SpriteList()
+        self.exits: arcade.SpriteList = arcade.SpriteList()
 
     def from_json(self, path: str):
         with open(path, encoding='utf8') as f:
@@ -52,6 +63,8 @@ class Scene:
 
     def setup(self):
         self.camera = arcade.Camera2D()
+        if self.player and len(self.player_list) == 0:
+            self.player_list.append(self.player)
 
     def init(self):
         if not self.player:
