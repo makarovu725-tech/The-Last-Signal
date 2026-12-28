@@ -59,9 +59,8 @@ def init() -> None:
     OBJECT_EDITOR.scale_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_x(str_to_float(OBJECT_EDITOR.scale_x.text())))
     OBJECT_EDITOR.scale_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_y(str_to_float(OBJECT_EDITOR.scale_y.text())))
 
-    SCENE_EDITOR.selected.connect(lambda arg: OBJECT_EDITOR.setup(arg))
-    SCENE_EDITOR.selected.connect(lambda arg: ObjectEditor.set_obj(arg))
-    SCENE_EDITOR.selected.connect(OBJECT_EDITOR.show_ui)
+    SCENE_EDITOR.selected.connect(OBJECT_EDITOR.setup)
+    SCENE_EDITOR.selected.connect(ObjectEditor.set_obj)
 
     EditorLogic.save_signal.connect(lambda: SceneSelector.save_scene(scene))
 
@@ -79,9 +78,6 @@ def update():
     if EditorLogic.dragging_sprite:
         OBJECT_EDITOR.setup(EditorLogic.dragging_sprite)
         ObjectEditor.set_obj(EditorLogic.dragging_sprite)
-    if scene:
-        SCENE_EDITOR.setup(scene)
-        SceneEditorModule.set_scene(scene)
 
 
 def init_editor_ui(all) -> None:
