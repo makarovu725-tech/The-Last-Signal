@@ -10,7 +10,7 @@ HEIGHT = 1080
 class Scene:
     player: Player = None
     camera: arcade.Camera2D = None
-    generator: arcade.SpriteList = None
+    generator = None
     guns: arcade.SpriteList = None
     bullets: arcade.SpriteList = None
     enemys: arcade.SpriteList = None
