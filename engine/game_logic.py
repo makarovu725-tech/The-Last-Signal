@@ -19,11 +19,19 @@ def update(delta_time):
     scene.player.center_x += scene.player.change_x * delta_time
     velocity_y -= GRAVITY * delta_time
     scene.player.center_y += velocity_y * delta_time
+
+    #Обработка прыжка
     collisions = arcade.check_for_collision_with_list(scene.player, scene.walls)
     if collisions:
         is_on_ground = True
         velocity_y = 0
         scene.player.bottom = collisions[0].top
+
+    #Обработка столкновения с врагом, изменение здоровья
+    col = arcade.check_for_collision_with_list(scene.player, scene.enemys)
+    if col:
+        scene.player.take_damage(0.05)
+    print(scene.player.health)
 
 
 def on_key_press(self, key, modifiers):
