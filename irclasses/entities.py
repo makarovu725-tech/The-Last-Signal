@@ -13,11 +13,12 @@ class Player(Entity):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, **kwargs)
         self.health = health
         self.max_health = max_health
-        
+
     def take_damage(self, damage):
         self.health = max(0, self.health - damage)
 
 
 class Enemy(Entity):
-    def __init__(self, path_or_texture=None, scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', **kwargs):
-        super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, **kwargs)
+    def __init__(self, path_or_texture=None, scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', speed = 180, **kwargs):
+        super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, speed = 180, **kwargs)
+        self.speed = speed

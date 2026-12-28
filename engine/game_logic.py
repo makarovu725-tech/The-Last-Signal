@@ -4,6 +4,7 @@ from irclasses.scene import Scene
 GRAVITY = 500
 JUMP_SPEED = 450
 PLAYER_SPEED = 800
+ENEMY_SPEED = 180
 scene: Scene = None
 is_on_ground = True
 velocity_y = 0
@@ -32,6 +33,21 @@ def update(delta_time):
     if col:
         scene.player.take_damage(0.05)
     print(scene.player.health)
+
+    # Настройка врага
+    for enemy in scene.enemys:
+        distance_x = scene.player.center_x - enemy.center_x
+
+        if distance_x > 0:
+            enemy.change_x = enemy.speed
+        elif distance_x < 0:
+            enemy.change_x = -enemy.speed
+        else:
+            enemy.change_x = 0
+
+        enemy.center_x += enemy.change_x * delta_time
+            
+            
 
 
 def on_key_press(self, key, modifiers):
