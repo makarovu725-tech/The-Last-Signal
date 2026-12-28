@@ -15,7 +15,9 @@ def init():
 
 
 def update(delta_time):
+    #Камера
     scene.camera.position = scene.player.position
+
     global velocity_y, is_on_ground
     scene.player.center_x += scene.player.change_x * delta_time
     velocity_y -= GRAVITY * delta_time
@@ -46,6 +48,12 @@ def update(delta_time):
             enemy.change_x = 0
 
         enemy.center_x += enemy.change_x * delta_time
+
+        #Дбавляем гравитацию врагу
+        enemy.velocity_y -= GRAVITY * delta_time
+        enemy.center_y += velocity_y * delta_time
+
+
             
             
 
