@@ -3,8 +3,13 @@ import arcade
 obj: arcade.Sprite
 
 
-def set_name(name: str):
-    obj.entity_name = name
+def set_name(_name: str):
+    global obj
+    if obj:
+        print('object editor in def "set_name"')
+        print('obj.entity_name;; ', obj.entity_name)
+        print('_name;;', _name)
+        obj.entity_name = _name
 
 
 def change_x(x: float):

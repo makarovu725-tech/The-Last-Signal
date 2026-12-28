@@ -1,16 +1,16 @@
 {
-    "player": {"texture": "assets/images/player/player.png", "pos": [100, 300], "scale": 0.3},
+    "player": {"texture": "assets/images/player/player.png", "pos": [100, 300], "scale": 0.3, "name": "Player"},
     "camera": {"pos": [0, 0]},
     "generator": {"pos": [0, 0]},
     "guns": [],
     "enemys": [
-        {"texture": "assets/images/tiranide_medium/tiranide_medium0.png", "pos": [700, 400], "scale": 0.3}
+        {"texture": "assets/images/tiranide_medium/tiranide_medium0.png", "pos": [700, 400], "scale": 0.3, "name": "Tiranide"}
     ],
     "walls": [
-        {"texture": "assets/images/warehouse/floor.png", "pos": [0, 0], "scale": 1}
+        {"texture": "assets/images/warehouse/floor.png", "pos": [0, 0], "scale": 1, "name": "Floor"}
     ],
     "sprites": [
-        {"texture": "assets/images/warehouse/bg.png", "pos": [0, 0], "scale": 1}
+        {"texture": "assets/images/warehouse/bg.png", "pos": [0, 0], "scale": 1, "name": "BG"}
     ],
     "effects": [],
     "exits": {"pos": [0, 0]}

@@ -39,9 +39,9 @@ class ObjectEditorWindow(QWidget):
         self.name_label.resize(400, self.name_label.height())
         self.name_label.move(0, 2 * 30)
 
-        self.name = QLineEdit(parent=self)
-        self.name.resize(400, self.name.height())
-        self.name.move(0, 3 * 30)
+        self.name_edit = QLineEdit(parent=self)
+        self.name_edit.resize(400, self.name_edit.height())
+        self.name_edit.move(0, 3 * 30)
 
         # X
         self.pos_x_label = QLabel('Положение X', parent=self)
@@ -81,8 +81,7 @@ class ObjectEditorWindow(QWidget):
 
     def setup(self, obj: arcade.Sprite):
         self.obj = obj
-        if isinstance(obj, Entity):
-            self.name.setText(obj.entity_name)
+        self.name_edit.setText(str(obj.entity_name))
         self.pos_x.setText(str(obj.center_x))
         self.pos_y.setText(str(obj.center_y))
         self.scale_x.setText(str(obj.scale[0]))

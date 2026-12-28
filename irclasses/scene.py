@@ -38,7 +38,9 @@ class Scene:
         self.player = Player(d['player']['texture'],
                              d['player']['scale'],
                              d['player']['pos'][0],
-                             d['player']['pos'][1])
+                             d['player']['pos'][1],
+                             0,
+                             d['player']['name'])
         self.player_list.append(self.player)
 
         # Стандартные спрайты
@@ -48,26 +50,29 @@ class Scene:
                                        json_sprite['scale'],
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
+                sprite.entity_name = sprite.texture.file_path
                 self.sprites.append(sprite)
 
         # Враги
         if 'enemys' in d.keys():
             for json_sprite in d['enemys']:
                 sprite = Enemy(json_sprite['texture'],
-                                       json_sprite['scale'],
-                                       json_sprite['pos'][0],
-                                       json_sprite['pos'][1])
+                               json_sprite['scale'],
+                               json_sprite['pos'][0],
+                               json_sprite['pos'][1],
+                               0,
+                               json_sprite['name'])
                 self.enemys.append(sprite)
 
         # Стены
         if 'walls' in d.keys():
             for json_sprite in d['walls']:
-                sprite = arcade.Sprite(json_sprite['texture'],
+                wall = arcade.Sprite(json_sprite['texture'],
                                        json_sprite['scale'],
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
-                self.walls.append(sprite)
-
+                wall.entity_name = sprite.texture.file_path
+                self.walls.append(wall)
 
     def to_json(file_path: str):
         pass
