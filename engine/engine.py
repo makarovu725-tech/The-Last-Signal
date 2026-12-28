@@ -17,9 +17,20 @@ def init():
                  GameLogic.on_mouse_drag, GameLogic.on_mouse_release)
 
 
+def change_scene_to_file(file_path: str):
+    print(f'Engine;:change_scene_to_file;:')
+    scene = Scene()
+    scene.from_json(file_path)
+    scene.setup()
+    scene.init()
+    set_scene(scene)
+
+
 def set_scene(_scene: Scene):
+    global scene
     Drawing.set_scene(_scene)
     GameLogic.set_scene(_scene)
+    scene = _scene
 
 
 def get_screen_size() -> list[int, int]:
@@ -30,7 +41,6 @@ def get_project() -> dict:
     print(f'Engine;:get_project;:')
     with open("engine_settings.json", encoding='utf8') as f:
         return json.load(f)
-
 
 
 def start():
