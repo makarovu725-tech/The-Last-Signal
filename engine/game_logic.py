@@ -8,6 +8,7 @@ scene: Scene = None
 is_on_ground = True
 velocity_y = 0
 
+
 def init():
     pass
 
@@ -35,9 +36,6 @@ def on_key_press(self, key, modifiers):
     if key == arcade.key.SPACE and is_on_ground:
         velocity_y = JUMP_SPEED
         is_on_ground = False
-
-
-
 
 
 def on_key_release(self, key, modifiers):
