@@ -19,7 +19,7 @@ def get_scene(level_name: str) -> Scene:
 
 
 def save_scene(scene: Scene, path="") -> None:
-    print(f'SceneSelector;:save_scene;: "scene" = "{scene}";;')
+    print(f'SceneSelector;:save_scene;: "scene" = "{scene.scene_name}", "scene_path" = "{scene.path}";;')
     if scene.path:
         scene.to_json(scene.path)
         print(f'SceneSelector;:save_scene;: Сцена сохранена;;')

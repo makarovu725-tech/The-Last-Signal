@@ -16,7 +16,8 @@ def update(delta_time):
 def on_key_press(self, key, modifiers):
     # symbol — нажатая клавиша (значение из arcade.key)
     # modifiers — битовая маска (Shift, Ctrl, Alt и т.п.)
-    if key == arcade.key.S and modifiers == arcade.key.MOD_CTRL:
+    if key == arcade.key.S and modifiers & arcade.key.MOD_CTRL:
+        print('EditorLogic;:on_key_press;: Вызвано сохранение;:')
         save_signal.emit()
 
 

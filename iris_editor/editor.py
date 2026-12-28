@@ -105,7 +105,7 @@ def start() -> None:
 
 def change_scene_to_file(file_path: str):
     print(f'Editor;:change_scene_to_file;:')
-    scene = Scene()
+    scene = Scene('none')
     scene.from_json(file_path)
     scene.setup()
     scene.init()

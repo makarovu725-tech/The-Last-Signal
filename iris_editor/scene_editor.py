@@ -12,6 +12,7 @@ def add_sprite_to_scene() -> None:
     global scene
     if scene:
         sprite = arcade.Sprite("assets/images/no_texture.png")
+        sprite.entity_name = "NewSprite"
         scene.sprites.append(sprite)
     update.emit(scene)
 
@@ -20,8 +21,18 @@ def add_enemy_to_scene() -> None:
     global scene
     global update
     if scene:
-        enemy = Enemy("assets/images/no_texture.png",)
+        enemy = Enemy("assets/images/no_texture.png")
         scene.enemys.append(enemy)
+    update.emit(scene)
+
+
+def add_wall_to_scene() -> None:
+    global scene
+    global update
+    if scene:
+        wall = arcade.Sprite("assets/images/no_texture.png")
+        wall.entity_name = "NewWall"
+        scene.walls.append(wall)
     update.emit(scene)
 
 

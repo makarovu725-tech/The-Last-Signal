@@ -1,17 +1,57 @@
 {
-    "player": {"texture": "assets/images/player/player.png", "pos": [100, 300], "scale": [0.3, 0.3], "name": "Player"},
-    "camera": {"pos": [0, 0]},
-    "generator": {"pos": [0, 0], "scale": [1, 1], "name": "generator"},
-    "guns": [],
+    "name": "level1",
+    "player": {
+        "name": "Player",
+        "pos": [
+            100,
+            300
+        ],
+        "scale": [
+            0.3,
+            0.3
+        ],
+        "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\player\\player.png"
+    },
+    "sprites": [
+        {
+            "name": "BG",
+            "pos": [
+                1995.0,
+                134.0
+            ],
+            "scale": [
+                1,
+                1
+            ],
+            "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\warehouse\\bg.png"
+        }
+    ],
     "enemys": [
-        {"texture": "assets/images/tiranide_medium/tiranide_medium0.png", "pos": [700, 400], "scale": [0.3, 0.3], "name": "Tiranide"}
+        {
+            "name": "Tiranide",
+            "pos": [
+                700,
+                400
+            ],
+            "scale": [
+                0.3,
+                0.3
+            ],
+            "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\tiranide_medium\\tiranide_medium0.png"
+        }
     ],
     "walls": [
-        {"texture": "assets/images/warehouse/floor.png", "pos": [0, 0], "scale": [1, 1], "name": "Floor"}
-    ],
-    "sprites": [
-        {"texture": "assets/images/warehouse/bg.png", "pos": [0, 0], "scale": [1, 1], "name": "BG"}
-    ],
-    "effects": [],
-    "exits": {"pos": [0, 0], "scale": [1, 1], "name": "Exit"}
+        {
+            "name": "Floor",
+            "pos": [
+                0,
+                0
+            ],
+            "scale": [
+                1,
+                1
+            ],
+            "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\warehouse\\floor.png"
+        }
+    ]
 }

@@ -5,6 +5,7 @@ import json
 
 @dataclass
 class Scene:
+    scene_name: str = "none"
     player: Player = None
     camera: arcade.Camera2D = None
     generator = None
@@ -36,6 +37,9 @@ class Scene:
         self.path = path
         with open(path, encoding='utf8') as f:
             d: dict = json.load(f)
+
+        # имя сцены
+        self.scene_name = d['name']
 
         # Игрок
         self.player = Player(d['player']['texture'],
@@ -89,15 +93,41 @@ class Scene:
 
     def to_json(self, file_path: str):
         root = {}
+
+        # имя сцены
+        root['name'] = self.scene_name
+        
         # Игрок
         pos = [self.player.center_x, self.player.center_y]
-        pass
+        scale = [self.player.scale_x, self.player.scale_y]
+        root["player"] = {"name": self.player.entity_name, "pos": pos, "scale": scale, "texture": str(self.player.texture.file_path)}
 
         # Стандартные спрайты
+        sprites_arr = []
+        for sprite in self.sprites:
+            pos = [sprite.center_x, sprite.center_y]
+            scale = [sprite.scale_x, sprite.scale_y]
+            sprites_arr.append({"name": sprite.entity_name, "pos": pos, "scale": scale, "texture": str(sprite.texture.file_path)})
+        root["sprites"] = sprites_arr
 
         # Враги
+        enemy_arr = []
+        for enemy in self.enemys:
+            pos = [enemy.center_x, enemy.center_y]
+            scale = [enemy.scale_x, enemy.scale_y]
+            enemy_arr.append({"name": enemy.entity_name, "pos": pos, "scale": scale, "texture": str(enemy.texture.file_path)})
+        root["enemys"] = enemy_arr
 
         # Стены
+        wall_arr = []
+        for wall in self.walls:
+            pos = [wall.center_x, wall.center_y]
+            scale = [wall.scale_x, wall.scale_y]
+            wall_arr.append({"name": wall.entity_name, "pos": pos, "scale": scale, "texture": str(wall.texture.file_path)})
+        root["walls"] = wall_arr
+
+        with open(file_path, mode='w', encoding='utf8') as f:
+            json.dump(root, f, indent=4, ensure_ascii=False)
 
     def setup(self):
         self.camera = arcade.Camera2D()
