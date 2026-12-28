@@ -15,6 +15,7 @@ class Scene:
     sprites: arcade.SpriteList = None
     effects: arcade.SpriteList = None
     exits: arcade.SpriteList = None
+    path = ""
     _is_init: bool = False
 
     def __post_init__(self):
@@ -31,6 +32,7 @@ class Scene:
             self.player_list.append(self.player)
 
     def from_json(self, path: str):
+        self.path = path
         with open(path, encoding='utf8') as f:
             d: dict = json.load(f)
 

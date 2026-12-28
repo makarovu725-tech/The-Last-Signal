@@ -18,6 +18,8 @@ from iris_editor import editor_logic as EditorLogic
 from libs.signal import *
 from libs.classes_converter import *
 
+from engine import engine as Engine
+
 import arcade
 import sys
 
@@ -85,6 +87,7 @@ def init_editor_ui(all) -> None:
 
 def start() -> None:
     arcade.schedule(init_editor_ui, 0.1)
+    arcade.schedule(lambda all: change_scene_to_file(Engine.get_project()['main_scene']), 0.2)
 
     TIMER.setInterval(10)
     TIMER.timeout.connect(Drawing.update)
@@ -92,6 +95,14 @@ def start() -> None:
     TIMER.start()
 
     arcade.run()
+
+
+def change_scene_to_file(file_path: str):
+    scene = Scene()
+    scene.from_json(file_path)
+    scene.setup()
+    scene.init()
+    set_scene(scene)
 
 
 def set_scene(_scene: Scene) -> None:

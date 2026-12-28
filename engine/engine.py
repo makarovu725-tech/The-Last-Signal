@@ -3,6 +3,7 @@ from engine import drawing as Drawing
 from engine import game_logic as GameLogic
 from irclasses.scene import *
 import arcade
+import json
 
 scene: Scene
 
@@ -22,6 +23,12 @@ def set_scene(_scene: Scene):
 
 def get_screen_size() -> list[int, int]:
     return Drawing.WIDTH, Drawing.HEIGHT
+
+
+def get_project() -> dict:
+    with open("engine_settings.json", encoding='utf8') as f:
+        return json.load(f)
+
 
 
 def start():

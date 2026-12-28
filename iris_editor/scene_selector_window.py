@@ -1,5 +1,5 @@
 """Окно для выбора уровней"""
-from PyQt6.QtWidgets import QApplication, QWidget, QPushButton
+from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QFileDialog
 import sys
 
 
@@ -21,6 +21,7 @@ class LevelSelector(QWidget):
 
         button = QPushButton("Выбрать папку с уровнями", parent=self)
         button.move(0, 0)
+        button.clicked.connect(self.select_folder)
 
         self.buttons: list[QPushButton] = []
 
@@ -28,9 +29,17 @@ class LevelSelector(QWidget):
         y = 1
         for file in folder:
             button = QPushButton(file, parent=self)
+            button.resize(400, button.height())
             button.move(0, y * 30)
             self.buttons.append(button)
             y += 1
+
+    def select_folder(self):
+        folder_path = QFileDialog.getExistingDirectory(
+            self, "Выбрать папку", "."
+        )
+        if folder_path:
+            self.setup(folder_path)
 
 
 
