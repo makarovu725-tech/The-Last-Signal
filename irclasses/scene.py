@@ -29,7 +29,6 @@ class Scene:
         self.exits: arcade.SpriteList = arcade.SpriteList()
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
-        
 
     def from_json(self, path: str):
         with open(path, encoding='utf8') as f:
@@ -59,7 +58,7 @@ class Scene:
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
                 self.enemys.append(sprite)
-                
+
         # Стены
         if 'walls' in d.keys():
             for json_sprite in d['walls']:
