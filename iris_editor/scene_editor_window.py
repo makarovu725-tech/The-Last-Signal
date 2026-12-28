@@ -24,6 +24,11 @@ class SceneEditor(QWidget):
         self.resize(400, height // 2)
         self.move(0, 0)
 
+        # Удалить текущий спрайт
+        self.del_btn = QPushButton("Удалить текущий спрайт", parent=self)
+        self.del_btn.resize(150, self.del_btn.height())
+        self.del_btn.move(150, 0)
+
         # Добавить в сцену что-то
         button = QToolButton(parent=self)
         button.setText('Добавить в сцену...')
@@ -34,6 +39,11 @@ class SceneEditor(QWidget):
         menu = QMenu(button)
         self.enemy_action = menu.addAction("Враг")
         self.sprite_action = menu.addAction("Спрайт")
+        self.sprite_on_forward_action = menu.addAction("Спрайт на переднем плане")
+        self.sprite_on_back_action = menu.addAction("Спрайт на заднем плане")
+        self.generator_action = menu.addAction("Генератор")
+        self.level_exit_action = menu.addAction("Выход из уровня")
+        self.wall_action = menu.addAction("Стена")
 
         button.setMenu(menu)
         button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -42,7 +52,7 @@ class SceneEditor(QWidget):
         self.scene_buttons: list[QPushButton] = []
 
     def setup(self, scene: Scene):
-        #print(f'SceneEditorWindow;:setup;:')
+        print(f'SceneEditorWindow;:setup;:')
         # Очищаем старые кнопки
         for button in self.scene_buttons:
             button.deleteLater()

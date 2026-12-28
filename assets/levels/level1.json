@@ -3,8 +3,8 @@
     "player": {
         "name": "Player",
         "pos": [
-            449.0,
-            442.0
+            640.0,
+            506.0
         ],
         "scale": [
             0.3,
@@ -52,6 +52,18 @@
                 1
             ],
             "texture": "assets/images/warehouse/floor.png"
+        },
+        {
+            "name": "Тестовая стена",
+            "pos": [
+                884.0,
+                479.0
+            ],
+            "scale": [
+                1.0,
+                1.0
+            ],
+            "texture": "assets/images/warehouse/1_walls/damaged_01.png"
         }
     ]
 }

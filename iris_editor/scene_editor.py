@@ -39,3 +39,8 @@ def add_wall_to_scene() -> None:
 def set_scene(_scene: Scene):
     global scene
     scene = _scene
+
+
+def delete_sprite(sprite: arcade.Sprite):
+    sprite.sprite_lists[0].remove(sprite)
+    update.emit(scene)

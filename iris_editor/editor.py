@@ -33,7 +33,7 @@ scene: Scene = None
 
 
 def init() -> None:
-    print(f'Editor;:init;:')
+    print('Editor;:init;:')
     global APP
     global LEVEL_WINDOW
     global SCENE_EDITOR
@@ -48,10 +48,13 @@ def init() -> None:
     SCENE_EDITOR = SceneEditor(APP)
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)
     SCENE_EDITOR.sprite_action.triggered.connect(SceneEditorModule.add_sprite_to_scene)
+    SCENE_EDITOR.wall_action.triggered.connect(SceneEditorModule.add_wall_to_scene)
     SceneEditorModule.update.connect(SCENE_EDITOR.setup)
 
     OBJECT_EDITOR = ObjectEditorWindow(APP)
     OBJECT_EDITOR.update_signal.connect(lambda: SCENE_EDITOR.setup(scene))
+
+    SCENE_EDITOR.del_btn.clicked.connect(lambda: SceneEditorModule.delete_sprite(OBJECT_EDITOR.obj))
 
     OBJECT_EDITOR.name_edit.editingFinished.connect(lambda checked=False: ObjectEditor.set_name(OBJECT_EDITOR.name_edit.text()))
     OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_texture(OBJECT_EDITOR.texture_entry.text()))

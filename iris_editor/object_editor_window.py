@@ -89,7 +89,7 @@ class ObjectEditorWindow(QWidget):
 
         self.hide_ui()
 
-    def update_emit(self):
+    def update_emit(self, all=None):
         self.update_signal.emit()
 
     def setup(self, obj: arcade.Sprite):
