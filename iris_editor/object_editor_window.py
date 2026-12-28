@@ -79,13 +79,45 @@ class ObjectEditorWindow(QWidget):
         self.scale_y.resize(400, self.scale_y.height())
         self.scale_y.move(0, 11 * 30)
 
+        self.hide_ui()
+
     def setup(self, obj: arcade.Sprite):
         self.obj = obj
         self.name_edit.setText(str(obj.entity_name))
+        self.texture_entry.setText(str(obj.texture.file_path))
         self.pos_x.setText(str(obj.center_x))
         self.pos_y.setText(str(obj.center_y))
         self.scale_x.setText(str(obj.scale[0]))
         self.scale_y.setText(str(obj.scale[1]))
+        self.show_ui()
+
+    def hide_ui(self):
+        self.name_label.hide()
+        self.name_edit.hide()
+        self.pos_x_label.hide()
+        self.pos_x.hide()
+        self.pos_y_label.hide()
+        self.pos_y.hide()
+        self.scale_x_label.hide()
+        self.scale_x.hide()
+        self.scale_y_label.hide()
+        self.scale_y.hide()
+        self.texture_label.hide()
+        self.texture_entry.hide()
+
+    def show_ui(self):
+        self.name_label.show()
+        self.name_edit.show()
+        self.pos_x_label.show()
+        self.pos_x.show()
+        self.pos_y_label.show()
+        self.pos_y.show()
+        self.scale_x_label.show()
+        self.scale_x.show()
+        self.scale_y_label.show()
+        self.scale_y.show()
+        self.texture_label.show()
+        self.texture_entry.show()
 
 
 

@@ -16,6 +16,7 @@ from iris_editor.object_editor_window import *
 from iris_editor import editor_logic as EditorLogic
 
 from libs.signal import *
+from libs.classes_converter import *
 
 import arcade
 import sys
@@ -50,9 +51,10 @@ def init() -> None:
     OBJECT_EDITOR = ObjectEditorWindow(APP)
     OBJECT_EDITOR.name_edit.editingFinished.connect(lambda checked=False: ObjectEditor.set_name(OBJECT_EDITOR.name_edit.text()))
     OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_texture(OBJECT_EDITOR.texture_entry.text()))
-    OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_x(float(OBJECT_EDITOR.pos_x.text())))
-    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(float(OBJECT_EDITOR.pos_y.text())))
-    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale(float(OBJECT_EDITOR.scale.text())))
+    OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_x(str_to_float(OBJECT_EDITOR.pos_x.text())))
+    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(str_to_float(OBJECT_EDITOR.pos_y.text())))
+    OBJECT_EDITOR.scale_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_x(str_to_float(OBJECT_EDITOR.scale_x.text())))
+    OBJECT_EDITOR.scale_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_y(str_to_float(OBJECT_EDITOR.scale_y.text())))
 
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
@@ -66,6 +68,7 @@ def update():
     global OBJECT_EDITOR
     if EditorLogic.dragging_sprite:
         OBJECT_EDITOR.setup(EditorLogic.dragging_sprite)
+        ObjectEditor.set_obj(EditorLogic.dragging_sprite)
 
 
 def init_editor_ui(all) -> None:
@@ -77,6 +80,7 @@ def init_editor_ui(all) -> None:
     SCENE_EDITOR.show()
     OBJECT_EDITOR.show()
     sys.exit(APP.exec())
+    print("Редактор окончил свою работу")
 
 
 def start() -> None:

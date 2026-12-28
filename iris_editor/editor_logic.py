@@ -10,7 +10,6 @@ def update(delta_time):
 
 
 def on_key_press(self, key, modifiers):
-    global is_on_ground, velocity_y
     # symbol — нажатая клавиша (значение из arcade.key)
     # modifiers — битовая маска (Shift, Ctrl, Alt и т.п.)
     pass
@@ -25,10 +24,11 @@ def on_key_release(self, key, modifiers):
 def on_mouse_press(self, x, y, button, modifiers):
     global dragging_sprite
     if button == arcade.MOUSE_BUTTON_LEFT:
-        # проверяем попадание по пикселям; hit_box учитывает прозрачность PNG
-        hits = arcade.get_sprites_at_point((x, y), scene.sprites)
-        if hits:
-            dragging_sprite = hits[-1]
+        if scene:
+            # проверяем попадание по пикселям; hit_box учитывает прозрачность PNG
+            hits = arcade.get_sprites_at_point((x, y), scene.sprites)
+            if hits:
+                dragging_sprite = hits[-1]
 
 
 def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
