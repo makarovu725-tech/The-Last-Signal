@@ -5,10 +5,11 @@ from irclasses.scene import *
 import arcade
 import json
 
-scene: Scene
+scene: Scene | None = None
 
 
 def init():
+    print(f'Engine;:init;:')
     print("Iris Engine 2026 - Все права защищены")
     GameLogic.init()
     Drawing.init(GameLogic.update, GameLogic.on_key_press,
@@ -26,10 +27,12 @@ def get_screen_size() -> list[int, int]:
 
 
 def get_project() -> dict:
+    print(f'Engine;:get_project;:')
     with open("engine_settings.json", encoding='utf8') as f:
         return json.load(f)
 
 
 
 def start():
+    print(f'Engine;:start;:')
     arcade.run()

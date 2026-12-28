@@ -33,6 +33,8 @@ scene: Scene
 
 
 def init() -> None:
+    pass
+    print(f'Editor;:init;:')
     global APP
     global LEVEL_WINDOW
     global SCENE_EDITOR
@@ -84,13 +86,14 @@ def init_editor_ui(all) -> None:
     LEVEL_WINDOW.show()
     SCENE_EDITOR.show()
     OBJECT_EDITOR.show()
+    change_scene_to_file(Engine.get_project()['main_scene'])
     sys.exit(APP.exec())
     print("Редактор окончил свою работу")
 
 
 def start() -> None:
-    arcade.schedule(init_editor_ui, 0.1)
-    arcade.schedule(lambda all: change_scene_to_file(Engine.get_project()['main_scene']), 0.2)
+    print(f'Editor;:start;:')
+    arcade.schedule_once(init_editor_ui, 0.1)
 
     TIMER.setInterval(10)
     TIMER.timeout.connect(Drawing.update)
@@ -101,11 +104,13 @@ def start() -> None:
 
 
 def change_scene_to_file(file_path: str):
+    print(f'Editor;:change_scene_to_file;:')
     scene = Scene()
     scene.from_json(file_path)
     scene.setup()
     scene.init()
     set_scene(scene)
+    update()
 
 
 def set_scene(_scene: Scene) -> None:
@@ -115,3 +120,4 @@ def set_scene(_scene: Scene) -> None:
     EditorLogic.set_scene(_scene)
     SCENE_EDITOR.setup(_scene)
     scene = _scene
+    update()

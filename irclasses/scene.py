@@ -77,7 +77,7 @@ class Scene:
                 wall.entity_name = sprite.texture.file_path
                 self.walls.append(wall)
 
-    print(f'Scene;:from_json;: Сцена прочитана;;')
+        print(f'Scene;:from_json;: Сцена прочитана;;')
 
     def to_json(file_path: str):
         pass
