@@ -52,18 +52,6 @@
                 1
             ],
             "texture": "assets/images/warehouse/floor.png"
-        },
-        {
-            "name": "Тестовая стена",
-            "pos": [
-                884.0,
-                479.0
-            ],
-            "scale": [
-                1.0,
-                1.0
-            ],
-            "texture": "assets/images/warehouse/1_walls/damaged_01.png"
         }
     ]
 }
