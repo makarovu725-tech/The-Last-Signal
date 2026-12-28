@@ -181,3 +181,4 @@ cython_debug/
 .cursorindexingignore
 Архив ZIP - WinRAR.zip
 Архив ZIP - WinRAR.zip
+.vscode/settings.json
