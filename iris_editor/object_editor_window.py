@@ -7,6 +7,8 @@ import sys
 
 
 class ObjectEditorWindow(QWidget):
+    update_signal = pyqtSignal()
+
     def __init__(self, app):
         super().__init__()
         self.app = app
@@ -32,6 +34,7 @@ class ObjectEditorWindow(QWidget):
 
         self.texture_entry = QLineEdit(parent=self)
         self.texture_entry.resize(400, self.texture_entry.height())
+        self.texture_entry.editingFinished.connect(self.update_emit)
         self.texture_entry.move(0, 1 * 30)
 
         # Имя
@@ -40,6 +43,7 @@ class ObjectEditorWindow(QWidget):
         self.name_label.move(0, 2 * 30)
 
         self.name_edit = QLineEdit(parent=self)
+        self.name_edit.editingFinished.connect(self.update_emit)
         self.name_edit.resize(400, self.name_edit.height())
         self.name_edit.move(0, 3 * 30)
 
@@ -49,6 +53,7 @@ class ObjectEditorWindow(QWidget):
         self.pos_x_label.move(0, 4 * 30)
 
         self.pos_x = QLineEdit(parent=self)
+        self.pos_x.editingFinished.connect(self.update_emit)
         self.pos_x.resize(400, self.pos_x.height())
         self.pos_x.move(0, 5 * 30)
 
@@ -58,6 +63,7 @@ class ObjectEditorWindow(QWidget):
         self.pos_y_label.move(0, 6 * 30)
 
         self.pos_y = QLineEdit(parent=self)
+        self.pos_y.editingFinished.connect(self.update_emit)
         self.pos_y.resize(400, self.pos_y.height())
         self.pos_y.move(0, 7 * 30)
 
@@ -67,6 +73,7 @@ class ObjectEditorWindow(QWidget):
         self.scale_x_label.move(0, 8 * 30)
 
         self.scale_x = QLineEdit(parent=self)
+        self.scale_x.editingFinished.connect(self.update_emit)
         self.scale_x.resize(400, self.scale_x.height())
         self.scale_x.move(0, 9 * 30)
 
@@ -76,10 +83,14 @@ class ObjectEditorWindow(QWidget):
         self.scale_y_label.move(0, 10 * 30)
 
         self.scale_y = QLineEdit(parent=self)
+        self.scale_y.editingFinished.connect(self.update_emit)
         self.scale_y.resize(400, self.scale_y.height())
         self.scale_y.move(0, 11 * 30)
 
         self.hide_ui()
+
+    def update_emit(self):
+        self.update_signal.emit()
 
     def setup(self, obj: arcade.Sprite):
         print("ObjectEditorWindow;:setup;:")

@@ -51,6 +51,7 @@ def init() -> None:
     SceneEditorModule.update.connect(SCENE_EDITOR.setup)
 
     OBJECT_EDITOR = ObjectEditorWindow(APP)
+    OBJECT_EDITOR.update_signal.connect(lambda: SCENE_EDITOR.setup(scene))
 
     OBJECT_EDITOR.name_edit.editingFinished.connect(lambda checked=False: ObjectEditor.set_name(OBJECT_EDITOR.name_edit.text()))
     OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_texture(OBJECT_EDITOR.texture_entry.text()))

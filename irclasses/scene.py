@@ -35,8 +35,11 @@ class Scene:
     def from_json(self, path: str):
         print(f'Scene;:from_json;: Сцена считывается из json файла;;')
         self.path = path
-        with open(path, encoding='utf8') as f:
-            d: dict = json.load(f)
+        try:
+            with open(path, encoding='utf8') as f:
+                d: dict = json.load(f)
+        except FileNotFoundError as e:
+            print(f'ПРи загрузке сцены произошла ошибка: {e}')
 
         # имя сцены
         self.scene_name = d['name']
