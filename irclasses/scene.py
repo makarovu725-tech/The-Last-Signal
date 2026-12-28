@@ -39,11 +39,13 @@ class Scene:
 
         # Игрок
         self.player = Player(d['player']['texture'],
-                             d['player']['scale'],
+                             1,
                              d['player']['pos'][0],
                              d['player']['pos'][1],
                              0,
                              d['player']['name'])
+        self.player.scale_x = d['player']['scale'][0]
+        self.player.scale_y = d['player']['scale'][1]
         self.player_list.append(self.player)
 
         # Стандартные спрайты
@@ -53,34 +55,49 @@ class Scene:
                                        json_sprite['scale'],
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
-                sprite.entity_name = sprite.texture.file_path
+                sprite.scale_x = json_sprite['scale'][0]
+                sprite.scale_y = json_sprite['scale'][1]
+                sprite.entity_name = json_sprite['name']
                 self.sprites.append(sprite)
 
         # Враги
         if 'enemys' in d.keys():
             for json_sprite in d['enemys']:
-                sprite = Enemy(json_sprite['texture'],
-                               json_sprite['scale'],
+                enemy = Enemy(json_sprite['texture'],
+                               1,
                                json_sprite['pos'][0],
                                json_sprite['pos'][1],
                                0,
                                json_sprite['name'])
-                self.enemys.append(sprite)
+                enemy.scale_x = json_sprite['scale'][0]
+                enemy.scale_y = json_sprite['scale'][1]
+                self.enemys.append(enemy)
 
         # Стены
         if 'walls' in d.keys():
             for json_sprite in d['walls']:
                 wall = arcade.Sprite(json_sprite['texture'],
-                                       json_sprite['scale'],
+                                       1,
                                        json_sprite['pos'][0],
                                        json_sprite['pos'][1])
-                wall.entity_name = sprite.texture.file_path
+                wall.scale_x = json_sprite['scale'][0]
+                wall.scale_y = json_sprite['scale'][1]
+                wall.entity_name = json_sprite['name']
                 self.walls.append(wall)
 
         print(f'Scene;:from_json;: Сцена прочитана;;')
 
-    def to_json(file_path: str):
+    def to_json(self, file_path: str):
+        root = {}
+        # Игрок
+        pos = [self.player.center_x, self.player.center_y]
         pass
+
+        # Стандартные спрайты
+
+        # Враги
+
+        # Стены
 
     def setup(self):
         self.camera = arcade.Camera2D()

@@ -68,11 +68,20 @@ class SceneEditor(QWidget):
 
         # Спрайты
         for sprite in scene.sprites:
-            sprite_button = QPushButton(str(y), parent=self)
+            sprite_button = QPushButton(sprite.entity_name, parent=self)
             sprite_button.clicked.connect(lambda checked=False, arg=sprite: self.selected.emit(arg))
             sprite_button.move(0, y * 30)
             self.scene_buttons.append(sprite_button)
             sprite_button.show()
+            y += 1
+
+        # Стены
+        for wall in scene.walls:
+            wall_button = QPushButton(wall.entity_name, parent=self)
+            wall_button.clicked.connect(lambda checked=False, arg=wall: self.selected.emit(arg))
+            wall_button.move(0, y * 30)
+            self.scene_buttons.append(wall_button)
+            wall_button.show()
             y += 1
 
 
