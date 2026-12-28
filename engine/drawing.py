@@ -91,5 +91,6 @@ def update():
 
 
 def set_scene(_scene: Scene):
+    print(f'Drawing;:set_scene;: Установлена сцена;;')
     global scene
     scene = _scene

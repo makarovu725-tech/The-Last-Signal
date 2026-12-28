@@ -32,6 +32,7 @@ class Scene:
             self.player_list.append(self.player)
 
     def from_json(self, path: str):
+        print(f'Scene;:from_json;: Сцена считывается из json файла;;')
         self.path = path
         with open(path, encoding='utf8') as f:
             d: dict = json.load(f)
@@ -75,6 +76,8 @@ class Scene:
                                        json_sprite['pos'][1])
                 wall.entity_name = sprite.texture.file_path
                 self.walls.append(wall)
+
+    print(f'Scene;:from_json;: Сцена прочитана;;')
 
     def to_json(file_path: str):
         pass

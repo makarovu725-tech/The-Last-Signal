@@ -1,8 +1,12 @@
 from irclasses.scene import Scene
 import arcade
 
+from libs.signal import *
+
 dragging_sprite = None
 scene: Scene = None
+
+save_signal = Signal()
 
 
 def update(delta_time):
@@ -12,7 +16,8 @@ def update(delta_time):
 def on_key_press(self, key, modifiers):
     # symbol — нажатая клавиша (значение из arcade.key)
     # modifiers — битовая маска (Shift, Ctrl, Alt и т.п.)
-    pass
+    if key == arcade.key.S and modifiers == arcade.key.MOD_CTRL:
+        save_signal.emit()
 
 
 def on_key_release(self, key, modifiers):

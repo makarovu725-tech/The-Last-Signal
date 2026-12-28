@@ -18,5 +18,21 @@ def get_scene(level_name: str) -> Scene:
     return scene
 
 
-def save_scene(level_name: str, scene: Scene) -> None:
-    scene.to_json(levels_folder + level_name)
+def save_scene(scene: Scene, path="") -> None:
+    print(f'SceneSelector;:save_scene;: "scene" = "{scene}";;')
+    if scene.path:
+        scene.to_json(scene.path)
+        print(f'SceneSelector;:save_scene;: Сцена сохранена;;')
+        return
+    if path:
+        scene.to_json(path)
+        print(f'SceneSelector;:save_scene;: Сцена сохранена;;')
+        return
+    print(f'SceneSelector;:save_scene;: По какой-то причине не удалось сохранить сцену;;')
+
+
+def set_folder(folder_path: str):
+    global levels_folder
+    print(f'SceneSelector;:set_folder;: "folder_path" = "{folder_path}";;')
+    levels_folder = folder_path
+    print(f'SceneSelector;:set_folder;: "levels_folder" = "{levels_folder}";;')

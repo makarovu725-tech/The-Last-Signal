@@ -42,6 +42,7 @@ def init() -> None:
 
     LEVEL_WINDOW = LevelSelector(APP)
     LEVEL_WINDOW.setup(SceneSelector.get_scenes())
+    LEVEL_WINDOW.folder_selected.connect(SceneSelector.set_folder)
 
     SCENE_EDITOR = SceneEditor(APP)
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)
@@ -57,6 +58,8 @@ def init() -> None:
     OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(str_to_float(OBJECT_EDITOR.pos_y.text())))
     OBJECT_EDITOR.scale_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_x(str_to_float(OBJECT_EDITOR.scale_x.text())))
     OBJECT_EDITOR.scale_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_y(str_to_float(OBJECT_EDITOR.scale_y.text())))
+
+    EditorLogic.save_signal.connect(lambda: SceneSelector.save_scene(scene))
 
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
