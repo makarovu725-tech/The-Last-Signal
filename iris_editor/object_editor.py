@@ -43,5 +43,6 @@ def change_texture(texture_path: str):
 
 
 def set_obj(_obj: arcade.Sprite):
+    print("ObjectEditor;:set_obj;:")
     global obj
     obj = _obj

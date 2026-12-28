@@ -82,6 +82,7 @@ class ObjectEditorWindow(QWidget):
         self.hide_ui()
 
     def setup(self, obj: arcade.Sprite):
+        print("ObjectEditorWindow;:setup;:")
         self.obj = obj
         self.name_edit.setText(str(obj.entity_name))
         self.texture_entry.setText(str(obj.texture.file_path))

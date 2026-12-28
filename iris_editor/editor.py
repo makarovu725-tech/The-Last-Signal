@@ -29,11 +29,10 @@ SCENE_EDITOR = None
 OBJECT_EDITOR = None
 TIMER = QTimer()
 
-scene: Scene
+scene: Scene = None
 
 
 def init() -> None:
-    pass
     print(f'Editor;:init;:')
     global APP
     global LEVEL_WINDOW
@@ -50,16 +49,19 @@ def init() -> None:
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)
     SCENE_EDITOR.sprite_action.triggered.connect(SceneEditorModule.add_sprite_to_scene)
     SceneEditorModule.update.connect(SCENE_EDITOR.setup)
-    SCENE_EDITOR.selected.connect(lambda arg: ObjectEditorWindow.setup(OBJECT_EDITOR, arg))
-    SCENE_EDITOR.selected.connect(lambda arg: ObjectEditor.set_obj(arg))
 
     OBJECT_EDITOR = ObjectEditorWindow(APP)
+
     OBJECT_EDITOR.name_edit.editingFinished.connect(lambda checked=False: ObjectEditor.set_name(OBJECT_EDITOR.name_edit.text()))
     OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_texture(OBJECT_EDITOR.texture_entry.text()))
     OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_x(str_to_float(OBJECT_EDITOR.pos_x.text())))
     OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(str_to_float(OBJECT_EDITOR.pos_y.text())))
     OBJECT_EDITOR.scale_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_x(str_to_float(OBJECT_EDITOR.scale_x.text())))
     OBJECT_EDITOR.scale_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_y(str_to_float(OBJECT_EDITOR.scale_y.text())))
+
+    SCENE_EDITOR.selected.connect(lambda arg: OBJECT_EDITOR.setup(arg))
+    SCENE_EDITOR.selected.connect(lambda arg: ObjectEditor.set_obj(arg))
+    SCENE_EDITOR.selected.connect(OBJECT_EDITOR.show_ui)
 
     EditorLogic.save_signal.connect(lambda: SceneSelector.save_scene(scene))
 
@@ -72,10 +74,14 @@ def init() -> None:
 
 
 def update():
+    global scene
     global OBJECT_EDITOR
     if EditorLogic.dragging_sprite:
         OBJECT_EDITOR.setup(EditorLogic.dragging_sprite)
         ObjectEditor.set_obj(EditorLogic.dragging_sprite)
+    if scene:
+        SCENE_EDITOR.setup(scene)
+        SceneEditorModule.set_scene(scene)
 
 
 def init_editor_ui(all) -> None:

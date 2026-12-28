@@ -42,6 +42,7 @@ class SceneEditor(QWidget):
         self.scene_buttons: list[QPushButton] = []
 
     def setup(self, scene: Scene):
+        #print(f'SceneEditorWindow;:setup;:')
         # Очищаем старые кнопки
         for button in self.scene_buttons:
             button.deleteLater()
@@ -52,6 +53,7 @@ class SceneEditor(QWidget):
         # Игрок
         player_button = QPushButton('Игрок', parent=self)
         player_button.clicked.connect(lambda checked=False, arg=scene.player: self.selected.emit(arg))
+        player_button.resize(400, player_button.height())
         player_button.move(0, y * 30)
         self.scene_buttons.append(player_button)
         player_button.show()
@@ -61,6 +63,7 @@ class SceneEditor(QWidget):
         for enemy in scene.enemys:
             enemy_button = QPushButton(enemy.entity_name, parent=self)
             enemy_button.clicked.connect(lambda checked=False, arg=enemy: self.selected.emit(arg))
+            enemy_button.resize(400, enemy_button.height())
             enemy_button.move(0, y * 30)
             self.scene_buttons.append(enemy_button)
             enemy_button.show()
@@ -70,6 +73,7 @@ class SceneEditor(QWidget):
         for sprite in scene.sprites:
             sprite_button = QPushButton(sprite.entity_name, parent=self)
             sprite_button.clicked.connect(lambda checked=False, arg=sprite: self.selected.emit(arg))
+            sprite_button.resize(400, sprite_button.height())
             sprite_button.move(0, y * 30)
             self.scene_buttons.append(sprite_button)
             sprite_button.show()
@@ -79,6 +83,7 @@ class SceneEditor(QWidget):
         for wall in scene.walls:
             wall_button = QPushButton(wall.entity_name, parent=self)
             wall_button.clicked.connect(lambda checked=False, arg=wall: self.selected.emit(arg))
+            wall_button.resize(400, wall_button.height())
             wall_button.move(0, y * 30)
             self.scene_buttons.append(wall_button)
             wall_button.show()
