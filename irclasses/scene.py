@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from irclasses.entities import *
+from pathlib import Path
 import arcade
 import json
 

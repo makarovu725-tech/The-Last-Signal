@@ -10,7 +10,7 @@
             0.3,
             0.3
         ],
-        "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\player\\player.png"
+        "texture": "assets/images/player/player.png"
     },
     "sprites": [
         {
@@ -23,7 +23,7 @@
                 1,
                 1
             ],
-            "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\warehouse\\bg.png"
+            "texture": "assets/images/warehouse/bg.png"
         }
     ],
     "enemys": [
@@ -37,7 +37,7 @@
                 0.3,
                 0.3
             ],
-            "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\tiranide_medium\\tiranide_medium0.png"
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png"
         }
     ],
     "walls": [
@@ -51,7 +51,7 @@
                 1,
                 1
             ],
-            "texture": "C:\\Users\\Пользователь\\Documents\\Яндекс лицей\\Проекты\\The-Last-Signal\\assets\\images\\warehouse\\floor.png"
+            "texture": "assets/images/warehouse/floor.png"
         }
     ]
 }
