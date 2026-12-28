@@ -1,5 +1,5 @@
 {
-    "player": {"texture": "assets/images/player/player.png", "pos": [100, 300], "scale": 0.5},
+    "player": {"texture": "assets/images/player/player.png", "pos": [100, 300], "scale": 0.3},
     "camera": {"pos": [0, 0]},
     "generator": {"pos": [0, 0]},
     "guns": [],

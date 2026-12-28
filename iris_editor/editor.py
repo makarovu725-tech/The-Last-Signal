@@ -57,13 +57,15 @@ def init() -> None:
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
 
-    Drawing.init(None, None, None, EditorLogic.on_mouse_press,
+    Drawing.init(EditorLogic.update, EditorLogic.on_key_press, EditorLogic.on_key_release, EditorLogic.on_mouse_press,
                  EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release)
     Drawing.closed.connect(APP.quit)
 
 
 def update():
-    Drawing.update()
+    global OBJECT_EDITOR
+    if EditorLogic.dragging_sprite:
+        OBJECT_EDITOR.setup(EditorLogic.dragging_sprite)
 
 
 def init_editor_ui(all) -> None:
@@ -82,6 +84,7 @@ def start() -> None:
 
     TIMER.setInterval(10)
     TIMER.timeout.connect(Drawing.update)
+    TIMER.timeout.connect(update)
     TIMER.start()
 
     arcade.run()

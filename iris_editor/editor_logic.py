@@ -5,6 +5,23 @@ dragging_sprite = None
 scene: Scene = None
 
 
+def update(delta_time):
+    pass
+
+
+def on_key_press(self, key, modifiers):
+    global is_on_ground, velocity_y
+    # symbol — нажатая клавиша (значение из arcade.key)
+    # modifiers — битовая маска (Shift, Ctrl, Alt и т.п.)
+    pass
+
+
+def on_key_release(self, key, modifiers):
+    # symbol — клавиша, которая была отпущена
+    # modifiers — битовая маска (Shift, Ctrl, Alt и т.п.)
+    pass
+
+
 def on_mouse_press(self, x, y, button, modifiers):
     global dragging_sprite
     if button == arcade.MOUSE_BUTTON_LEFT:

@@ -4,7 +4,7 @@ obj: arcade.Sprite
 
 
 def set_name(name: str):
-    obj.name = name
+    obj.entity_name = name
 
 
 def change_x(x: float):
@@ -16,7 +16,7 @@ def change_y(y: float):
 
 
 def change_scale(scale: float):
-    obj.set_scale(scale)
+    obj.scale = scale
 
 
 def change_texture(texture_path: str):

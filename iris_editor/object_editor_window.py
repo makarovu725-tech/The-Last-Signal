@@ -1,5 +1,5 @@
 """Окно для редактирования сцены"""
-from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QLineEdit, QComboBox, QLabel
+from PyQt6.QtWidgets import QApplication, QWidget, QLineEdit, QLabel
 from PyQt6.QtCore import pyqtSignal
 from irclasses.scene import *
 import arcade
@@ -26,29 +26,58 @@ class ObjectEditorWindow(QWidget):
         self.move(width - 400, 0)
 
         # Текстура
+        self.texture_label = QLabel('Текстура', parent=self)
+        self.texture_label.resize(400, self.texture_label.height())
+        self.texture_label.move(0, 0 * 30)
+
         self.texture_entry = QLineEdit(parent=self)
         self.texture_entry.resize(400, self.texture_entry.height())
-        self.texture_entry.move(0, 0)
+        self.texture_entry.move(0, 1 * 30)
 
         # Имя
+        self.name_label = QLabel('Имя', parent=self)
+        self.name_label.resize(400, self.name_label.height())
+        self.name_label.move(0, 2 * 30)
+
         self.name = QLineEdit(parent=self)
         self.name.resize(400, self.name.height())
-        self.name.move(0, 30)
+        self.name.move(0, 3 * 30)
 
         # X
+        self.pos_x_label = QLabel('Положение X', parent=self)
+        self.pos_x_label.resize(400, self.pos_x_label.height())
+        self.pos_x_label.move(0, 4 * 30)
+
         self.pos_x = QLineEdit(parent=self)
         self.pos_x.resize(400, self.pos_x.height())
-        self.pos_x.move(0, 2 * 30)
+        self.pos_x.move(0, 5 * 30)
 
         # Y
+        self.pos_y_label = QLabel('Положение Y', parent=self)
+        self.pos_y_label.resize(400, self.pos_y_label.height())
+        self.pos_y_label.move(0, 6 * 30)
+
         self.pos_y = QLineEdit(parent=self)
         self.pos_y.resize(400, self.pos_y.height())
-        self.pos_y.move(0, 3 * 30)
+        self.pos_y.move(0, 7 * 30)
 
-        # Размер
-        self.scale = QLineEdit(parent=self)
-        self.scale.resize(400, self.scale.height())
-        self.scale.move(0, 4 * 30)
+        # Размер X
+        self.scale_x_label = QLabel('Размер X', parent=self)
+        self.scale_x_label.resize(400, self.scale_x_label.height())
+        self.scale_x_label.move(0, 8 * 30)
+
+        self.scale_x = QLineEdit(parent=self)
+        self.scale_x.resize(400, self.scale_x.height())
+        self.scale_x.move(0, 9 * 30)
+
+        # Размер Y
+        self.scale_y_label = QLabel('Размер Y', parent=self)
+        self.scale_y_label.resize(400, self.scale_y_label.height())
+        self.scale_y_label.move(0, 10 * 30)
+
+        self.scale_y = QLineEdit(parent=self)
+        self.scale_y.resize(400, self.scale_y.height())
+        self.scale_y.move(0, 11 * 30)
 
     def setup(self, obj: arcade.Sprite):
         self.obj = obj
@@ -56,7 +85,8 @@ class ObjectEditorWindow(QWidget):
             self.name.setText(obj.entity_name)
         self.pos_x.setText(str(obj.center_x))
         self.pos_y.setText(str(obj.center_y))
-        self.scale.setText(str(obj.scale))
+        self.scale_x.setText(str(obj.scale[0]))
+        self.scale_y.setText(str(obj.scale[1]))
 
 
 
