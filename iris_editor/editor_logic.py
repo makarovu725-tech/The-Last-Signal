@@ -32,9 +32,17 @@ def on_mouse_press(self, x, y, button, modifiers):
     if button == arcade.MOUSE_BUTTON_LEFT:
         if scene:
             # проверяем попадание по пикселям; hit_box учитывает прозрачность PNG
-            hits = arcade.get_sprites_at_point((x, y), scene.sprites)
-            if hits:
-                dragging_sprite = hits[-1]
+            hits = []
+            hits.append(arcade.get_sprites_at_point((x, y), scene.sprites))
+            hits.append(arcade.get_sprites_at_point((x, y), scene.walls))
+            hits.append(arcade.get_sprites_at_point((x, y), scene.enemys))
+            hits.append(arcade.get_sprites_at_point((x, y), scene.guns))
+            hits.append(arcade.get_sprites_at_point((x, y), scene.generator))
+            hits.append(arcade.get_sprites_at_point((x, y), scene.player_list))
+            hits.append(arcade.get_sprites_at_point((x, y), scene.effects))
+            arr = list(filter(lambda x: len(x) != 0, hits))
+            if arr:
+                dragging_sprite = arr[-1][-1]
 
 
 def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
