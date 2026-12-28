@@ -10,10 +10,6 @@ Engine.init()
 # Создаём сцену из json файла
 scene = Scene()
 
-scene.from_json("assets/levels/level1.json")
-scene.setup()
-scene.init()
-
 # Устанавливаем сцену
 Engine.set_scene(scene)
 

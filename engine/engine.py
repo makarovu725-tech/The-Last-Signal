@@ -45,4 +45,5 @@ def get_project() -> dict:
 
 def start():
     print(f'Engine;:start;:')
+    change_scene_to_file(get_project()["main_scene"])
     arcade.run()
