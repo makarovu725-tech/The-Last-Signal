@@ -19,7 +19,6 @@ def update(delta_time):
     scene.player.center_y += velocity_y * delta_time
     collisions = arcade.check_for_collision_with_list(scene.player, scene.walls)
     if collisions:
-        print('Столкновение!')
         is_on_ground = True
         velocity_y = 0
         scene.player.bottom = collisions[0].top

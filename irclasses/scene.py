@@ -2,9 +2,6 @@ from dataclasses import dataclass
 from irclasses.entities import *
 import arcade
 import json
-#Константы
-WIDTH = 1920
-HEIGHT = 1080
 
 @dataclass
 class Scene:
@@ -63,11 +60,14 @@ class Scene:
                                        json_sprite['pos'][1])
                 self.enemys.append(sprite)
                 
-        # Пол
-        floor = arcade.Sprite("assets/images/warehouse/floor.png", 1)
-        floor.center_x = WIDTH / 2
-        floor.center_y = floor.height / 2
-        self.walls.append(floor)
+        # Стены
+        if 'walls' in d.keys():
+            for json_sprite in d['walls']:
+                sprite = arcade.Sprite(json_sprite['texture'],
+                                       json_sprite['scale'],
+                                       json_sprite['pos'][0],
+                                       json_sprite['pos'][1])
+                self.walls.append(sprite)
 
 
     def to_json(file_path: str):
