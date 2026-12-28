@@ -50,6 +50,17 @@ def on_key_release(self, key, modifiers):
         scene.player.change_y = 0
 
 
+def on_mouse_press(self, x, y, button, modifiers):
+    pass
+
+
+def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
+    pass
+
+
+def on_mouse_release(self, x, y, button, modifiers):
+    pass
+
 
 def set_scene(_scene: Scene):
     global scene

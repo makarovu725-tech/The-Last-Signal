@@ -1,42 +1,71 @@
 import arcade
 from irclasses.scene import *
+from libs.signal import *
 
 WINDOW = None
 WIDTH = 1920
 HEIGHT = 1080
 UI_CAMERA = None
 scene: Scene = None
+closed = Signal()
 
 
 class GameView(arcade.Window):
-    def __init__(self, update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last Signal"):
+    def __init__(self, update_def, key_press_def, key_release_def, mouse_press_def, mouse_drag_def, mouse_release_def, width = 1920, height = 1080, title = "The Last Signal"):
         super().__init__(width, height, title)
         self.update_def = update_def
         self.key_press_def = key_press_def
         self.key_release_def = key_release_def
+        self.mouse_press_def = mouse_press_def
+        self.mouse_drag_def = mouse_drag_def
+        self.mouse_release_def = mouse_release_def
 
     def on_draw(self):
         if scene:
             draw(scene, self)
 
     def on_update(self, delta_time):
-        self.update_def(delta_time)
+        if self.update_def:
+            self.update_def(delta_time)
+
+    def on_mouse_press(self, x, y, button, modifiers):
+        if self.mouse_press_def:
+            self.mouse_press_def(self, x, y, button, modifiers)
+
+    def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
+        if self.mouse_drag_def:
+            self.mouse_drag_def(self, x, y, dx, dy, buttons, modifiers)
+
+    def on_mouse_release(self, x, y, button, modifiers):
+        if self.mouse_release_def:
+            self.mouse_release_def(self, x, y, button, modifiers)
 
     def on_key_press(self, symbol, modifiers):
-        self.key_press_def(self, symbol, modifiers)
+        if self.key_press_def:
+            self.key_press_def(self, symbol, modifiers)
 
     def on_key_release(self, symbol, modifiers):
-        self.key_release_def(self, symbol, modifiers)
+        if self.key_release_def:
+            self.key_release_def(self, symbol, modifiers)
+
+    def refresh(self):
+        if scene:
+            self.on_draw()
+            self.flip()
+
+    def on_close(self):
+        closed.emit()
+        super().on_close()
 
 
-def init(update_def, key_press_def, key_release_def, width = 1920, height = 1080, title = "The Last Signal"):
+def init(update_def, key_press_def, key_release_def, mouse_press_def, mouse_drag_def, mouse_release_def, width = 1920, height = 1080, title = "The Last Signal"):
     """Инициализирует модуль отрисовки"""
     global WINDOW
     global WIDTH
     global HEIGHT
     global UI_CAMERA
 
-    WINDOW = GameView(update_def, key_press_def, key_release_def, width, height, title)
+    WINDOW = GameView(update_def, key_press_def, key_release_def, mouse_press_def, mouse_drag_def, mouse_release_def, width, height, title)
     WIDTH = width
     HEIGHT = height
     UI_CAMERA = arcade.Camera2D()
@@ -55,6 +84,10 @@ def draw(game_scene: Scene, window: GameView):
     game_scene.player_list.draw()
     game_scene.bullets.draw()
     game_scene.effects.draw()
+
+
+def update():
+    WINDOW.refresh()
 
 
 def set_scene(_scene: Scene):
