@@ -5,6 +5,9 @@
         {"texture": "assets/images/warehouse/bg.png", "pos": [0, 0], "scale": 1}
     ],
     "enemys": [
-        {"texture": "assets/images/tiranides/low.png", "pos": [700, 400], "scale": 1}
+        {"texture": "assets/images/tiranide_medium/tiranide_medium0.png", "pos": [700, 400], "scale": 0.3}
+    ],
+    "walls": [
+        {"texture": "assets/images/warehouse/floor.png", "pos": [0, 0], "scale": 1}
     ]
 }
