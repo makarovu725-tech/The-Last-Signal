@@ -8,20 +8,27 @@ import json
 scene: Scene | None = None
 
 
+project = {}
+
+
 def init():
+    global project
+    project = get_project()
     print(f'Engine;:init;:')
     print("Iris Engine 2026 - Все права защищены")
     GameLogic.init()
     Drawing.init(GameLogic.update, GameLogic.on_key_press,
                  GameLogic.on_key_release,GameLogic.on_mouse_press,
-                 GameLogic.on_mouse_drag, GameLogic.on_mouse_release)
+                 GameLogic.on_mouse_drag, GameLogic.on_mouse_release,
+                 project['screen_width'], project['screen_height'],
+                 project['name'], project['resizeble'])
 
 
 def change_scene_to_file(file_path: str):
     print(f'Engine;:change_scene_to_file;:')
     scene = Scene()
     scene.from_json(file_path)
-    scene.setup()
+    scene.setup(project['screen_width'], project['screen_height'])
     scene.init()
     set_scene(scene)
 

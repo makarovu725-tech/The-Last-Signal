@@ -34,7 +34,6 @@ def update(delta_time):
     col = arcade.check_for_collision_with_list(scene.player, scene.enemys)
     if col:
         scene.player.take_damage(0.05)
-    print(scene.player.health)
 
     # Настройка врага
     for enemy in scene.enemys:
