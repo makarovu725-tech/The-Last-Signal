@@ -7,6 +7,8 @@ dragging_sprite = None
 scene: Scene = None
 
 save_signal = Signal()
+delete_signal = Signal()
+copy_signal = Signal()
 
 
 def update(delta_time):
@@ -19,6 +21,12 @@ def on_key_press(self, key, modifiers):
     if key == arcade.key.S and modifiers & arcade.key.MOD_CTRL:
         print('EditorLogic;:on_key_press;: Вызвано сохранение;:')
         save_signal.emit()
+    if key == arcade.key.D and modifiers & arcade.key.MOD_CTRL:
+        print('EditorLogic;:on_key_press;: Вызвано дублирование;:')
+        copy_signal.emit()
+    if key == arcade.key.DELETE:
+        print('EditorLogic;:on_key_press;: Вызвано удаление;:')
+        delete_signal.emit()
 
 
 def on_key_release(self, key, modifiers):
