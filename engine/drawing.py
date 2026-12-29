@@ -11,8 +11,11 @@ closed = Signal()
 
 
 class GameView(arcade.Window):
-    def __init__(self, update_def, key_press_def, key_release_def, mouse_press_def, mouse_drag_def, mouse_release_def, width = 1920, height = 1080, title = "The Last Signal", resizeble=True):
-        super().__init__(width, height, title, resizable=resizeble)
+    def __init__(self, update_def, key_press_def, key_release_def,
+                 mouse_press_def, mouse_drag_def,mouse_release_def,
+                 width = 1920, height = 1080, title = "The Last Signal",
+                 resizeble=False, fullscreen=True):
+        super().__init__(width, height, title, fullscreen, resizeble)
         self.update_def = update_def
         self.key_press_def = key_press_def
         self.key_release_def = key_release_def
@@ -71,14 +74,17 @@ class GameView(arcade.Window):
         )
 
 
-def init(update_def, key_press_def, key_release_def, mouse_press_def, mouse_drag_def, mouse_release_def, width = 1920, height = 1080, title = "The Last Signal", resizeble=True):
+def init(update_def, key_press_def, key_release_def, mouse_press_def,
+         mouse_drag_def, mouse_release_def, width = 1920, height = 1080,
+         title = "The Last Signal", resizeble=False):
     """Инициализирует модуль отрисовки"""
     global WINDOW
     global WIDTH
     global HEIGHT
     global UI_CAMERA
 
-    WINDOW = GameView(update_def, key_press_def, key_release_def, mouse_press_def, mouse_drag_def, mouse_release_def, width, height, title, resizeble=True)
+    WINDOW = GameView(update_def, key_press_def, key_release_def, mouse_press_def,
+                      mouse_drag_def, mouse_release_def, width, height, title, resizeble=resizeble)
     WIDTH = width
     HEIGHT = height
     UI_CAMERA = arcade.Camera2D()
