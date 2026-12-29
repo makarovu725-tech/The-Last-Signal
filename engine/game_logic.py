@@ -72,21 +72,29 @@ def update(delta_time):
         # Горизонтальное движение
         enemy.center_x += enemy.change_x * delta_time
 
+        # Сохраняем нижнюю границу врага до движения
+        previous_bottom = enemy.bottom
+
         # Гравитация
         enemy.velocity_y -= GRAVITY * delta_time
         enemy.center_y += enemy.velocity_y * delta_time
 
-        # Столкновение с платформами
-        collisions = arcade.check_for_collision_with_list(
-            enemy, scene.walls
-        )
+        # По умолчанию считаем, что враг находится в воздухе
+        enemy.is_on_ground = False
 
-        if collisions:
-            enemy.velocity_y = 0
-            enemy.bottom = collisions[0].top
-            enemy.is_on_ground = True
-        else:
-            enemy.is_on_ground = False
+        # Проверяем приземление на платформы
+        for wall in scene.walls:
+            if (
+                enemy.velocity_y < 0
+                and previous_bottom >= wall.top
+                and enemy.bottom <= wall.top
+                and enemy.right > wall.left
+                and enemy.left < wall.right
+            ):
+                enemy.bottom = wall.top
+                enemy.velocity_y = 0
+                enemy.is_on_ground = True
+                break
 
 
 def on_key_press(self, key, modifiers):
