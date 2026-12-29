@@ -95,6 +95,7 @@ def draw(game_scene: Scene, window: GameView):
     """Отрисовывает то, что в игре"""
     window.clear()
     scene.camera.use()
+    # Создаём список списков со всеми обьектами сцены
     scene_objects = [
         game_scene.sprites,
         game_scene.walls,
@@ -107,9 +108,10 @@ def draw(game_scene: Scene, window: GameView):
         game_scene.effects
     ]
 
+    # Превращаем список списков в один список спрайтами
     draw_list = [element for sublist in scene_objects for element in sublist]
 
-    for sprite in sorted(draw_list, key=lambda x: x.z_index):
+    for sprite in sorted(draw_list, key=lambda x: x.z_index): # Отрисовываем все спрайты в пояредке z_index
         arcade.draw_sprite(sprite)
 
 
