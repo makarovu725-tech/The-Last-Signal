@@ -112,7 +112,7 @@ class Scene:
         pos = [self.player.center_x, self.player.center_y]
         scale = [self.player.scale_x, self.player.scale_y]
         texture_path = Path(self.player.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-        root["player"] = {"name": self.player.entity_name, "pos": pos, "scale": scale, "texture": texture_path}
+        root["player"] = {"name": self.player.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": self.player.z_index}
 
         # Стандартные спрайты
         sprites_arr = []
