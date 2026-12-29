@@ -3,6 +3,8 @@ from irclasses.entities import *
 
 from libs.signal import *
 
+import copy
+
 import arcade
 
 scene: Scene = None
@@ -43,4 +45,9 @@ def set_scene(_scene: Scene):
 
 def delete_sprite(sprite: arcade.Sprite):
     sprite.sprite_lists[0].remove(sprite)
+    update.emit(scene)
+
+
+def copy_sprite(sprite: arcade.Sprite):
+    sprite.sprite_lists[0].append(copy.deepcopy(sprite))
     update.emit(scene)

@@ -67,6 +67,8 @@ def init() -> None:
     SCENE_EDITOR.selected.connect(ObjectEditor.set_obj)
 
     EditorLogic.save_signal.connect(lambda: SceneSelector.save_scene(scene))
+    EditorLogic.delete_signal.connect(lambda: SceneEditorModule.delete_sprite(OBJECT_EDITOR.obj))
+    EditorLogic.copy_signal.connect(lambda: SceneEditorModule.copy_sprite(OBJECT_EDITOR.obj))
 
     for btn in LEVEL_WINDOW.buttons:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
