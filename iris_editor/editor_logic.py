@@ -41,13 +41,14 @@ def on_mouse_press(self, x, y, button, modifiers):
         if scene:
             # проверяем попадание по пикселям; hit_box учитывает прозрачность PNG
             hits = []
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.sprites))
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.walls))
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.enemys))
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.guns))
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.generator))
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.player_list))
-            hits.append(arcade.get_sprites_at_point((x + scene.camera.position.x, y + scene.camera.position.y), scene.effects))
+            world_pos = scene.camera.unproject((x, y))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.sprites))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.walls))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.enemys))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.guns))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.generator))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.player_list))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.effects))
             arr = list(filter(lambda x: len(x) != 0, hits))
             if arr:
                 dragging_sprite = arr[-1][-1]
