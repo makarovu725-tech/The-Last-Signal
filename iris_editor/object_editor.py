@@ -42,6 +42,12 @@ def change_texture(texture_path: str):
             print(f'Во время загрузки текстуры произошла ошибка: {e}')
 
 
+def change_index(index: int):
+    global obj
+    if obj:
+        obj.z_index = index
+
+
 def set_obj(_obj: arcade.Sprite):
     print("ObjectEditor;:set_obj;:")
     global obj

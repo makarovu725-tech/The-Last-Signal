@@ -30,6 +30,7 @@ OBJECT_EDITOR = None
 TIMER = QTimer()
 
 scene: Scene = None
+project = Engine.get_project()
 
 
 def init() -> None:
@@ -40,6 +41,8 @@ def init() -> None:
     global OBJECT_EDITOR
 
     APP = QApplication(sys.argv)
+
+    SceneSelector.init(project)
 
     LEVEL_WINDOW = LevelSelector(APP)
     LEVEL_WINDOW.setup(SceneSelector.get_scenes())
@@ -63,6 +66,7 @@ def init() -> None:
     OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(str_to_float(OBJECT_EDITOR.pos_y.text())))
     OBJECT_EDITOR.scale_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_x(str_to_float(OBJECT_EDITOR.scale_x.text())))
     OBJECT_EDITOR.scale_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_y(str_to_float(OBJECT_EDITOR.scale_y.text())))
+    OBJECT_EDITOR.index_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_index(str_to_int(OBJECT_EDITOR.index_entry.text())))
 
     SCENE_EDITOR.selected.connect(OBJECT_EDITOR.setup)
     SCENE_EDITOR.selected.connect(ObjectEditor.set_obj)
@@ -75,7 +79,8 @@ def init() -> None:
         btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
 
     Drawing.init(EditorLogic.update, EditorLogic.on_key_press, EditorLogic.on_key_release, EditorLogic.on_mouse_press,
-                 EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release)
+                 EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release, project['screen_width'], project['screen_height'],
+                 project['name'], True, False, project['vsync'])
     Drawing.closed.connect(APP.quit)
 
 
@@ -116,7 +121,7 @@ def change_scene_to_file(file_path: str):
     print(f'Editor;:change_scene_to_file;:')
     scene = Scene('none')
     scene.from_json(file_path)
-    scene.setup()
+    scene.setup(project['screen_width'], project['screen_height'])
     scene.init()
     set_scene(scene)
     update()

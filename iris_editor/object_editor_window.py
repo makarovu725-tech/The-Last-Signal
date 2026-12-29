@@ -93,6 +93,16 @@ class ObjectEditorWindow(QWidget):
         self.scale_y.resize(400, self.scale_y.height())
         self.scale_y.move(0, 11 * 30)
 
+        # Индекс
+        self.index_label = QLabel('Z индекс', parent=self)
+        self.index_label.resize(400, self.index_label.height())
+        self.index_label.move(0, 12 * 30)
+
+        self.index_entry = QLineEdit(parent=self)
+        self.index_entry.editingFinished.connect(self.update_emit)
+        self.index_entry.resize(400, self.index_entry.height())
+        self.index_entry.move(0, 13 * 30)
+
         self.hide_ui()
 
     def select_texture(self):
@@ -119,6 +129,7 @@ class ObjectEditorWindow(QWidget):
         self.pos_y.setText(str(obj.center_y))
         self.scale_x.setText(str(obj.scale[0]))
         self.scale_y.setText(str(obj.scale[1]))
+        self.index_entry.setText(str(obj.z_index))
         self.show_ui()
 
     def hide_ui(self):
@@ -135,6 +146,7 @@ class ObjectEditorWindow(QWidget):
         self.texture_label.hide()
         self.texture_entry.hide()
         self.texture_button.hide()
+        self.index_entry.hide()
 
     def show_ui(self):
         self.name_label.show()
@@ -150,6 +162,7 @@ class ObjectEditorWindow(QWidget):
         self.texture_label.show()
         self.texture_entry.show()
         self.texture_button.show()
+        self.index_entry.show()
 
 
 

@@ -4,6 +4,12 @@ import json
 import os
 
 levels_folder: str = "assets/levels/"
+project: dict = None
+
+
+def init(_project: dict):
+    global project
+    project = _project
 
 
 def get_scenes() -> list[str]:
@@ -13,7 +19,7 @@ def get_scenes() -> list[str]:
 def get_scene(level_name: str) -> Scene:
     scene = Scene()
     scene.from_json(levels_folder + level_name)
-    scene.setup()
+    scene.setup(project['screen_width'], project['screen_height'])
     scene.init()
     return scene
 
