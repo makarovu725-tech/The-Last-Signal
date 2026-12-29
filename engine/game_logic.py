@@ -7,7 +7,6 @@ PLAYER_SPEED = 800
 ENEMY_SPEED = 180
 scene: Scene = None
 is_on_ground_for_player = True
-is_on_ground_for_enemy = True
 velocity_y = 0
 
 def init():
@@ -17,7 +16,7 @@ def update(delta_time):
     #Камера
     scene.camera.position = scene.player.position
 
-    global velocity_y, is_on_ground_for_player, is_on_ground_for_enemy
+    global velocity_y, is_on_ground_for_player
 
     scene.player.center_x += scene.player.change_x * delta_time
     velocity_y -= GRAVITY * delta_time
@@ -58,7 +57,7 @@ def update(delta_time):
         #Обработка столкновения врага
         collisions = arcade.check_for_collision_with_list(enemy, scene.walls)
         if collisions:
-            is_on_ground_for_enemy = True
+            enemy.is_on_graund = True
             enemy.velocity_y = 0
             enemy.bottom = collisions[0].top
 
