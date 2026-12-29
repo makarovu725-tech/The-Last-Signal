@@ -54,10 +54,6 @@ def update(delta_time):
         enemy.center_y += velocity_y * delta_time
 
 
-            
-            
-
-
 def on_key_press(self, key, modifiers):
     global is_on_ground, velocity_y
     # symbol — нажатая клавиша (значение из arcade.key)
