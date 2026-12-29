@@ -1,5 +1,5 @@
 """Окно для редактирования сцены"""
-from PyQt6.QtWidgets import QApplication, QWidget, QLineEdit, QLabel
+from PyQt6.QtWidgets import QApplication, QWidget, QLineEdit, QLabel, QFileDialog, QPushButton
 from PyQt6.QtCore import pyqtSignal
 from irclasses.scene import *
 import arcade
@@ -33,9 +33,15 @@ class ObjectEditorWindow(QWidget):
         self.texture_label.move(0, 0 * 30)
 
         self.texture_entry = QLineEdit(parent=self)
-        self.texture_entry.resize(400, self.texture_entry.height())
+        self.texture_entry.resize(320, self.texture_entry.height())
         self.texture_entry.editingFinished.connect(self.update_emit)
         self.texture_entry.move(0, 1 * 30)
+
+        self.texture_button = QPushButton('Выбрать', parent=self)
+        self.texture_button.resize(80, self.texture_button.height())
+        self.texture_button.move(320, 1 * 30)
+        self.texture_button.clicked.connect(self.select_texture)
+
 
         # Имя
         self.name_label = QLabel('Имя', parent=self)
@@ -89,6 +95,18 @@ class ObjectEditorWindow(QWidget):
 
         self.hide_ui()
 
+    def select_texture(self):
+        file_path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Выбрать изображение",
+            'assets/images',
+            "Изображения (*.png *.jpg *.jpeg *.bmp *.gif)"
+        )
+        if file_path:
+            self.obj.texture = arcade.load_texture(file_path)
+            self.texture_entry.setText(file_path)
+        self.update_signal.emit()
+
     def update_emit(self, all=None):
         self.update_signal.emit()
 
@@ -116,6 +134,7 @@ class ObjectEditorWindow(QWidget):
         self.scale_y.hide()
         self.texture_label.hide()
         self.texture_entry.hide()
+        self.texture_button.hide()
 
     def show_ui(self):
         self.name_label.show()
@@ -130,6 +149,7 @@ class ObjectEditorWindow(QWidget):
         self.scale_y.show()
         self.texture_label.show()
         self.texture_entry.show()
+        self.texture_button.show()
 
 
 
