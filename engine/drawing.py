@@ -1,4 +1,6 @@
 import arcade
+from arcade.future.light import Light, LightLayer
+
 from irclasses.scene import *
 from libs.signal import *
 
@@ -16,6 +18,8 @@ class GameView(arcade.Window):
                  width = 1920, height = 1080, title = "The Last Signal",
                  resizeble=False, fullscreen=True, vsync=True):
         super().__init__(width, height, title, fullscreen, resizeble, vsync=vsync)
+        self.light_layer = LightLayer(self.width, self.height)
+        self.light_layer.add(Light(100, 700, 200, arcade.color.AERO_BLUE, mode="soft"))
         self.update_def = update_def
         self.key_press_def = key_press_def
         self.key_release_def = key_release_def
@@ -69,6 +73,8 @@ class GameView(arcade.Window):
         if scene is None or scene.camera is None:
             return
 
+        self.light_layer.resize(width, height)
+
         scene.camera.viewport = arcade.LBWH(
             0, 0, width, height
         )
@@ -93,8 +99,6 @@ def init(update_def, key_press_def, key_release_def, mouse_press_def,
 
 def draw(game_scene: Scene, window: GameView):
     """Отрисовывает то, что в игре"""
-    window.clear()
-    scene.camera.use()
     # Создаём список списков со всеми обьектами сцены
     scene_objects = [
         game_scene.sprites,
@@ -108,11 +112,18 @@ def draw(game_scene: Scene, window: GameView):
         game_scene.effects
     ]
 
-    # Превращаем список списков в один список спрайтами
+    # Превращаем список списков в один список со спрайтами
     draw_list = [element for sublist in scene_objects for element in sublist]
+    
+    with window.light_layer:
+        window.clear()
+        scene.camera.use()
 
-    for sprite in sorted(draw_list, key=lambda x: x.z_index): # Отрисовываем все спрайты в пояредке z_index
-        arcade.draw_sprite(sprite)
+        # Отрисовываем все спрайты в порядке z_index
+        for sprite in sorted(draw_list, key=lambda x: x.z_index):
+            arcade.draw_sprite(sprite)
+        
+    window.light_layer.draw()
 
 
 def update():

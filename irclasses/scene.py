@@ -20,6 +20,7 @@ class Scene:
     sprites: arcade.SpriteList = None
     effects: arcade.SpriteList = None
     exits: arcade.SpriteList = None
+    lights: list = None
     path = ""
     _is_init: bool = False
 
@@ -33,6 +34,7 @@ class Scene:
         self.sprites: arcade.SpriteList = arcade.SpriteList()
         self.effects: arcade.SpriteList = arcade.SpriteList()
         self.exits: arcade.SpriteList = arcade.SpriteList()
+        self.lights = [].copy()
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
 
