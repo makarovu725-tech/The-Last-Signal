@@ -21,7 +21,7 @@ def init():
                  GameLogic.on_key_release,GameLogic.on_mouse_press,
                  GameLogic.on_mouse_drag, GameLogic.on_mouse_release,
                  project['screen_width'], project['screen_height'],
-                 project['name'], project['resizeble'])
+                 project['name'], project['resizeble'], project['vsync'])
 
 
 def change_scene_to_file(file_path: str):
