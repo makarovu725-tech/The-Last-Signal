@@ -44,6 +44,7 @@ def init() -> None:
     LEVEL_WINDOW = LevelSelector(APP)
     LEVEL_WINDOW.setup(SceneSelector.get_scenes())
     LEVEL_WINDOW.folder_selected.connect(SceneSelector.set_folder)
+    LEVEL_WINDOW.folder_selected.connect(lambda: LEVEL_WINDOW.setup(SceneSelector.get_scenes()))
 
     SCENE_EDITOR = SceneEditor(APP)
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)

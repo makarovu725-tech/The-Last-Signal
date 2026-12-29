@@ -7,7 +7,7 @@ levels_folder: str = "assets/levels/"
 
 
 def get_scenes() -> list[str]:
-    return os.listdir(levels_folder)
+    return list(filter(lambda x: x.rsplit('.')[-1] == 'json', os.listdir(levels_folder)))
 
 
 def get_scene(level_name: str) -> Scene:
@@ -35,4 +35,4 @@ def set_folder(folder_path: str):
     global levels_folder
     print(f'SceneSelector;:set_folder;: "folder_path" = "{folder_path}";;')
     levels_folder = folder_path
-    print(f'SceneSelector;:set_folder;: "levels_folder" = "{levels_folder}";;')
+    print(f'SceneSelector;:set_folder;: В папке обаружены уровни:{get_scenes()};;')

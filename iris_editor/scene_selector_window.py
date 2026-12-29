@@ -29,6 +29,7 @@ class LevelSelector(QWidget):
         self.buttons: list[QPushButton] = []
 
     def setup(self, folder: list[str]):
+        print(f'LevelSelectorWindow:;setup;: "folder" = {folder};:')
         # Удаляем старые кнопки
         for btn in self.buttons:
             btn.deleteLater()
@@ -37,20 +38,22 @@ class LevelSelector(QWidget):
         # Создаём новые
         y = 1
         for file in folder:
+            print(f'LevelSelectorWindow:;setup;:for file in folder;: "file" = "{file}";:')
             button = QPushButton(file, parent=self)
             button.resize(400, button.height())
             button.move(0, y * 30)
+            button.show()
             self.buttons.append(button)
             y += 1
+        print(f'LevelSelectorWindow:;setup;: "self.buttons" = {self.buttons};:')
 
     def select_folder(self):
         folder_path = QFileDialog.getExistingDirectory(
-            self, "Выбрать папку", "."
+            self, "Выбрать папку", "assets/levels"
         )
         if folder_path:
-            self.setup(folder_path)
-        print(f'LevelSelector:;select_folder;: "folder_path" = "{folder_path}";:')
-        self.folder_selected.emit(folder_path)
+            print(f'LevelSelectorWindow:;select_folder;: "folder_path" = "{folder_path}";:')
+            self.folder_selected.emit(folder_path)
 
 
 
