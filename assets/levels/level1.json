@@ -3,28 +3,41 @@
     "player": {
         "name": "Player",
         "pos": [
-            640.0,
-            506.0
+            359.0,
+            417.0
         ],
         "scale": [
             0.3,
             0.3
         ],
         "texture": "assets/images/player/player.png",
-            "z": 2
+        "z": 2
     },
     "sprites": [
         {
             "name": "BGzfsg",
             "pos": [
-                837.0,
-                424.0
+                873.0,
+                532.0
             ],
             "scale": [
-                1,
-                1
+                1.3,
+                1.3
             ],
-            "texture": "assets/images/warehouse/bg.png",
+            "texture": "assets/images/warehouse/bg.jpeg",
+            "z": -1
+        },
+        {
+            "name": "BGzfsg",
+            "pos": [
+                2621.0,
+                532.0
+            ],
+            "scale": [
+                1.3,
+                1.3
+            ],
+            "texture": "assets/images/warehouse/bg.jpeg",
             "z": -1
         }
     ],
@@ -32,8 +45,8 @@
         {
             "name": "Tiranide",
             "pos": [
-                1205.0,
-                443.0
+                1037.0,
+                427.0
             ],
             "scale": [
                 0.3,
@@ -47,8 +60,8 @@
         {
             "name": "Floor",
             "pos": [
-                838.0,
-                64.0
+                829.0,
+                132.0
             ],
             "scale": [
                 1,
