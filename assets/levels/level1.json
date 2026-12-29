@@ -10,7 +10,8 @@
             0.3,
             0.3
         ],
-        "texture": "assets/images/player/player.png"
+        "texture": "assets/images/player/player.png",
+            "z": 2
     },
     "sprites": [
         {
@@ -23,7 +24,8 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/bg.png"
+            "texture": "assets/images/warehouse/bg.png",
+            "z": -1
         }
     ],
     "enemys": [
@@ -37,7 +39,8 @@
                 0.3,
                 0.3
             ],
-            "texture": "assets/images/tiranide_medium/tiranide_medium0.png"
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
+            "z": 1
         }
     ],
     "walls": [
@@ -51,7 +54,8 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/floor.png"
+            "texture": "assets/images/warehouse/floor.png",
+            "z": 0
         }
     ]
 }

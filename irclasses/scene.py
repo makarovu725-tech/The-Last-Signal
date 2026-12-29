@@ -55,6 +55,7 @@ class Scene:
                              d['player']['pos'][1],
                              0,
                              d['player']['name'])
+        self.player.z_index = d['player']['z']
         self.player.scale_x = d['player']['scale'][0]
         self.player.scale_y = d['player']['scale'][1]
         self.player_list.append(self.player)
@@ -69,6 +70,7 @@ class Scene:
                 sprite.scale_x = json_sprite['scale'][0]
                 sprite.scale_y = json_sprite['scale'][1]
                 sprite.entity_name = json_sprite['name']
+                sprite.z_index = json_sprite['z']
                 self.sprites.append(sprite)
 
         # Враги
@@ -82,6 +84,7 @@ class Scene:
                                json_sprite['name'])
                 enemy.scale_x = json_sprite['scale'][0]
                 enemy.scale_y = json_sprite['scale'][1]
+                enemy.z_index = json_sprite['z']
                 self.enemys.append(enemy)
 
         # Стены
@@ -94,6 +97,7 @@ class Scene:
                 wall.scale_x = json_sprite['scale'][0]
                 wall.scale_y = json_sprite['scale'][1]
                 wall.entity_name = json_sprite['name']
+                wall.z_index = json_sprite['z']
                 self.walls.append(wall)
 
         print(f'Scene;:from_json;: Сцена прочитана;;')
@@ -116,7 +120,7 @@ class Scene:
             pos = [sprite.center_x, sprite.center_y]
             scale = [sprite.scale_x, sprite.scale_y]
             texture_path = Path(sprite.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            sprites_arr.append({"name": sprite.entity_name, "pos": pos, "scale": scale, "texture": texture_path})
+            sprites_arr.append({"name": sprite.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": sprite.z_index})
         root["sprites"] = sprites_arr
 
         # Враги
@@ -125,7 +129,7 @@ class Scene:
             pos = [enemy.center_x, enemy.center_y]
             scale = [enemy.scale_x, enemy.scale_y]
             texture_path = Path(enemy.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            enemy_arr.append({"name": enemy.entity_name, "pos": pos, "scale": scale, "texture": texture_path})
+            enemy_arr.append({"name": enemy.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": enemy.z_index})
         root["enemys"] = enemy_arr
 
         # Стены
@@ -134,7 +138,7 @@ class Scene:
             pos = [wall.center_x, wall.center_y]
             scale = [wall.scale_x, wall.scale_y]
             texture_path = Path(wall.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            wall_arr.append({"name": wall.entity_name, "pos": pos, "scale": scale, "texture": texture_path})
+            wall_arr.append({"name": wall.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": wall.z_index})
         root["walls"] = wall_arr
 
         with open(file_path, mode='w', encoding='utf8') as f:

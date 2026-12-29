@@ -95,15 +95,22 @@ def draw(game_scene: Scene, window: GameView):
     """Отрисовывает то, что в игре"""
     window.clear()
     scene.camera.use()
-    game_scene.sprites.draw()
-    game_scene.walls.draw()
-    game_scene.generator.draw()
-    game_scene.guns.draw()
-    game_scene.exits.draw()
-    game_scene.enemys.draw()
-    game_scene.player_list.draw()
-    game_scene.bullets.draw()
-    game_scene.effects.draw()
+    scene_objects = [
+        game_scene.sprites,
+        game_scene.walls,
+        game_scene.generator,
+        game_scene.guns,
+        game_scene.exits,
+        game_scene.enemys,
+        game_scene.player_list,
+        game_scene.bullets,
+        game_scene.effects
+    ]
+
+    draw_list = [element for sublist in scene_objects for element in sublist]
+
+    for sprite in sorted(draw_list, key=lambda x: x.z_index):
+        arcade.draw_sprite(sprite)
 
 
 def update():
