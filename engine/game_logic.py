@@ -50,7 +50,7 @@ def update(delta_time):
 
         #Дбавляем гравитацию врагу
         enemy.velocity_y -= GRAVITY * delta_time
-        enemy.center_y += velocity_y * delta_time
+        enemy.center_y += enemy.velocity_y * delta_time
 
 
 def on_key_press(self, key, modifiers):
