@@ -3,28 +3,54 @@
     "player": {
         "name": "Player",
         "pos": [
-            640.0,
-            506.0
+            359.0,
+            417.0
         ],
         "scale": [
             0.3,
             0.3
         ],
         "texture": "assets/images/player/player.png",
-            "z": 2
+        "z": 2
     },
     "sprites": [
         {
-            "name": "BGzfsg",
+            "name": "BG1",
             "pos": [
-                837.0,
-                424.0
+                873.0,
+                532.0
             ],
             "scale": [
-                1,
-                1
+                1.3,
+                1.3
             ],
-            "texture": "assets/images/warehouse/bg.png",
+            "texture": "assets/images/warehouse/bg.jpeg",
+            "z": -1
+        },
+        {
+            "name": "BG2",
+            "pos": [
+                2621.0,
+                532.0
+            ],
+            "scale": [
+                1.3,
+                1.3
+            ],
+            "texture": "assets/images/warehouse/bg.jpeg",
+            "z": -1
+        },
+        {
+            "name": "BG2",
+            "pos": [
+                4369.0,
+                532.0
+            ],
+            "scale": [
+                1.3,
+                1.3
+            ],
+            "texture": "assets/images/warehouse/bg.jpeg",
             "z": -1
         }
     ],
@@ -32,8 +58,34 @@
         {
             "name": "Tiranide",
             "pos": [
-                1205.0,
+                989.0,
                 443.0
+            ],
+            "scale": [
+                0.3,
+                0.3
+            ],
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
+            "z": 1
+        },
+        {
+            "name": "Tiranide",
+            "pos": [
+                2351.0,
+                564.0
+            ],
+            "scale": [
+                0.3,
+                0.3
+            ],
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
+            "z": 1
+        },
+        {
+            "name": "Tiranide",
+            "pos": [
+                3890.0,
+                419.0
             ],
             "scale": [
                 0.3,
@@ -47,8 +99,34 @@
         {
             "name": "Floor",
             "pos": [
-                838.0,
-                64.0
+                834.0,
+                132.0
+            ],
+            "scale": [
+                1,
+                1
+            ],
+            "texture": "assets/images/warehouse/floor.png",
+            "z": 0
+        },
+        {
+            "name": "Floor",
+            "pos": [
+                2502.0,
+                240.0
+            ],
+            "scale": [
+                1,
+                1
+            ],
+            "texture": "assets/images/warehouse/floor.png",
+            "z": 0
+        },
+        {
+            "name": "Floor",
+            "pos": [
+                4174.0,
+                146.0
             ],
             "scale": [
                 1,

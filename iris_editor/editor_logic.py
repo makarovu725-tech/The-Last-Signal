@@ -41,13 +41,14 @@ def on_mouse_press(self, x, y, button, modifiers):
         if scene:
             # проверяем попадание по пикселям; hit_box учитывает прозрачность PNG
             hits = []
-            hits.append(arcade.get_sprites_at_point((x, y), scene.sprites))
-            hits.append(arcade.get_sprites_at_point((x, y), scene.walls))
-            hits.append(arcade.get_sprites_at_point((x, y), scene.enemys))
-            hits.append(arcade.get_sprites_at_point((x, y), scene.guns))
-            hits.append(arcade.get_sprites_at_point((x, y), scene.generator))
-            hits.append(arcade.get_sprites_at_point((x, y), scene.player_list))
-            hits.append(arcade.get_sprites_at_point((x, y), scene.effects))
+            world_pos = scene.camera.unproject((x, y))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.sprites))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.walls))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.enemys))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.guns))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.generator))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.player_list))
+            hits.append(arcade.get_sprites_at_point(world_pos, scene.effects))
             arr = list(filter(lambda x: len(x) != 0, hits))
             if arr:
                 dragging_sprite = arr[-1][-1]
@@ -58,6 +59,8 @@ def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
     if dragging_sprite:
         dragging_sprite.center_x += dx
         dragging_sprite.center_y += dy
+    if buttons == arcade.MOUSE_BUTTON_MIDDLE:
+        scene.camera.position = arcade.Vec2(scene.camera.position.x - dx, scene.camera.position.y - dy)
 
 
 def on_mouse_release(self, x, y, button, modifiers):

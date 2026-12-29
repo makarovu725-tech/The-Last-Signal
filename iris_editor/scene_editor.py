@@ -10,10 +10,17 @@ import arcade
 scene: Scene = None
 update = Signal(Scene)
 
+
+def get_sprite(texture: str) -> arcade.Sprite:
+    sprite = arcade.Sprite(texture)
+    sprite.z_index = 0
+    return sprite
+
+
 def add_sprite_to_scene() -> None:
     global scene
     if scene:
-        sprite = arcade.Sprite("assets/images/no_texture.png")
+        sprite = get_sprite("assets/images/no_texture.png")
         sprite.entity_name = "NewSprite"
         scene.sprites.append(sprite)
     update.emit(scene)
@@ -32,7 +39,7 @@ def add_wall_to_scene() -> None:
     global scene
     global update
     if scene:
-        wall = arcade.Sprite("assets/images/no_texture.png")
+        wall = get_sprite("assets/images/no_texture.png")
         wall.entity_name = "NewWall"
         scene.walls.append(wall)
     update.emit(scene)
@@ -73,6 +80,8 @@ def copy_sprite(sprite: arcade.Sprite):
     if isinstance(sprite, Enemy):
         new_sprite.speed = sprite.speed
         new_sprite.velocity_y = sprite.velocity_y
+    
+    new_sprite.z_index = sprite.z_index
 
     sprite_list.append(new_sprite)
 
