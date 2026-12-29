@@ -1,6 +1,7 @@
 """Модуль, отвечающий за игровую логику"""
 import arcade
 from irclasses.scene import Scene
+import math
 GRAVITY = 500
 JUMP_SPEED = 450
 PLAYER_SPEED = 800
@@ -31,35 +32,61 @@ def update(delta_time):
     else:
         is_on_ground_for_player = False
 
-
-    #Обработка столкновения с врагом, изменение здоровья
-    collisions = arcade.check_for_collision_with_list(scene.player, scene.enemys)
-    if collisions:
-        scene.player.take_damage(0.05)
-
     # Настройка врага
     for enemy in scene.enemys:
+        # Расстояние между игроком и врагом
         distance_x = scene.player.center_x - enemy.center_x
+        distance_y = scene.player.center_y - enemy.center_y
 
-        if distance_x > 0:
-            enemy.change_x = enemy.speed
-        elif distance_x < 0:
-            enemy.change_x = -enemy.speed
+        distance = math.hypot(distance_x, distance_y)
+
+        # Определяем состояние врага
+        if distance > enemy.detection_range:
+            enemy.state = "idle"
+        elif distance <= enemy.attack_range:
+            enemy.state = "attacking"
         else:
+            enemy.state = "chasing"
+
+        # Поведение врага
+        if enemy.state == "idle":
             enemy.change_x = 0
 
+        elif enemy.state == "chasing":
+            if distance_x > 0:
+                enemy.change_x = enemy.speed
+            elif distance_x < 0:
+                enemy.change_x = -enemy.speed
+            else:
+                enemy.change_x = 0
+
+        elif enemy.state == "attacking":
+            enemy.change_x = 0
+
+            enemy.attack_timer -= delta_time
+
+            if enemy.attack_timer <= 0:
+                scene.player.take_damage(enemy.damage)
+                enemy.attack_timer = enemy.attack_cooldown
+
+        # Горизонтальное движение
         enemy.center_x += enemy.change_x * delta_time
 
-        #Дбавляем гравитацию врагу
+        # Гравитация
         enemy.velocity_y -= GRAVITY * delta_time
         enemy.center_y += enemy.velocity_y * delta_time
 
-        #Обработка столкновения врага
-        collisions = arcade.check_for_collision_with_list(enemy, scene.walls)
+        # Столкновение с платформами
+        collisions = arcade.check_for_collision_with_list(
+            enemy, scene.walls
+        )
+
         if collisions:
-            enemy.is_on_graund = True
             enemy.velocity_y = 0
             enemy.bottom = collisions[0].top
+            enemy.is_on_ground = True
+        else:
+            enemy.is_on_ground = False
 
 
 def on_key_press(self, key, modifiers):

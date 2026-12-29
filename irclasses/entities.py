@@ -16,15 +16,12 @@ class Player(Entity):
 
     def take_damage(self, damage):
         self.health = max(0, self.health - damage)
+        print(f'Враг аттакует, текущее здоровье:{self.health}')
 
 
 class Enemy(Entity):
-    def __init__(self, path_or_texture=None, scale=1, center_x=0, center_y=0,
-                 angle=0, entity_name='Entity', speed=180, **kwargs):
-        super().__init__(
-            path_or_texture, scale, center_x, center_y,
-            angle, entity_name, **kwargs
-        )
+    def __init__(self, path_or_texture=None, scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', speed=180, **kwargs):
+        super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, **kwargs)
 
         # Передвижение и физика
         self.speed = speed
@@ -32,7 +29,7 @@ class Enemy(Entity):
         self.is_on_ground = True
 
         # Характеристики обнаружения и атаки
-        self.detection_range = 300
+        self.detection_range = 600
         self.attack_range = 50
         self.damage = 10
 
