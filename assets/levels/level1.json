@@ -422,21 +422,7 @@
             "texture": "assets/images/warehouse/floor.png"
         }
     ],
-    "lights": [
-        {
-            "entity_name": "CurcleLight",
-            "center_x": 1200,
-            "center_y": 1080,
-            "radius": 500,
-            "color": [
-                255,
-                255,
-                255,
-                255
-            ],
-            "mode": "soft"
-        }
-    ],
+    "lights": [],
     "spot_lights": [
         {
             "entity_name": "SpotLight",
@@ -447,9 +433,9 @@
             "start_radius": 100,
             "end_radius": 800,
             "color": [
-                255,
-                255,
-                255,
+                250,
+                200,
+                100,
                 255
             ],
             "mode": "soft"

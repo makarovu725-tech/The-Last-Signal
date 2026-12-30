@@ -16,7 +16,7 @@ class GameView(arcade.Window):
     def __init__(self, drawing_def, update_def, key_press_def, key_release_def,
                  mouse_press_def, mouse_drag_def,mouse_release_def,
                  width = 1920, height = 1080, title = "The Last Signal",
-                 resizeble=False, fullscreen=True, vsync=True):
+                 resizeble=False, fullscreen=True, vsync=True, atmosphere_color=(64, 64, 64)):
         super().__init__(width, height, title, fullscreen, resizeble, vsync=vsync)
         self.light_layer = LightLayer(self.width, self.height)
         self.dynamic_light_layer = LightLayer(self.width, self.height)
@@ -27,13 +27,13 @@ class GameView(arcade.Window):
         self.mouse_press_def = mouse_press_def
         self.mouse_drag_def = mouse_drag_def
         self.mouse_release_def = mouse_release_def
+        self.atmosphere_color = tuple(atmosphere_color)
 
     def setup(self, _scene: Scene):
         self.light_layer.clear()
         self.dynamic_light_layer.clear()
 
         for light in _scene.lights:
-            print('312')
             self.light_layer.add(light)
 
         for dynamic_light in _scene.spot_lights:
@@ -42,7 +42,7 @@ class GameView(arcade.Window):
     def on_draw(self):
         if scene:
             render_data = pre_render(scene)
-            self.drawing_def(scene, render_data, self)
+            self.drawing_def(scene, render_data, self, self.atmosphere_color)
 
     def on_update(self, delta_time):
         if self.update_def:
@@ -97,7 +97,8 @@ class GameView(arcade.Window):
 def init(update_def, key_press_def, key_release_def, mouse_press_def,
          mouse_drag_def, mouse_release_def, width = 1920, height = 1080,
          title = "The Last Signal", resizeble=False, fullscreen=True, vsync=True,
-         drawing_engine="AdvancedRenderer"):
+         drawing_engine="AdvancedRenderer",
+         atmosphere_color: list | tuple = (64, 64, 64)):
     """Инициализирует модуль отрисовки"""
     global WINDOW
     global WIDTH
@@ -113,7 +114,7 @@ def init(update_def, key_press_def, key_release_def, mouse_press_def,
 
     WINDOW = GameView(draw_def, update_def, key_press_def, key_release_def, mouse_press_def,
                       mouse_drag_def, mouse_release_def, width, height, title, resizeble,
-                      fullscreen, vsync)
+                      fullscreen, vsync, atmosphere_color)
     WIDTH = width
     HEIGHT = height
     UI_CAMERA = arcade.Camera2D()
@@ -161,7 +162,7 @@ def StandardRenderer(game_scene: Scene, render_data: list[IrisObject], window: G
     window.light_layer.draw()
 
 
-def AdvancedRenderer(game_scene: Scene, render_data: list[IrisObject], window: GameView):
+def AdvancedRenderer(game_scene: Scene, render_data: list[IrisObject], window: GameView, atmosphere_color: tuple):
     """Отрисовывает то, что в игре. Поддерживает продвинутые источники света"""
     # Готовим окно к отрисовке
     window.clear()
@@ -195,7 +196,7 @@ def AdvancedRenderer(game_scene: Scene, render_data: list[IrisObject], window: G
         for sprite in sorted(render_data, key=lambda x: x.z_index):
             arcade.draw_sprite(sprite)
     
-    buffer.draw()
+    buffer.draw(ambient_color=atmosphere_color)
 
 
 def update():

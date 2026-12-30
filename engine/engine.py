@@ -26,7 +26,8 @@ def init():
                  get_window_settings()['resizeble'],
                  get_window_settings()['fullscreen'],
                  get_window_settings()['vsync'],
-                 get_render_settings()['draw_engine'])
+                 get_render_settings()['draw_engine'],
+                 get_render_settings()['atmosphere_color'])
 
 
 def change_scene_to_file(file_path: str):
