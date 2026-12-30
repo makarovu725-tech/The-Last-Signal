@@ -41,6 +41,7 @@ class SpotLight:
     end_y: float
     start_radius: float
     end_radius: float
+    steps: int = 4
     color = arcade.color.WHITE
     mode = 'soft'
     entity_name = "SpotLight"

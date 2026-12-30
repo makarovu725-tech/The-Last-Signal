@@ -425,8 +425,8 @@
     "lights": [
         {
             "entity_name": "CurcleLight",
-            "center_x": 600,
-            "center_y": 700,
+            "center_x": 1200,
+            "center_y": 1080,
             "radius": 500,
             "color": [
                 255,
@@ -437,5 +437,22 @@
             "mode": "soft"
         }
     ],
-    "spot_lights": []
+    "spot_lights": [
+        {
+            "entity_name": "SpotLight",
+            "start_x": 1200,
+            "start_y": 1080,
+            "end_x": 1200,
+            "end_y": 0,
+            "start_radius": 100,
+            "end_radius": 800,
+            "color": [
+                255,
+                255,
+                255,
+                255
+            ],
+            "mode": "soft"
+        }
+    ]
 }

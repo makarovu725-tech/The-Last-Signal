@@ -1,10 +1,21 @@
 {
-    "main_scene": "assets/levels/level1.json",
-    "screen_width": 1920,
-    "screen_height": 1080,
-    "fullscreen": true,
-    "debug_level": "hight",
-    "name": "The Last Signal",
-    "resizeble": true,
-    "vsync": true
+    "project": {
+        "main_scene": "assets/levels/level1.json",
+        "debug_level": "hight",
+        "name": "The Last Signal"
+    },
+    
+    "window": {
+        "screen_width": 1920,
+        "screen_height": 1080,
+        "fullscreen": true,
+        "resizeble": true,
+        "vsync": true
+    },
+
+    "render": {
+        "arcade_bg": [0, 0, 0],
+        "atmosphere_color": [0, 0, 0],
+        "draw_engine": "BasicRenderer"
+    }
 }
