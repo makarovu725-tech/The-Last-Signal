@@ -10,8 +10,26 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 class CurcleLight(arcade.future.light.Light):
     """Свет шаром"""
     def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
-        super().__init__(self, center_x, center_y, radius, color, mode)
+        super().__init__(center_x, center_y, radius, color, mode)
         self.entity_name = entity_name
+
+    def from_json(self, json: dict) -> None:
+        self.center_x = json.get("center_x", 0)
+        self.center_y = json.get("center_y", 0)
+        self.radius = json["radius"]
+        #self.color = json.get("color", arcade.color.WHITE)
+        self.mode = json.get("mode", 'soft')
+
+    def to_json(self) -> dict:
+        d = {
+            "entity_name": self.entity_name,
+            "center_x": self.center_x,
+            "center_y": self.center_y,
+            "radius": self.radius,
+            "color": self.color,
+            "mode": self.mode
+            }
+        return d
 
 
 @dataclass
@@ -28,8 +46,8 @@ class SpotLight:
     entity_name = "SpotLight"
 
     def from_json(self, json: dict) -> None:
-        self.start_x = json.get("start_x", [0, 0])[0]
-        self.start_y = json.get("pos", [0, 0])[1]
+        self.start_x = json.get("start_x", 0)
+        self.start_y = json.get("start_y", 0)
         self.end_x = json["end_x"]
         self.end_y = json["end_y"]
         self.start_radius = json["start_radius"]
@@ -115,6 +133,20 @@ class Scene:
                 wall.from_json(json_sprite)
                 self.walls.append(wall)
 
+        # Простой свет
+        if 'lights' in d.keys():
+            for json_light in d['lights']:
+                light = CurcleLight()
+                light.from_json(json_light)
+                self.lights.append(light)
+
+        # Свет конусом
+        if 'spot_lights' in d.keys():
+            for json_light in d['spot_lights']:
+                light = SpotLight(0, 0, 0, 0, 0, 0) # Создаём пустой свет
+                light.from_json(json_light) # Задаём параметры из json
+                self.spot_lights.append(light)
+
         print(f'Scene;:from_json;: Сцена прочитана;;')
 
     def to_json(self, file_path: str):
@@ -134,6 +166,12 @@ class Scene:
 
         # Стены
         root["walls"] = list(map(lambda x: x.to_json(), self.walls))
+
+        # Простой свет
+        root["lights"] = list(map(lambda x: x.to_json(), self.lights))
+
+        # Свет конусом
+        root["spot_lights"] = list(map(lambda x: x.to_json(), self.spot_lights))
 
         with open(file_path, mode='w', encoding='utf8') as f:
             json.dump(root, f, indent=4, ensure_ascii=False)

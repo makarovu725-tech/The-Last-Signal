@@ -3,8 +3,8 @@
     "player": {
         "name": "Entity",
         "pos": [
-            461.0,
-            445.0
+            376.0,
+            638.0
         ],
         "scale": [
             0.3,
@@ -344,8 +344,8 @@
         {
             "name": "Entity",
             "pos": [
-                946.0,
-                842.0
+                991.0,
+                627.0
             ],
             "scale": [
                 0.3,
@@ -357,8 +357,8 @@
         {
             "name": "Entity",
             "pos": [
-                2316.0,
-                915.0
+                2314.0,
+                860.0
             ],
             "scale": [
                 0.3,
@@ -370,8 +370,8 @@
         {
             "name": "Entity",
             "pos": [
-                3872.0,
-                873.0
+                3962.0,
+                849.0
             ],
             "scale": [
                 0.3,
@@ -421,5 +421,21 @@
             "angle": 0,
             "texture": "assets/images/warehouse/floor.png"
         }
-    ]
+    ],
+    "lights": [
+        {
+            "entity_name": "CurcleLight",
+            "center_x": 10,
+            "center_y": 50,
+            "radius": 250,
+            "color": [
+                255,
+                255,
+                255,
+                255
+            ],
+            "mode": "soft"
+        }
+    ],
+    "spot_lights": []
 }

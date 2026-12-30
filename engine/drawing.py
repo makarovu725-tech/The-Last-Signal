@@ -28,6 +28,17 @@ class GameView(arcade.Window):
         self.mouse_release_def = mouse_release_def
         self.future_lighting = future_lighting
 
+    def setup(self, _scene: Scene):
+        self.light_layer.clear()
+        self.dynamic_light_layer.clear()
+
+        for light in _scene.lights:
+            print('312')
+            self.light_layer.add(light)
+
+        for dynamic_light in _scene.spot_lights:
+            self.dynamic_light_layer.add(dynamic_light)
+
     def on_draw(self):
         if scene:
             draw(scene, self)
@@ -75,6 +86,7 @@ class GameView(arcade.Window):
             return
 
         self.light_layer.resize(width, height)
+        self.dynamic_light_layer.resize(width, height)
 
         scene.camera.viewport = arcade.LBWH(
             0, 0, width, height
@@ -140,3 +152,4 @@ def set_scene(_scene: Scene):
     print(f'Drawing;:set_scene;: Установлена сцена;;')
     global scene
     scene = _scene
+    WINDOW.setup(_scene)
