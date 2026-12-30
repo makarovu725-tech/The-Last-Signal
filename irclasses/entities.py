@@ -1,5 +1,6 @@
 """Я решил сложить все эти классы в один скрипт, потому что так удобнее"""
 import arcade
+import math
 
 
 class Entity(arcade.Sprite):
@@ -51,5 +52,18 @@ class Bullet(Entity):
         self.lifetime = lifetime
         self.velocity_x = 0
         self.velocity_y = 0
-        
+
+    #Задаёт пуле направление полёта.
+    def set_direction(self, target_x, target_y):
+        dx = target_x - self.center_x
+        dy = target_y - self.center_y
+        distance = math.hypot(dx, dy)
+        #Проверяем что не ноль и нормализуем скорость
+        if distance != 0:
+            direction_x = dx / distance
+            direction_y = dy / distance
+
+            #Получаем текущую скорость
+            self.velocity_x = direction_x * self.speed
+            self.velocity_y = direction_y * self.speed
         
