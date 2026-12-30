@@ -16,6 +16,6 @@
     "render": {
         "arcade_bg": [0, 0, 0],
         "atmosphere_color": [0, 0, 0],
-        "draw_engine": "BasicRenderer"
+        "draw_engine": "AdvancedRenderer"
     }
 }
