@@ -1,17 +1,44 @@
 """Я решил сложить все эти классы в один скрипт, потому что так удобнее"""
 import arcade
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
-class Entity(arcade.Sprite):
-    def __init__(self, path_or_texture = 'assets/images/no_texture.png', scale = 1, center_x = 0, center_y = 0, angle = 0, entity_name='Entity', **kwargs):
+class IrisObject(arcade.Sprite):
+    """Базовый объект"""
+    def __init__(self, path_or_texture='assets/images/no_texture.png', scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', z_index=0, **kwargs):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, **kwargs)
         self.entity_name = entity_name
-        self.z_index = 0
+        self.z_index = z_index
+
+    def from_json(self, json: dict) -> None:
+        self.center_x = json.get("name", "Entity")
+        self.center_x = json.get("z_index", 0)
+        self.center_x = json.get("pos", [0, 0])[0]
+        self.center_y = json.get("pos", [0, 0])[1]
+        self.scale_x = json.get("scale", [0, 0])[1]
+        self.scale_y = json.get("scale", [0, 0])[1]
+        self.angle = json.get("angle", 0)
+        self.texture = arcade.load_texture(json.get("texture", "assets/images/no_texture.png"))
+
+    def to_json(self) -> dict:
+        d = {"name": self.entity_name, "pos": [self.center_x, self.center_y],
+        "scale": [self.scale_x, self.scale_y], "angle": self.angle,
+        "texture": str(Path(self.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix())}
+        return d
+
+
+class Entity(IrisObject):
+    """Базовая сущность"""
+    def __init__(self, path_or_texture='assets/images/no_texture.png', scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', z_index=0, **kwargs):
+        super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, z_index, **kwargs)
 
 
 class Player(Entity):
-    def __init__(self, path_or_texture=None, scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', health = 100, max_health = 100, **kwargs):
-        super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, **kwargs)
+    """Игрок"""
+    def __init__(self, path_or_texture='assets/images/no_texture.png', scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', z_index=0, health=100, max_health=100, **kwargs):
+        super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, z_index, **kwargs)
         self.health = health
         self.max_health = max_health
 
@@ -21,7 +48,8 @@ class Player(Entity):
 
 
 class Enemy(Entity):
-    def __init__(self, path_or_texture=None, scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', speed=180, **kwargs):
+    """Враг"""
+    def __init__(self, path_or_texture='assets/images/no_texture.png', scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', speed=180, **kwargs):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, **kwargs)
 
         # Передвижение и физика

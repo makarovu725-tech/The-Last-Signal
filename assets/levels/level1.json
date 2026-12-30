@@ -1,21 +1,21 @@
 {
     "name": "level1",
     "player": {
-        "name": "Player",
+        "name": "Entity",
         "pos": [
-            359.0,
-            417.0
+            328.0,
+            2000.0
         ],
         "scale": [
             0.3,
             0.3
         ],
-        "texture": "assets/images/player/player.png",
-        "z": 2
+        "angle": 0,
+        "texture": "assets/images/player/player.png"
     },
     "sprites": [
         {
-            "name": "BG1",
+            "name": "Entity",
             "pos": [
                 873.0,
                 532.0
@@ -24,11 +24,11 @@
                 1.3,
                 1.3
             ],
-            "texture": "assets/images/warehouse/bg.jpeg",
-            "z": -3
+            "angle": 0,
+            "texture": "assets/images/warehouse/bg.jpeg"
         },
         {
-            "name": "BG2",
+            "name": "Entity",
             "pos": [
                 2621.0,
                 532.0
@@ -37,11 +37,11 @@
                 1.3,
                 1.3
             ],
-            "texture": "assets/images/warehouse/bg.jpeg",
-            "z": -3
+            "angle": 0,
+            "texture": "assets/images/warehouse/bg.jpeg"
         },
         {
-            "name": "BG3",
+            "name": "Entity",
             "pos": [
                 4369.0,
                 532.0
@@ -50,24 +50,24 @@
                 1.3,
                 1.3
             ],
-            "texture": "assets/images/warehouse/bg.jpeg",
-            "z": -3
+            "angle": 0,
+            "texture": "assets/images/warehouse/bg.jpeg"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 149.0,
                 404.0
             ],
             "scale": [
-                1.0,
-                1.0
+                1,
+                1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_01.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_01.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 608.0,
                 366.0
@@ -76,11 +76,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_04.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 608.0,
                 590.0
@@ -89,11 +89,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_04.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 1503.0,
                 368.0
@@ -102,11 +102,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_04.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 438.0,
                 380.0
@@ -115,11 +115,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_05.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_05.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 1244.0,
                 365.0
@@ -128,11 +128,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_09.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_09.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 1243.0,
                 643.0
@@ -141,11 +141,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_09.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_09.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 2667.0,
                 525.0
@@ -154,11 +154,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_09.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_09.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 2015.0,
                 526.0
@@ -167,11 +167,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_02.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_02.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 954.0,
                 381.0
@@ -180,11 +180,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_08.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_08.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 3087.0,
                 525.0
@@ -193,11 +193,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/racks/sprite_03.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/racks/sprite_03.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 2190.0,
                 514.0
@@ -206,11 +206,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_05.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_05.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 2845.0,
                 515.0
@@ -219,11 +219,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_05.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_05.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 2843.0,
                 773.0
@@ -232,11 +232,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_04.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 2186.0,
                 772.0
@@ -245,11 +245,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_04.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 767.0,
                 372.0
@@ -258,11 +258,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_04.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 767.0,
                 630.0
@@ -271,11 +271,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_04.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 765.0,
                 888.0
@@ -284,11 +284,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_04.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_04.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 95.0,
                 289.0
@@ -297,11 +297,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_02.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_02.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 95.0,
                 551.0
@@ -310,11 +310,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_02.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_02.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 95.0,
                 814.0
@@ -323,11 +323,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_02.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_02.png"
         },
         {
-            "name": "Стеллаж",
+            "name": "Entity",
             "pos": [
                 94.0,
                 1076.0
@@ -336,13 +336,13 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/2_pillars/pillar_02.png",
-            "z": 10
+            "angle": 0,
+            "texture": "assets/images/warehouse/2_pillars/pillar_02.png"
         }
     ],
     "enemys": [
         {
-            "name": "Tiranide",
+            "name": "Entity",
             "pos": [
                 989.0,
                 443.0
@@ -351,11 +351,11 @@
                 0.3,
                 0.3
             ],
-            "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
-            "z": 1
+            "angle": 0,
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png"
         },
         {
-            "name": "Tiranide",
+            "name": "Entity",
             "pos": [
                 2331.0,
                 514.0
@@ -364,11 +364,11 @@
                 0.3,
                 0.3
             ],
-            "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
-            "z": 1
+            "angle": 0,
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png"
         },
         {
-            "name": "Tiranide",
+            "name": "Entity",
             "pos": [
                 3890.0,
                 419.0
@@ -377,13 +377,13 @@
                 0.3,
                 0.3
             ],
-            "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
-            "z": 1
+            "angle": 0,
+            "texture": "assets/images/tiranide_medium/tiranide_medium0.png"
         }
     ],
     "walls": [
         {
-            "name": "Floor",
+            "name": "Entity",
             "pos": [
                 834.0,
                 132.0
@@ -392,11 +392,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/floor.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/floor.png"
         },
         {
-            "name": "Floor2",
+            "name": "Entity",
             "pos": [
                 2505.0,
                 269.0
@@ -405,11 +405,11 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/floor.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/floor.png"
         },
         {
-            "name": "Floor3",
+            "name": "Entity",
             "pos": [
                 4174.0,
                 146.0
@@ -418,8 +418,8 @@
                 1,
                 1
             ],
-            "texture": "assets/images/warehouse/floor.png",
-            "z": 0
+            "angle": 0,
+            "texture": "assets/images/warehouse/floor.png"
         }
     ]
 }

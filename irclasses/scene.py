@@ -7,6 +7,44 @@ import json
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+class CurcleLight(arcade.future.light.Light):
+    """Свет шаром"""
+    def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
+        super().__init__(self, center_x, center_y, radius, color, mode)
+        self.entity_name = entity_name
+
+
+@dataclass
+class SpotLight:
+    """Свет конусом"""
+    start_x: float
+    start_y: float
+    end_x: float
+    end_y: float
+    start_radius: float
+    end_radius: float
+    color = arcade.color.WHITE
+    mode = 'soft'
+    entity_name = "SpotLight"
+
+    def from_json(self, json: dict) -> None:
+        self.start_x = json.get("start_x", [0, 0])[0]
+        self.start_y = json.get("pos", [0, 0])[1]
+        self.end_x = json["end_x"]
+        self.end_y = json["end_y"]
+        self.start_radius = json["start_radius"]
+        self.end_radius = json["end_radius"]
+        self.color = json.get("color", arcade.color.WHITE)
+        self.mode =json.get("mode", 'soft')
+
+    def to_json(self) -> dict:
+        d = {"entity_name": self.entity_name, "start_x": self.start_x,
+        "start_y": self.start_y, "end_x": self.end_x, "end_y": self.end_y,
+        "start_radius": self.start_radius, "end_radius": self.end_radius,
+        "color": self.color, "mode": self.mode}
+        return d
+
+
 @dataclass
 class Scene:
     scene_name: str = "none"
@@ -20,7 +58,8 @@ class Scene:
     sprites: arcade.SpriteList = None
     effects: arcade.SpriteList = None
     exits: arcade.SpriteList = None
-    lights: list = None
+    lights: list[arcade.future.light.Light] = None
+    spot_lights: list[SpotLight] = None
     path = ""
     _is_init: bool = False
 
@@ -35,6 +74,7 @@ class Scene:
         self.effects: arcade.SpriteList = arcade.SpriteList()
         self.exits: arcade.SpriteList = arcade.SpriteList()
         self.lights = [].copy()
+        self.spot_lights = [].copy()
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
 
@@ -51,55 +91,28 @@ class Scene:
         self.scene_name = d['name']
 
         # Игрок
-        self.player = Player(d['player']['texture'],
-                             1,
-                             d['player']['pos'][0],
-                             d['player']['pos'][1],
-                             0,
-                             d['player']['name'])
-        self.player.z_index = d['player']['z']
-        self.player.scale_x = d['player']['scale'][0]
-        self.player.scale_y = d['player']['scale'][1]
-        self.player_list.append(self.player)
+        self.player = Player()
+        self.player.from_json(d['player'])
 
         # Стандартные спрайты
         if 'sprites' in d.keys():
             for json_sprite in d['sprites']:
-                sprite = arcade.Sprite(json_sprite['texture'],
-                                       json_sprite['scale'],
-                                       json_sprite['pos'][0],
-                                       json_sprite['pos'][1])
-                sprite.scale_x = json_sprite['scale'][0]
-                sprite.scale_y = json_sprite['scale'][1]
-                sprite.entity_name = json_sprite['name']
-                sprite.z_index = json_sprite['z']
+                sprite = IrisObject()
+                sprite.from_json(json_sprite)
                 self.sprites.append(sprite)
 
         # Враги
         if 'enemys' in d.keys():
             for json_sprite in d['enemys']:
-                enemy = Enemy(json_sprite['texture'],
-                               1,
-                               json_sprite['pos'][0],
-                               json_sprite['pos'][1],
-                               0,
-                               json_sprite['name'])
-                enemy.scale_x = json_sprite['scale'][0]
-                enemy.scale_y = json_sprite['scale'][1]
-                enemy.z_index = json_sprite['z']
+                enemy = Enemy()
+                enemy.from_json(json_sprite)
                 self.enemys.append(enemy)
 
         # Стены
         if 'walls' in d.keys():
             for json_sprite in d['walls']:
-                wall = arcade.Sprite(json_sprite['texture'],
-                                       1,
-                                       json_sprite['pos'][0],
-                                       json_sprite['pos'][1])
-                wall.scale_x = json_sprite['scale'][0]
-                wall.scale_y = json_sprite['scale'][1]
-                wall.entity_name = json_sprite['name']
-                wall.z_index = json_sprite['z']
+                wall = IrisObject()
+                wall.from_json(json_sprite)
                 self.walls.append(wall)
 
         print(f'Scene;:from_json;: Сцена прочитана;;')
@@ -111,37 +124,16 @@ class Scene:
         root['name'] = self.scene_name
         
         # Игрок
-        pos = [self.player.center_x, self.player.center_y]
-        scale = [self.player.scale_x, self.player.scale_y]
-        texture_path = Path(self.player.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-        root["player"] = {"name": self.player.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": self.player.z_index}
+        root["player"] = self.player.to_json()
 
         # Стандартные спрайты
-        sprites_arr = []
-        for sprite in self.sprites:
-            pos = [sprite.center_x, sprite.center_y]
-            scale = [sprite.scale_x, sprite.scale_y]
-            texture_path = Path(sprite.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            sprites_arr.append({"name": sprite.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": sprite.z_index})
-        root["sprites"] = sprites_arr
+        root["sprites"] = list(map(lambda x: x.to_json(), self.sprites))
 
         # Враги
-        enemy_arr = []
-        for enemy in self.enemys:
-            pos = [enemy.center_x, enemy.center_y]
-            scale = [enemy.scale_x, enemy.scale_y]
-            texture_path = Path(enemy.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            enemy_arr.append({"name": enemy.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": enemy.z_index})
-        root["enemys"] = enemy_arr
+        root["enemys"] = list(map(lambda x: x.to_json(), self.enemys))
 
         # Стены
-        wall_arr = []
-        for wall in self.walls:
-            pos = [wall.center_x, wall.center_y]
-            scale = [wall.scale_x, wall.scale_y]
-            texture_path = Path(wall.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            wall_arr.append({"name": wall.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": wall.z_index})
-        root["walls"] = wall_arr
+        root["walls"] = list(map(lambda x: x.to_json(), self.walls))
 
         with open(file_path, mode='w', encoding='utf8') as f:
             json.dump(root, f, indent=4, ensure_ascii=False)
