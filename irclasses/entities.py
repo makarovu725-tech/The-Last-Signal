@@ -40,3 +40,16 @@ class Enemy(Entity):
 
         # Состояние AI
         self.state = "idle"
+
+class Bullet(Entity):
+    def __init__(self, path_or_texture = None, scale = 1, center_x = 0, center_y = 0, angle = 0, speed = 1000,
+                  damage = 30, owner = None, lifetime = 5.0, **kwargs):
+        super().__init__(path_or_texture, scale, center_x, center_y, angle, **kwargs)
+        self.speed = speed
+        self.damage = damage
+        self.owner = owner
+        self.lifetime = lifetime
+        self.velocity_x = 0
+        self.velocity_y = 0
+        
+        
