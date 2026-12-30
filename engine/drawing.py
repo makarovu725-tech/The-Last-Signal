@@ -16,16 +16,17 @@ class GameView(arcade.Window):
     def __init__(self, update_def, key_press_def, key_release_def,
                  mouse_press_def, mouse_drag_def,mouse_release_def,
                  width = 1920, height = 1080, title = "The Last Signal",
-                 resizeble=False, fullscreen=True, vsync=True):
+                 resizeble=False, fullscreen=True, vsync=True, future_lighting: bool = True):
         super().__init__(width, height, title, fullscreen, resizeble, vsync=vsync)
         self.light_layer = LightLayer(self.width, self.height)
-        self.light_layer.add(Light(100, 700, 200, arcade.color.AERO_BLUE, mode="soft"))
+        self.dynamic_light_layer = LightLayer(self.width, self.height)
         self.update_def = update_def
         self.key_press_def = key_press_def
         self.key_release_def = key_release_def
         self.mouse_press_def = mouse_press_def
         self.mouse_drag_def = mouse_drag_def
         self.mouse_release_def = mouse_release_def
+        self.future_lighting = future_lighting
 
     def on_draw(self):
         if scene:
@@ -114,16 +115,21 @@ def draw(game_scene: Scene, window: GameView):
 
     # Превращаем список списков в один список со спрайтами
     draw_list = [element for sublist in scene_objects for element in sublist]
-    
-    with window.light_layer:
-        window.clear()
-        scene.camera.use()
 
+    # Гтовим окно к отрисовке
+    window.clear()
+    scene.camera.use()
+
+    if window.future_lighting: # Если установлено красивое освещение, то отрисовываем с красивым освещением
+        with window.light_layer:
+            # Отрисовываем все спрайты в порядке z_index
+            for sprite in sorted(draw_list, key=lambda x: x.z_index):
+                arcade.draw_sprite(sprite)
+        window.light_layer.draw()
+    else: # иначе просто отрисовываем спрайты как обычно
         # Отрисовываем все спрайты в порядке z_index
         for sprite in sorted(draw_list, key=lambda x: x.z_index):
             arcade.draw_sprite(sprite)
-        
-    window.light_layer.draw()
 
 
 def update():

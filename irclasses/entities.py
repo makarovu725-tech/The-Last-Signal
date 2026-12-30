@@ -11,6 +11,7 @@ class IrisObject(arcade.Sprite):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, **kwargs)
         self.entity_name = entity_name
         self.z_index = z_index
+        self.sync_hit_box_to_texture()
 
     def from_json(self, json: dict) -> None:
         self.center_x = json.get("name", "Entity")

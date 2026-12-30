@@ -82,6 +82,7 @@ def init() -> None:
                  EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release, project['screen_width'], project['screen_height'],
                  project['name'], True, False, project['vsync'])
     Drawing.closed.connect(APP.quit)
+    Drawing.WINDOW.future_lighting = False
 
 
 def update():
