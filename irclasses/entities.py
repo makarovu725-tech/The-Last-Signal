@@ -21,6 +21,7 @@ class IrisObject(arcade.Sprite):
         self.scale_y = json.get("scale", [0, 0])[1]
         self.angle = json.get("angle", 0)
         self.texture = arcade.load_texture(json.get("texture", "assets/images/no_texture.png"))
+        self.sync_hit_box_to_texture()
 
     def to_json(self) -> dict:
         d = {"name": self.entity_name, "pos": [self.center_x, self.center_y],
