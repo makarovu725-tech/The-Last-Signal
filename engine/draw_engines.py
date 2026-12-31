@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from irclasses.scene import *
+from irclasses.light import *
 from libs.arcade_cache_list import *
 
 import arcade
@@ -11,7 +12,7 @@ class RenderData:
     camera: arcade.Camera2D
     render_data: arcade.SpriteList
     standart_light: list[Light]
-    spot_light: list[Light]
+    spot_light: list[SpotLight]
     window: arcade.Window
     atmosphere_color: tuple
 
@@ -101,27 +102,30 @@ class AdvancedRenderer(RenderEngine):
     def _draw(self):
         # Готовим окно к отрисовке
         self.render_data.window.clear()
-        self.render_data.window.buffer_light.clear()
-        for light in list(self.render_data.window.buffer_light):
-            self.render_data.window.buffer_light.remove(light)
         self.render_data.camera.use()
 
         # Собираем сложный свет в буффер ↆↆↆ
-        # Кастомный SpotLight
-        for spot in self.render_data.spot_light:
-            for i in range(spot.steps):
-                t = i / max(spot.steps - 1, 1)
+        id = id(self.render_data.window.buffer)
+        # Проверяем нужно ли переасчитывать освещение
+        if id not in self.cache or self.render_data.window.buffer.get_cache() != self.cache(id):
+            print("AdvancedRenderer;:_draw;: Перерасчитан свет;:")
+            # Кастомный SpotLight
+            for spot in self.render_data.spot_light:
+                if id(spot) not in self.cache or spot.get_cache() != self.cache[id(spot)]:
+                    for i in range(spot.steps):
+                        t = i / max(spot.steps - 1, 1)
 
-                x = spot.start_x + (spot.end_x - spot.start_x) * t
-                y = spot.start_y + (spot.end_y - spot.start_y) * t
-                radius = (
-                    spot.start_radius
-                    + (spot.end_radius - spot.start_radius) * t
-                )
+                        x = spot.start_x + (spot.end_x - spot.start_x) * t
+                        y = spot.start_y + (spot.end_y - spot.start_y) * t
+                        radius = (
+                            spot.start_radius
+                            + (spot.end_radius - spot.start_radius) * t
+                        )
 
-                self.render_data.window.buffer_light.add(
-                    Light(x, y, radius, spot.color, spot.mode)
-                )
+                        self.render_data.window.buffer_light.add(
+                            SubSpotLight(spot, x, y, radius, spot.color, spot.mode)
+                        )
+            self.cache[id] = self.render_data.window.buffer.get_cache()
 
         # Отрисовываем собраный свет
         with self.render_data.window.buffer_light:

@@ -1,4 +1,5 @@
 from irclasses.entities import *
+from irclasses.light import *
 from libs.arcade_cache_list import *
 
 from dataclasses import dataclass
@@ -10,63 +11,6 @@ import random
 import string
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-
-class CurcleLight(Light):
-    """Свет шаром"""
-    def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
-        super().__init__(center_x, center_y, radius, color, mode)
-        self.entity_name = entity_name
-
-    def from_json(self, json: dict) -> None:
-        self.center_x = json.get("center_x", 0)
-        self.center_y = json.get("center_y", 0)
-        self.radius = json["radius"]
-        self.color = json.get("color", arcade.color.WHITE)
-        self.mode = json.get("mode", 'soft')
-
-    def to_json(self) -> dict:
-        d = {
-            "entity_name": self.entity_name,
-            "center_x": self.center_x,
-            "center_y": self.center_y,
-            "radius": self.radius,
-            "color": self.color,
-            "mode": self.mode
-            }
-        return d
-
-
-@dataclass
-class SpotLight:
-    """Свет конусом"""
-    start_x: float
-    start_y: float
-    end_x: float
-    end_y: float
-    start_radius: float
-    end_radius: float
-    steps: int = 4
-    color = arcade.color.WHITE
-    mode = 'soft'
-    entity_name = "SpotLight"
-
-    def from_json(self, json: dict) -> None:
-        self.start_x = json.get("start_x", 0)
-        self.start_y = json.get("start_y", 0)
-        self.end_x = json["end_x"]
-        self.end_y = json["end_y"]
-        self.start_radius = json["start_radius"]
-        self.end_radius = json["end_radius"]
-        self.color = json.get("color", arcade.color.WHITE)
-        self.mode =json.get("mode", 'soft')
-
-    def to_json(self) -> dict:
-        d = {"entity_name": self.entity_name, "start_x": self.start_x,
-        "start_y": self.start_y, "end_x": self.end_x, "end_y": self.end_y,
-        "start_radius": self.start_radius, "end_radius": self.end_radius,
-        "color": self.color, "mode": self.mode}
-        return d
 
 
 @dataclass
@@ -87,6 +31,16 @@ class Scene:
     path = ""
     _is_init: bool = False
     _cache: str = ''
+
+    _cache_fields = {
+        "scene_name", "player",
+        "camera", "generator",
+        "guns", "bullets",
+        "enemys", "walls",
+        "sprites", "effects",
+        "exits", "lights",
+        "spot_lights", "path"
+    }
 
     def __post_init__(self):
         self.player_list: SpriteListCache = SpriteListCache()
@@ -238,4 +192,12 @@ class Scene:
             return
         if not self.exits:
             return
-        _is_init = True
+        self._is_init = True
+
+    def __setattr__(self, name, value):
+        old_value = getattr(self, name, None)
+
+        super().__setattr__(name, value)
+
+        if (name in self._cache_fields and old_value != value and "_cache" in self.__dict__):
+            self._recalculare_cache()

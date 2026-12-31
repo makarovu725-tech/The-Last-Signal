@@ -16,7 +16,7 @@ class GameView(arcade.Window):
                  fullscreen=True, vsync=True, atmosphere_color=(64, 64, 64)):
         super().__init__(width, height, title, fullscreen, resizeble, vsync=False, draw_rate=1/1000, update_rate=1/1000)
         self.light_layer = LightLayer(self.width, self.height)
-        self.buffer_light = LightLayer(self.width, self.height)
+        self.buffer_light = LightlayerCache(self.width, self.height)
         self.engine = engine
         self.update_def = update_def
         self.key_press_def = key_press_def
