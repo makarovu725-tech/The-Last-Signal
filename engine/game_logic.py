@@ -14,9 +14,6 @@ def init():
     pass
 
 def update(delta_time):
-    #Камера
-    scene.camera.position = scene.player.position
-
     global velocity_y, is_on_ground_for_player
 
     scene.player.center_x += scene.player.change_x * delta_time
@@ -87,6 +84,9 @@ def update(delta_time):
             enemy.is_on_ground = True
         else:
             enemy.is_on_ground = False
+    
+    #Камера
+    scene.camera.position = scene.player.position
 
 
 def on_key_press(self, key, modifiers):
