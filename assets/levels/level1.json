@@ -439,6 +439,54 @@
                 250
             ],
             "mode": "soft"
+        },
+                {
+            "entity_name": "SpotLight",
+            "start_x": 3000,
+            "start_y": 3000,
+            "end_x": 1200,
+            "end_y": 0,
+            "start_radius": 100,
+            "end_radius": 800,
+            "color": [
+                250,
+                250,
+                250,
+                250
+            ],
+            "mode": "soft"
+        },
+                {
+            "entity_name": "SpotLight",
+            "start_x": 2000,
+            "start_y": 1080,
+            "end_x": 2000,
+            "end_y": 0,
+            "start_radius": 100,
+            "end_radius": 800,
+            "color": [
+                250,
+                250,
+                250,
+                250
+            ],
+            "mode": "soft"
+        },
+                {
+            "entity_name": "SpotLight",
+            "start_x": 2500,
+            "start_y": 1080,
+            "end_x": 2500,
+            "end_y": 0,
+            "start_radius": 100,
+            "end_radius": 800,
+            "color": [
+                250,
+                250,
+                250,
+                250
+            ],
+            "mode": "soft"
         }
     ]
 }

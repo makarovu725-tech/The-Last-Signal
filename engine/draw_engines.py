@@ -19,8 +19,9 @@ class RenderData:
 
 class RenderEngine:
     """шаблон движка рендера. Сам по себе бесполезен"""
-    render_data = None
-    cache = {}
+    def __init__(self):
+        self.cache = {}
+        self.render_data = None
             
     def _prepare_render_data(self, game_scene: Scene, window: arcade.Window, atmosphere_color: tuple) -> list[IrisObject]:
         print("RenderEngine:;_prepare_render_data;: Подготовлены данные для отрисовки;;")
@@ -109,9 +110,20 @@ class AdvancedRenderer(RenderEngine):
         # Проверяем нужно ли переасчитывать освещение
         if obj_id not in self.cache or self.render_data.window.buffer_light.get_cache() != self.cache[obj_id]:
             print("AdvancedRenderer;:_draw;:Перерасчитан свет;:")
+
+            # Удаляем из сцены старые закешированные остатки
+            if self.render_data.window.buffer_light._queue_for_deletion:
+                for deleted_light in self.render_data.window.buffer_light._queue_for_deletion:
+                    for sub_spot in deleted_light.childs:
+                        self.render_data.window.buffer_light.remove(sub_spot)
+                self.render_data.window.buffer_light._queue_for_deletion.clear()
+            
             # Кастомный SpotLight
             for spot in self.render_data.spot_light:
                 if id(spot) not in self.cache or spot.get_cache() != self.cache[id(spot)]:
+                    print(f"AdvancedRenderer;:_draw;:for spot in self.render_data.spot_light;:Перерасчитан SpotLight({spot.entity_name});:")
+                    for sub_spot in spot.childs:
+                        self.render_data.window.buffer_light.remove(sub_spot)
                     for i in range(spot.steps):
                         t = i / max(spot.steps - 1, 1)
 
@@ -125,6 +137,8 @@ class AdvancedRenderer(RenderEngine):
                         self.render_data.window.buffer_light.add(
                             SubSpotLight(spot, x, y, radius, spot.color, spot.mode)
                         )
+                        self.cache[id(spot)] = spot.get_cache()
+            
             self.cache[obj_id] = self.render_data.window.buffer_light.get_cache()
 
         # Отрисовываем собраный свет
