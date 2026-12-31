@@ -6,8 +6,8 @@
     },
     
     "window": {
-        "screen_width": 1920,
-        "screen_height": 1080,
+        "screen_width": 1800,
+        "screen_height": 960,
         "fullscreen": false,
         "resizeble": true,
         "vsync": true

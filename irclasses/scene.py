@@ -116,7 +116,6 @@ class Scene:
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits
         self._cache = ''.join(random.choices(characters, k=length))
-        self.cache_changet.emit()
 
     def get_cache(self) -> str:
         return self._cache

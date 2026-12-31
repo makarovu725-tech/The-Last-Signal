@@ -5,6 +5,8 @@ from libs.signal import *
 
 
 class SpriteListCache(arcade.SpriteList):
+    cache_changet = Signal()
+    
     def __init__(self, use_spatial_hash = False, spatial_hash_cell_size = 128, atlas = None, capacity = 100, lazy = False, visible = True):
         super().__init__(use_spatial_hash, spatial_hash_cell_size, atlas, capacity, lazy, visible)
         self._cache: str = ''

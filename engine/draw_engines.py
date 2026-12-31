@@ -36,13 +36,17 @@ class RenderEngine:
         ]
 
         draw_arr = arcade.SpriteList()
+        buffer = []
 
         for sprite_list in scene_objects:
             for sprite in sprite_list:
-                draw_arr.append(sprite)
+                buffer.append(sprite)
+
+        for sprite in sorted(buffer):
+            draw_arr.append(sprite)
 
         self.render_data = RenderData(game_scene.camera,
-                                      sorted(draw_arr),
+                                      draw_arr,
                                       game_scene.lights,
                                       game_scene.spot_lights,
                                       window,
@@ -74,7 +78,7 @@ class BasicRenderer(RenderEngine):
         self.render_data.window.clear()
         self.render_data.camera.use()
 
-        # Отрисовываем все спрайты в порядке z_index
+        # Отрисовываем все спрайты
         self.render_data.render_data.draw()
 
 
@@ -86,12 +90,10 @@ class StandardRenderer(RenderEngine):
         self.render_data.camera.use()
 
         with self.render_data.window.light_layer:
-            # Отрисовываем все спрайты в порядке z_index
-            for sprite in sorted(self.render_data.render_data, key=lambda x: x.z_index):
-                arcade.draw_sprite(sprite)
-        
-        self.render_data.window.light_layer.draw(ambient_color=self.render_data.atmosphere_color) # рисуем слой света
-
+            # Отрисовываем все спрайты
+           self.render_data.render_data.draw()
+        # рисуем слой света
+        self.render_data.window.light_layer.draw(ambient_color=self.render_data.atmosphere_color)
 
 class AdvancedRenderer(RenderEngine):
     """Отрисовывает то, что в игре. Поддерживает продвинутые источники света"""

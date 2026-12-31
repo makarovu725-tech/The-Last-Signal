@@ -30,6 +30,16 @@ class IrisObject(arcade.Sprite):
         "texture": str(Path(self.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix())}
         return d
 
+    def __lt__(self, other):
+        if not isinstance(other, arcade.Sprite):
+            return NotImplemented
+        return self.z_index < other.z_index
+
+    def __gt__(self, other):
+        if not isinstance(other, arcade.Sprite):
+            return NotImplemented
+        return self.z_index > other.z_index
+
 
 class Entity(IrisObject):
     """Базовая сущность"""

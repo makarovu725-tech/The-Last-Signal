@@ -14,7 +14,7 @@ class GameView(arcade.Window):
                  mouse_release_def, width = 1920, height = 1080,
                  title = "The Last Signal", resizeble=False,
                  fullscreen=True, vsync=True, atmosphere_color=(64, 64, 64)):
-        super().__init__(width, height, title, fullscreen, resizeble, vsync=vsync)
+        super().__init__(width, height, title, fullscreen, resizeble, vsync=False, draw_rate=1/1000, update_rate=1/1000)
         self.light_layer = LightLayer(self.width, self.height)
         self.dynamic_light_layer = LightLayer(self.width, self.height)
         self.engine = engine
