@@ -22,7 +22,7 @@ class CurcleLight(Light):
         self.center_x = json.get("center_x", 0)
         self.center_y = json.get("center_y", 0)
         self.radius = json["radius"]
-        #self.color = json.get("color", arcade.color.WHITE)
+        self.color = json.get("color", arcade.color.WHITE)
         self.mode = json.get("mode", 'soft')
 
     def to_json(self) -> dict:

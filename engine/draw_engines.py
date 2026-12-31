@@ -132,7 +132,7 @@ class AdvancedRenderer(RenderEngine):
 
             self.render_data.window.light_layer.draw(
                 target=target,
-                ambient_color=self.render_data.atmosphere_color
+                ambient_color=(255, 255, 255)
             )
 
         # Применяем сложное освещение
