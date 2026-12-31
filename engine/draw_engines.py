@@ -137,7 +137,7 @@ class AdvancedRenderer(RenderEngine):
                         self.render_data.window.buffer_light.add(
                             SubSpotLight(spot, x, y, radius, spot.color, spot.mode)
                         )
-                        self.cache[id(spot)] = spot.get_cache()
+                    self.cache[id(spot)] = spot.get_cache()
             
             self.cache[obj_id] = self.render_data.window.buffer_light.get_cache()
 
