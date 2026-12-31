@@ -90,25 +90,23 @@ class StandardRenderer(RenderEngine):
         self.render_data.camera.use()
 
         with self.render_data.window.light_layer:
-            # Отрисовываем все спрайты
+           # Отрисовываем все спрайты
            self.render_data.render_data.draw()
         # рисуем слой света
         self.render_data.window.light_layer.draw(ambient_color=self.render_data.atmosphere_color)
+
 
 class AdvancedRenderer(RenderEngine):
     """Отрисовывает то, что в игре. Поддерживает продвинутые источники света"""
     def _draw(self):
         # Готовим окно к отрисовке
         self.render_data.window.clear()
+        self.render_data.window.buffer_light.clear()
+        for light in list(self.render_data.window.buffer_light):
+            self.render_data.window.buffer_light.remove(light)
         self.render_data.camera.use()
 
-        buffer = LightLayer(self.render_data.window.width, self.render_data.window.height)
-
-        # Собираем свет в буффер ↆↆↆ
-        # Обычный свет
-        for light in self.render_data.standart_light:
-            buffer.add(light)
-
+        # Собираем сложный свет в буффер ↆↆↆ
         # Кастомный SpotLight
         for spot in self.render_data.spot_light:
             for i in range(spot.steps):
@@ -121,13 +119,23 @@ class AdvancedRenderer(RenderEngine):
                     + (spot.end_radius - spot.start_radius) * t
                 )
 
-                buffer.add(
+                self.render_data.window.buffer_light.add(
                     Light(x, y, radius, spot.color, spot.mode)
                 )
 
-        with buffer:
-            # Отрисовываем все спрайты в порядке z_index
-            for sprite in sorted(self.render_data.render_data, key=lambda x: x.z_index):
-                arcade.draw_sprite(sprite)
-        
-        buffer.draw(ambient_color=self.render_data.atmosphere_color)
+        # Отрисовываем собраный свет
+        with self.render_data.window.buffer_light:
+            target = self.render_data.window.ctx.active_framebuffer
+
+            with self.render_data.window.light_layer:
+                self.render_data.render_data.draw()
+
+            self.render_data.window.light_layer.draw(
+                target=target,
+                ambient_color=self.render_data.atmosphere_color
+            )
+
+        # Применяем сложное освещение
+        self.render_data.window.buffer_light.draw(
+            ambient_color=self.render_data.atmosphere_color
+        )

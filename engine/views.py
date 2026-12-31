@@ -16,7 +16,7 @@ class GameView(arcade.Window):
                  fullscreen=True, vsync=True, atmosphere_color=(64, 64, 64)):
         super().__init__(width, height, title, fullscreen, resizeble, vsync=False, draw_rate=1/1000, update_rate=1/1000)
         self.light_layer = LightLayer(self.width, self.height)
-        self.dynamic_light_layer = LightLayer(self.width, self.height)
+        self.buffer_light = LightLayer(self.width, self.height)
         self.engine = engine
         self.update_def = update_def
         self.key_press_def = key_press_def
@@ -29,13 +29,10 @@ class GameView(arcade.Window):
 
     def setup(self, _scene: Scene):
         self.light_layer.clear()
-        self.dynamic_light_layer.clear()
+        self.buffer_light.clear()
 
         for light in _scene.lights:
             self.light_layer.add(light)
-
-        for dynamic_light in _scene.spot_lights:
-            self.dynamic_light_layer.add(dynamic_light)
 
         self.scene = _scene
 
@@ -87,7 +84,7 @@ class GameView(arcade.Window):
             return
 
         self.light_layer.resize(width, height)
-        self.dynamic_light_layer.resize(width, height)
+        self.buffer_light.resize(width, height)
 
         self.scene.camera.viewport = arcade.LBWH(
             0, 0, width, height
