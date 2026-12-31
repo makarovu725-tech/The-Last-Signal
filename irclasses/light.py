@@ -113,11 +113,13 @@ class LightlayerCache(LightLayer):
             light.changet.connect(self._recalculare_cache)
         self._recalculare_cache()
 
-    def remove(self, light: CurcleLight | SpotLight):
+    def remove(self, light):
         super().remove(light)
+
         if isinstance(light, SpotLight):
             light.changet.disconnect(self._recalculare_cache)
-        self._queue_for_deletion.append(light)
+            self._queue_for_deletion.append(light)
+
         self._recalculare_cache()
 
     def get_cache(self) -> str:
