@@ -25,6 +25,9 @@ def init(update_def, key_press_def, key_release_def, mouse_press_def,
     global HEIGHT
     global UI_CAMERA
 
+    arcade.enable_timings()
+    draw_def = BasicRenderer()
+
     if drawing_engine == "AdvancedRenderer":
         draw_def = AdvancedRenderer()
     elif drawing_engine == "StandardRenderer":

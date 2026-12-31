@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from irclasses.scene import *
+from libs.arcade_cache_list import *
 
 import arcade
 from arcade.future.light import *
@@ -8,7 +9,7 @@ from arcade.future.light import *
 @dataclass(frozen=True)
 class RenderData:
     camera: arcade.Camera2D
-    render_data: list[IrisObject]
+    render_data: arcade.SpriteList
     standart_light: list[Light]
     spot_light: list[Light]
     window: arcade.Window
@@ -17,10 +18,11 @@ class RenderData:
 
 class RenderEngine:
     """шаблон движка рендера. Сам по себе бесполезен"""
-    def _pre_render(self, game_scene: Scene, window: arcade.Window, atmosphere_color: tuple) -> list[IrisObject]:
-        """Подготавляивает данные для рендеринга"""
-        print('RenderEngine;:_pre_render;: Подготовленны данные для рендеринга')
-        # Создаём список списков со всеми обьектами сцены
+    render_data = None
+    cache = {}
+            
+    def _prepare_render_data(self, game_scene: Scene, window: arcade.Window, atmosphere_color: tuple) -> list[IrisObject]:
+        print("RenderEngine:;_prepare_render_data;: Подготовлены данные для отрисовки;;")
         scene_objects = [
             game_scene.sprites,
             game_scene.walls,
@@ -33,19 +35,27 @@ class RenderEngine:
             game_scene.effects
         ]
 
-        return RenderData(game_scene.camera,
-                          sorted([element for sublist in scene_objects for element in sublist], key=lambda x: x.z_index),
-                          game_scene.lights,
-                          game_scene.spot_lights,
-                          window,
-                          atmosphere_color)
+        draw_arr = arcade.SpriteList()
+
+        for sprite_list in scene_objects:
+            for sprite in sprite_list:
+                draw_arr.append(sprite)
+
+        self.render_data = RenderData(game_scene.camera,
+                                      sorted(draw_arr),
+                                      game_scene.lights,
+                                      game_scene.spot_lights,
+                                      window,
+                                      atmosphere_color)
 
     def render(self, game_scene: Scene, window: arcade.Window, atmosphere_color: tuple) -> None:
         """Выполняет рендеринг"""
-        render_data = self._pre_render(game_scene, window, atmosphere_color)
-        self._draw(render_data)
+        if game_scene.get_cache() != self.cache.get('scene', ''):
+            self._prepare_render_data(game_scene, window, atmosphere_color)
+            self.cache['scene'] = game_scene.get_cache()
+        self._draw()
 
-    def _draw(self, render_data: RenderData):
+    def _draw(self):
         pass
 
     def _draw_ui(self) -> None:
@@ -59,47 +69,46 @@ class RenderEngine:
 
 class BasicRenderer(RenderEngine):
     """Простой рендер. Отрисовывает то, что в игре"""
-    def _draw(self, render_data: RenderData):
+    def _draw(self):
         # Готовим окно к отрисовке
-        render_data.window.clear()
-        render_data.camera.use()
+        self.render_data.window.clear()
+        self.render_data.camera.use()
 
         # Отрисовываем все спрайты в порядке z_index
-        for sprite in sorted(render_data.render_data, key=lambda x: x.z_index):
-            arcade.draw_sprite(sprite)
+        self.render_data.render_data.draw()
 
 
 class StandardRenderer(RenderEngine):
     """Базовый рендер. Отрисовывает то, что в игре. Поддерживает стандартный свет arcade"""
-    def _draw(self, render_data: RenderData):
+    def _draw(self):
         # Готовим окно к отрисовке
-        render_data.window.clear()
-        render_data.camera.use()
+        self.render_data.window.clear()
+        self.render_data.camera.use()
 
-        with render_data.window.light_layer:
+        with self.render_data.window.light_layer:
             # Отрисовываем все спрайты в порядке z_index
-            for sprite in sorted(render_data.render_data, key=lambda x: x.z_index):
+            for sprite in sorted(self.render_data.render_data, key=lambda x: x.z_index):
                 arcade.draw_sprite(sprite)
         
-        render_data.window.light_layer.draw(ambient_color=render_data.atmosphere_color) # рисуем слой света
+        self.render_data.window.light_layer.draw(ambient_color=self.render_data.atmosphere_color) # рисуем слой света
 
 
 class AdvancedRenderer(RenderEngine):
     """Отрисовывает то, что в игре. Поддерживает продвинутые источники света"""
-    def _draw(self, render_data: RenderData):
+    def _draw(self):
         # Готовим окно к отрисовке
-        render_data.window.clear()
-        render_data.camera.use()
+        self.render_data.window.clear()
+        self.render_data.camera.use()
 
-        buffer = LightLayer(render_data.window.width, render_data.window.height)
+        buffer = LightLayer(self.render_data.window.width, self.render_data.window.height)
 
         # Собираем свет в буффер ↆↆↆ
         # Обычный свет
-        for light in render_data.standart_light:
+        for light in self.render_data.standart_light:
             buffer.add(light)
 
         # Кастомный SpotLight
-        for spot in render_data.spot_light:
+        for spot in self.render_data.spot_light:
             for i in range(spot.steps):
                 t = i / max(spot.steps - 1, 1)
 
@@ -116,7 +125,7 @@ class AdvancedRenderer(RenderEngine):
 
         with buffer:
             # Отрисовываем все спрайты в порядке z_index
-            for sprite in sorted(render_data.render_data, key=lambda x: x.z_index):
+            for sprite in sorted(self.render_data.render_data, key=lambda x: x.z_index):
                 arcade.draw_sprite(sprite)
         
-        buffer.draw(ambient_color=render_data.atmosphere_color)
+        buffer.draw(ambient_color=self.render_data.atmosphere_color)

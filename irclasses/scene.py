@@ -1,9 +1,13 @@
-from dataclasses import dataclass
 from irclasses.entities import *
+from libs.arcade_cache_list import *
+
+from dataclasses import dataclass
 from pathlib import Path
 import arcade
 from arcade.future.light import Light
 import json
+import random
+import string
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -71,32 +75,51 @@ class Scene:
     player: Player = None
     camera: arcade.Camera2D = None
     generator = None
-    guns: arcade.SpriteList = None
-    bullets: arcade.SpriteList = None
-    enemys: arcade.SpriteList = None
-    walls: arcade.SpriteList = None
-    sprites: arcade.SpriteList = None
-    effects: arcade.SpriteList = None
-    exits: arcade.SpriteList = None
+    guns: SpriteListCache = None
+    bullets: SpriteListCache = None
+    enemys: SpriteListCache = None
+    walls: SpriteListCache = None
+    sprites: SpriteListCache = None
+    effects: SpriteListCache = None
+    exits: SpriteListCache = None
     lights: list[arcade.future.light.Light] = None
     spot_lights: list[SpotLight] = None
     path = ""
     _is_init: bool = False
+    _cache: str = ''
 
     def __post_init__(self):
-        self.player_list: arcade.SpriteList = arcade.SpriteList()
-        self.generator: arcade.SpriteList = arcade.SpriteList()
-        self.guns: arcade.SpriteList = arcade.SpriteList()
-        self.bullets: arcade.SpriteList = arcade.SpriteList()
-        self.enemys: arcade.SpriteList = arcade.SpriteList()
-        self.walls: arcade.SpriteList = arcade.SpriteList()
-        self.sprites: arcade.SpriteList = arcade.SpriteList()
-        self.effects: arcade.SpriteList = arcade.SpriteList()
-        self.exits: arcade.SpriteList = arcade.SpriteList()
+        self.player_list: SpriteListCache = SpriteListCache()
+        self.player_list.cache_changet.connect(self._recalculare_cache)
+        self.generator: SpriteListCache = SpriteListCache()
+        self.generator.cache_changet.connect(self._recalculare_cache)
+        self.guns: SpriteListCache = SpriteListCache()
+        self.guns.cache_changet.connect(self._recalculare_cache)
+        self.bullets: SpriteListCache = SpriteListCache()
+        self.bullets.cache_changet.connect(self._recalculare_cache)
+        self.enemys: SpriteListCache = SpriteListCache()
+        self.enemys.cache_changet.connect(self._recalculare_cache)
+        self.walls: SpriteListCache = SpriteListCache()
+        self.walls.cache_changet.connect(self._recalculare_cache)
+        self.sprites: SpriteListCache = SpriteListCache()
+        self.sprites.cache_changet.connect(self._recalculare_cache)
+        self.effects: SpriteListCache = SpriteListCache()
+        self.effects.cache_changet.connect(self._recalculare_cache)
+        self.exits: SpriteListCache = SpriteListCache()
+        self.exits.cache_changet.connect(self._recalculare_cache)
         self.lights = [].copy()
         self.spot_lights = [].copy()
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
+        self._recalculare_cache
+
+    def _recalculare_cache(self, length: int = 10):
+        characters = string.ascii_letters + string.digits
+        self._cache = ''.join(random.choices(characters, k=length))
+        self.cache_changet.emit()
+
+    def get_cache(self) -> str:
+        return self._cache
 
     def from_json(self, path: str):
         print(f'Scene;:from_json;: Сцена считывается из json файла;;')
