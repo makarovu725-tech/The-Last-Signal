@@ -2,12 +2,13 @@ from dataclasses import dataclass
 from irclasses.entities import *
 from pathlib import Path
 import arcade
+from arcade.future.light import Light
 import json
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
-class CurcleLight(arcade.future.light.Light):
+class CurcleLight(Light):
     """Свет шаром"""
     def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
         super().__init__(center_x, center_y, radius, color, mode)
