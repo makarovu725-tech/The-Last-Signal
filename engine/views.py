@@ -37,7 +37,7 @@ class GameView(arcade.Window):
         self.scene = _scene
 
     def on_draw(self):
-        print(f"game fps: {arcade.get_fps()};:")
+        #print(f"game fps: {arcade.get_fps()};:")
         if self.scene:
             self.engine.render(self.scene, self, self.atmosphere_color)
 

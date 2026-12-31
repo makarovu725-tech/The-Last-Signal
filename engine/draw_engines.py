@@ -105,10 +105,10 @@ class AdvancedRenderer(RenderEngine):
         self.render_data.camera.use()
 
         # Собираем сложный свет в буффер ↆↆↆ
-        id = id(self.render_data.window.buffer)
+        obj_id = id(self.render_data.window.buffer_light)
         # Проверяем нужно ли переасчитывать освещение
-        if id not in self.cache or self.render_data.window.buffer.get_cache() != self.cache(id):
-            print("AdvancedRenderer;:_draw;: Перерасчитан свет;:")
+        if obj_id not in self.cache or self.render_data.window.buffer_light.get_cache() != self.cache[obj_id]:
+            print("AdvancedRenderer;:_draw;:Перерасчитан свет;:")
             # Кастомный SpotLight
             for spot in self.render_data.spot_light:
                 if id(spot) not in self.cache or spot.get_cache() != self.cache[id(spot)]:
@@ -125,7 +125,7 @@ class AdvancedRenderer(RenderEngine):
                         self.render_data.window.buffer_light.add(
                             SubSpotLight(spot, x, y, radius, spot.color, spot.mode)
                         )
-            self.cache[id] = self.render_data.window.buffer.get_cache()
+            self.cache[obj_id] = self.render_data.window.buffer_light.get_cache()
 
         # Отрисовываем собраный свет
         with self.render_data.window.buffer_light:
