@@ -166,6 +166,7 @@ class AdvancedRenderer(RenderEngine):
                             spot.childs[i].center_y = y
                             spot.childs[i].radius = radius
                             spot.childs[i].color = spot.color
+                            spot.childs[i].mode = spot.mode
                     self.cache[id(spot)] = spot.get_cache()
             
             self.cache[obj_id] = self.render_data.window.buffer_light.get_cache()

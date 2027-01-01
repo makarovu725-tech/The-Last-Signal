@@ -63,8 +63,8 @@ class SpotLight:
         self.childs: list[SubSpotLight] = []
         self._cache: str = ''
         self._changet_steps: bool = False
-        self._recalculare_cache()
         self.changet = Signal()
+        self._recalculare_cache()
 
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits
@@ -81,6 +81,7 @@ class SpotLight:
         self.end_y = json["end_y"]
         self.start_radius = json["start_radius"]
         self.end_radius = json["end_radius"]
+        self.steps = json.get("steps", 4)
         self.color = json.get("color", arcade.color.WHITE)
         self.mode = json.get("mode", 'soft')
 
@@ -88,7 +89,7 @@ class SpotLight:
         d = {"entity_name": self.entity_name, "start_x": self.start_x,
         "start_y": self.start_y, "end_x": self.end_x, "end_y": self.end_y,
         "start_radius": self.start_radius, "end_radius": self.end_radius,
-        "color": self.color, "mode": self.mode}
+        "steps": self.steps, "color": self.color, "mode": self.mode}
         return d
     
     def __setattr__(self, name, value):
@@ -103,7 +104,7 @@ class SpotLight:
             self._recalculare_cache()
 
 
-class LightlayerCache(LightLayer):
+class LightLayerCache(LightLayer):
     """Класс реализующий LightLayer, но поддерживающий хеш"""
     def __init__(self, width, height):
         super().__init__(width, height)
@@ -133,6 +134,11 @@ class LightlayerCache(LightLayer):
         characters = string.ascii_letters + string.digits
         self._cache = ''.join(random.choices(characters, k=length))
 
+    def clear(self):
+        super().clear()
+        self._queue_for_deletion.clear()
+        self._recalculare_cache()
+
 
 class LightList(list):
     """Список источников света с поддержкой хеша"""
@@ -146,4 +152,8 @@ class LightList(list):
 
     def remove(self, light):
         super().remove(light)
+        self.changed.emit()
+
+    def clear(self):
+        super().clear()
         self.changed.emit()

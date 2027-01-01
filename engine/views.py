@@ -16,7 +16,7 @@ class GameView(arcade.Window):
                  fullscreen=True, vsync=True, atmosphere_color=(64, 64, 64)):
         super().__init__(width, height, title, fullscreen, resizeble, vsync=False, draw_rate=1/1000, update_rate=1/1000)
         self.light_layer = LightLayer(self.width, self.height)
-        self.buffer_light = LightlayerCache(self.width, self.height)
+        self.buffer_light = LightLayerCache(self.width, self.height)
         self.engine = engine
         self.update_def = update_def
         self.key_press_def = key_press_def
@@ -26,18 +26,25 @@ class GameView(arcade.Window):
         self.mouse_release_def = mouse_release_def
         self.atmosphere_color = tuple(atmosphere_color)
         self.closed_signal = closed_signal
+        self.scene = None
 
     def setup(self, _scene: Scene):
         self.light_layer.clear()
         self.buffer_light.clear()
 
-        for light in _scene.lights:
-            self.light_layer.add(light)
+        if self.scene:
+            for spot in self.scene.spot_lights:
+                spot.changet.disconect(self.buffer_light._recalculare_cache)
+
+        for spot in _scene.spot_lights:
+            spot.changet.connect(
+                self.buffer_light._recalculare_cache
+            )
 
         self.scene = _scene
 
     def on_draw(self):
-        print(f"game fps: {arcade.get_fps()};:")
+        # print(f"game fps: {arcade.get_fps()};:")
         if self.scene:
             self.engine.render(self.scene, self, self.atmosphere_color)
 
