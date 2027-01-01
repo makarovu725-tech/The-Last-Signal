@@ -26,8 +26,8 @@ class Scene:
     sprites: SpriteListCache = None
     effects: SpriteListCache = None
     exits: SpriteListCache = None
-    lights: list[arcade.future.light.Light] = None
-    spot_lights: list[SpotLight] = None
+    lights: LightList = None
+    spot_lights: LightList = None
     path = ""
     _is_init: bool = False
     _cache: str = ''
@@ -61,11 +61,13 @@ class Scene:
         self.effects.cache_changet.connect(self._recalculare_cache)
         self.exits: SpriteListCache = SpriteListCache()
         self.exits.cache_changet.connect(self._recalculare_cache)
-        self.lights = [].copy()
-        self.spot_lights = [].copy()
+        self.lights = LightList()
+        self.lights.changed.connect(self._recalculare_cache)
+        self.spot_lights = LightList()
+        self.spot_lights.changed.connect(self._recalculare_cache)
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
-        self._recalculare_cache
+        self._recalculare_cache()
 
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits

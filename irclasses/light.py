@@ -30,7 +30,6 @@ class CurcleLight(Light):
         return d
 
 
-@dataclass
 class SubSpotLight(Light):
     def __init__(self, parent: 'SpotLight', center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="SubSpotLight"):
         super().__init__(center_x, center_y, radius, color, mode)
@@ -105,6 +104,7 @@ class SpotLight:
 
 
 class LightlayerCache(LightLayer):
+    """Класс реализующий LightLayer, но поддерживающий хеш"""
     def __init__(self, width, height):
         super().__init__(width, height)
         self._cache = ''
@@ -132,3 +132,18 @@ class LightlayerCache(LightLayer):
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits
         self._cache = ''.join(random.choices(characters, k=length))
+
+
+class LightList(list):
+    """Список источников света с поддержкой хеша"""
+    def __init__(self):
+        super().__init__()
+        self.changed = Signal()
+
+    def append(self, light):
+        super().append(light)
+        self.changed.emit()
+
+    def remove(self, light):
+        super().remove(light)
+        self.changed.emit()
