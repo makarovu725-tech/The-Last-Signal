@@ -10,7 +10,6 @@ from iris_editor import scene_selector as SceneSelector
 from iris_editor.scene_editor_window import *
 from iris_editor import scene_editor as SceneEditorModule
 
-from iris_editor import object_editor as ObjectEditor
 from iris_editor.object_editor_window import *
 
 from iris_editor import editor_logic as EditorLogic
@@ -46,6 +45,7 @@ def init() -> None:
 
     LEVEL_WINDOW = LevelSelector(APP)
     LEVEL_WINDOW.setup(SceneSelector.get_scenes())
+    SceneSelector.project = Engine.load_project()
     LEVEL_WINDOW.folder_selected.connect(SceneSelector.set_folder)
     LEVEL_WINDOW.folder_selected.connect(lambda: LEVEL_WINDOW.setup(SceneSelector.get_scenes()))
 
@@ -60,27 +60,27 @@ def init() -> None:
 
     SCENE_EDITOR.del_btn.clicked.connect(lambda: SceneEditorModule.delete_sprite(OBJECT_EDITOR.obj))
 
-    OBJECT_EDITOR.name_edit.editingFinished.connect(lambda checked=False: ObjectEditor.set_name(OBJECT_EDITOR.name_edit.text()))
-    OBJECT_EDITOR.texture_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_texture(OBJECT_EDITOR.texture_entry.text()))
-    OBJECT_EDITOR.pos_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_x(str_to_float(OBJECT_EDITOR.pos_x.text())))
-    OBJECT_EDITOR.pos_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_y(str_to_float(OBJECT_EDITOR.pos_y.text())))
-    OBJECT_EDITOR.scale_x.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_x(str_to_float(OBJECT_EDITOR.scale_x.text())))
-    OBJECT_EDITOR.scale_y.editingFinished.connect(lambda checked=False: ObjectEditor.change_scale_y(str_to_float(OBJECT_EDITOR.scale_y.text())))
-    OBJECT_EDITOR.index_entry.editingFinished.connect(lambda checked=False: ObjectEditor.change_index(str_to_int(OBJECT_EDITOR.index_entry.text())))
-
     SCENE_EDITOR.selected.connect(OBJECT_EDITOR.setup)
-    SCENE_EDITOR.selected.connect(ObjectEditor.set_obj)
 
     EditorLogic.save_signal.connect(lambda: SceneSelector.save_scene(scene))
     EditorLogic.delete_signal.connect(lambda: SceneEditorModule.delete_sprite(OBJECT_EDITOR.obj))
     EditorLogic.copy_signal.connect(lambda: SceneEditorModule.copy_sprite(OBJECT_EDITOR.obj))
 
     for btn in LEVEL_WINDOW.buttons:
-        btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg)))
+        btn.clicked.connect(lambda checked=False, arg=btn.text(): set_scene(SceneSelector.get_scene(arg, Drawing.WINDOW)))
+
+    Engine.project = Engine.load_project()
 
     Drawing.init(EditorLogic.update, EditorLogic.on_key_press, EditorLogic.on_key_release, EditorLogic.on_mouse_press,
-                 EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release, project['screen_width'], project['screen_height'],
-                 project['name'], True, False, project['vsync'], 'BasisRender')
+                 EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release,
+                 Engine.get_window_settings()['screen_width'],
+                 Engine.get_window_settings()['screen_height'],
+                 Engine.get_project_settings()['name'],
+                 True,
+                 False,
+                 Engine.get_window_settings()['vsync'],
+                 Engine.get_render_settings()['draw_engine'],
+                 Engine.get_render_settings()['atmosphere_color'])
     Drawing.closed.connect(APP.quit)
 
 
@@ -89,7 +89,6 @@ def update():
     global OBJECT_EDITOR
     if EditorLogic.dragging_sprite:
         OBJECT_EDITOR.setup(EditorLogic.dragging_sprite)
-        ObjectEditor.set_obj(EditorLogic.dragging_sprite)
 
 
 def init_editor_ui(all) -> None:
@@ -100,7 +99,7 @@ def init_editor_ui(all) -> None:
     LEVEL_WINDOW.show()
     SCENE_EDITOR.show()
     OBJECT_EDITOR.show()
-    change_scene_to_file(Engine.get_project()['main_scene'])
+    change_scene_to_file(Engine.get_project_settings()['main_scene'])
     sys.exit(APP.exec())
     print("Редактор окончил свою работу")
 
@@ -119,9 +118,9 @@ def start() -> None:
 
 def change_scene_to_file(file_path: str):
     print(f'Editor;:change_scene_to_file;:')
-    scene = Scene('none')
+    scene = Scene()
+    scene.setup(Engine.get_window_settings()['screen_width'], Engine.get_window_settings()['screen_height'], Drawing.WINDOW)
     scene.from_json(file_path)
-    scene.setup(project['screen_width'], project['screen_height'])
     scene.init()
     set_scene(scene)
     update()

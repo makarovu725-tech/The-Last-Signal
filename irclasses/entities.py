@@ -2,14 +2,26 @@
 import arcade
 import math
 from pathlib import Path
+from libs.classes_converter import *
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 class IrisObject(arcade.Sprite):
     """Базовый объект"""
+    editor_transcription: str = 'IrisObject - Простой обьект наследуемый от arcade.Sprite. Реализует z_index, entity_name и загрузку/сохранение json'
+    editor_fields: dict[str, callable] = {}
+
     def __init__(self, path_or_texture='assets/images/no_texture.png', scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', z_index=0, **kwargs):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, **kwargs)
+        self.editor_fields = {
+            'entity_name': lambda arg: setattr(self, 'entity_name', arg),
+            'texture': lambda arg: setattr(self, 'texture', arcade.load_texture(arg)),
+            'center_x': lambda arg: setattr(self, 'center_x', str_to_float(arg)),
+            'center_y': lambda arg: setattr(self, 'center_y', str_to_float(arg)),
+            'angle': lambda arg: setattr(self, 'angle', str_to_float(arg)),
+            'z_index': lambda arg: setattr(self, 'z_index', str_to_int(arg))
+        }
         self.entity_name = entity_name
         self.z_index = z_index
         self.sync_hit_box_to_texture()

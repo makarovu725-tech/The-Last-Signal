@@ -16,10 +16,10 @@ def get_scenes() -> list[str]:
     return list(filter(lambda x: x.rsplit('.')[-1] == 'json', os.listdir(levels_folder)))
 
 
-def get_scene(level_name: str) -> Scene:
+def get_scene(level_name: str, window: arcade.Window) -> Scene:
     scene = Scene()
+    scene.setup(project['window']['screen_width'], project['window']['screen_height'], window)
     scene.from_json(levels_folder + level_name)
-    scene.setup(project['screen_width'], project['screen_height'])
     scene.init()
     return scene
 
