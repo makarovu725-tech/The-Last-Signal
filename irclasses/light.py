@@ -51,7 +51,6 @@ class SpotLight:
     color = arcade.color.WHITE
     mode = 'soft'
     entity_name = "SpotLight"
-    changet = Signal()
 
     _cache_fields = {
         "start_x", "start_y",
@@ -65,6 +64,7 @@ class SpotLight:
         self._cache: str = ''
         self._changet_steps: bool = False
         self._recalculare_cache()
+        self.changet = Signal()
 
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits
