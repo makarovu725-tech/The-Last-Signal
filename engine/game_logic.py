@@ -93,6 +93,9 @@ def update(delta_time):
                 enemy.is_on_ground = True
                 break
 
+    # Камера
+    scene.camera.position = scene.player.position
+
 
 def on_key_press(self, key, modifiers):
     global is_on_ground_for_player, velocity_y
