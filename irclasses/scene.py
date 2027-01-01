@@ -92,8 +92,7 @@ class Scene:
         # Игрок
         self.player = Player()
         self.player.from_json(d['player'])
-        print(str(self.player.texture.file_path))
-        print(self.player.z_index)
+        self.player_list.append(self.player)
 
         # Стандартные спрайты
         if 'sprites' in d.keys():
