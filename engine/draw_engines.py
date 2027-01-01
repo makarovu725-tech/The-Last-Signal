@@ -120,23 +120,52 @@ class AdvancedRenderer(RenderEngine):
             
             # Кастомный SpotLight
             for spot in self.render_data.spot_light:
+
+                # Был ли изменён spot - если да то перерасчитываем
                 if id(spot) not in self.cache or spot.get_cache() != self.cache[id(spot)]:
-                    print(f"AdvancedRenderer;:_draw;:for spot in self.render_data.spot_light;:Перерасчитан SpotLight({spot.entity_name});:")
-                    for sub_spot in spot.childs:
-                        self.render_data.window.buffer_light.remove(sub_spot)
-                    for i in range(spot.steps):
-                        t = i / max(spot.steps - 1, 1)
 
-                        x = spot.start_x + (spot.end_x - spot.start_x) * t
-                        y = spot.start_y + (spot.end_y - spot.start_y) * t
-                        radius = (
-                            spot.start_radius
-                            + (spot.end_radius - spot.start_radius) * t
-                        )
+                    # Если у spot было изменено количество шагов - полный перерасчёт, иначе - редактирвоание уже созданных SubSpotLight
+                    if not spot.childs or spot._changet_steps:
+                        print(f"AdvancedRenderer;:_draw;:for spot in self.render_data.spot_light;:Перерасчитан SpotLight({spot.entity_name});:")
 
-                        self.render_data.window.buffer_light.add(
-                            SubSpotLight(spot, x, y, radius, spot.color, spot.mode)
-                        )
+                        # очищаем старые SubSpotLight
+                        for sub_spot in spot.childs:
+                            self.render_data.window.buffer_light.remove(sub_spot)
+                        spot.childs.clear()
+
+                        # Создаём новые SubSpotLight
+                        for i in range(spot.steps):
+                            t = i / max(spot.steps - 1, 1)
+
+                            x = spot.start_x + (spot.end_x - spot.start_x) * t
+                            y = spot.start_y + (spot.end_y - spot.start_y) * t
+                            radius = (
+                                spot.start_radius
+                                + (spot.end_radius - spot.start_radius) * t
+                            )
+
+                            self.render_data.window.buffer_light.add(
+                                SubSpotLight(spot, x, y, radius, spot.color, spot.mode)
+                            )
+                        
+                        spot._changet_steps = False
+                    
+                    else: # Редактированеи уже существующих sub-spot-light
+                        print(f"AdvancedRenderer;:_draw;:for spot in self.render_data.spot_light;:Отредактированы уже существующие SubSpotLight({spot.entity_name});:")
+                        for i in range(spot.steps):
+                            t = i / max(spot.steps - 1, 1)
+
+                            x = spot.start_x + (spot.end_x - spot.start_x) * t
+                            y = spot.start_y + (spot.end_y - spot.start_y) * t
+                            radius = (
+                                spot.start_radius
+                                + (spot.end_radius - spot.start_radius) * t
+                            )
+
+                            spot.childs[i].center_x = x
+                            spot.childs[i].center_y = y
+                            spot.childs[i].radius = radius
+                            spot.childs[i].color = spot.color
                     self.cache[id(spot)] = spot.get_cache()
             
             self.cache[obj_id] = self.render_data.window.buffer_light.get_cache()

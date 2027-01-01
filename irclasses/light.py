@@ -64,6 +64,7 @@ class SpotLight:
     def __post_init__(self):
         self.childs: list[SubSpotLight] = []
         self._cache: str = ''
+        self._changet_steps: bool = False
         self._recalculare_cache()
 
     def _recalculare_cache(self, length: int = 10):
@@ -93,6 +94,9 @@ class SpotLight:
     
     def __setattr__(self, name, value):
         old_value = getattr(self, name, None)
+
+        if name == 'steps' and value != old_value:
+            self._changet_steps = True
 
         super().__setattr__(name, value)
 
