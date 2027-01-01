@@ -157,16 +157,22 @@ class AdvancedRenderer(RenderEngine):
 
                             x = spot.start_x + (spot.end_x - spot.start_x) * t
                             y = spot.start_y + (spot.end_y - spot.start_y) * t
+
                             radius = (
                                 spot.start_radius
                                 + (spot.end_radius - spot.start_radius) * t
                             )
 
-                            spot.childs[i].center_x = x
-                            spot.childs[i].center_y = y
-                            spot.childs[i].radius = radius
-                            spot.childs[i].color = spot.color
-                            spot.childs[i].mode = spot.mode
+                            sub_spot = spot.childs[i]
+
+                            sub_spot.position = (x, y)
+                            sub_spot.radius = radius
+                            sub_spot._color = spot.color[:3]
+                            sub_spot._attenuation = (
+                                Light.HARD if spot.mode == 'hard' else Light.SOFT
+                            )
+
+                        self.render_data.window.buffer_light._rebuild = True
                     self.cache[id(spot)] = spot.get_cache()
             
             self.cache[obj_id] = self.render_data.window.buffer_light.get_cache()

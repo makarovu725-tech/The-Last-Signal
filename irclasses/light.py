@@ -155,7 +155,14 @@ class LightList(list):
 
     def remove(self, light: SpotLight | CurcleLight):
         super().remove(light)
-        light.changet.disconnect(self.scene.window.buffer_light._recalculare_cache)
+
+        light.changet.disconnect(
+            self.scene.window.buffer_light._recalculare_cache
+        )
+
+        if isinstance(light, SpotLight):
+            self.scene.window.buffer_light._queue_for_deletion.append(light)
+
         self.scene.window.buffer_light._recalculare_cache()
         self.changed.emit()
 
