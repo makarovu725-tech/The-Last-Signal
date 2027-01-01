@@ -65,7 +65,7 @@ class ObjectEditorWindow(QWidget):
             line.resize(400, line.height())
             line.move(0, y * 30)
             line.setText(str(getattr(obj, field_name)))
-            line.editingFinished.connect(lambda arg=line: self.obj.editor_fields[field_name](arg.text()))
+            line.editingFinished.connect(lambda arg=line, name=field_name: self.obj.editor_fields[name](arg.text()))
             line.show()
             self.buttons.append(line)
 

@@ -3,6 +3,7 @@ import arcade
 import math
 from pathlib import Path
 from libs.classes_converter import *
+from libs.signal import *
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -11,6 +12,13 @@ class IrisObject(arcade.Sprite):
     """Базовый объект"""
     editor_transcription: str = 'IrisObject - Простой обьект наследуемый от arcade.Sprite. Реализует z_index, entity_name и загрузку/сохранение json'
     editor_fields: dict[str, callable] = {}
+
+    _cache_fields = {
+        "start_x", "start_y",
+        "end_x", "end_y",
+        "start_radius", "end_radius",
+        "steps", "color", "mode"
+    }
 
     def __init__(self, path_or_texture='assets/images/no_texture.png', scale=1, center_x=0, center_y=0, angle=0, entity_name='Entity', z_index=0, **kwargs):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, **kwargs)
@@ -22,6 +30,7 @@ class IrisObject(arcade.Sprite):
             'angle': lambda arg: setattr(self, 'angle', str_to_float(arg)),
             'z_index': lambda arg: setattr(self, 'z_index', str_to_int(arg))
         }
+        self.changet = Signal()
         self.entity_name = entity_name
         self.z_index = z_index
         self.sync_hit_box_to_texture()
@@ -53,6 +62,14 @@ class IrisObject(arcade.Sprite):
         if not isinstance(other, arcade.Sprite):
             return NotImplemented
         return self.z_index > other.z_index
+
+    def __setattr__(self, name, value):
+        old_value = getattr(self, name, None)
+
+        super().__setattr__(name, value)
+
+        if name == 'z_index' and value != old_value:
+            self.changet.emit()
 
 
 class Entity(IrisObject):

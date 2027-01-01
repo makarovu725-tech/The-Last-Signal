@@ -22,12 +22,16 @@ class SpriteListCache(arcade.SpriteList):
 
     def append(self, sprite: arcade.Sprite):
         super().append(sprite)
+        sprite.changet.connect(self._udpate_cache)
         self._udpate_cache()
 
     def remove(self, sprite: arcade.Sprite):
         super().remove(sprite)
+        sprite.changet.disconnect(self._udpate_cache)
         self._udpate_cache()
         
     def clear(self):
         super().clear()
+        for sprite in super():
+            sprite.changet.disconnect(self._udpate_cache)
         self._udpate_cache()

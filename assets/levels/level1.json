@@ -3,8 +3,8 @@
     "player": {
         "name": "Entity",
         "pos": [
-            376.0,
-            638.0
+            914.0,
+            494.0
         ],
         "scale": [
             0.3,
@@ -370,8 +370,8 @@
         {
             "name": "Entity",
             "pos": [
-                991.0,
-                627.0
+                951.0,
+                741.0
             ],
             "scale": [
                 0.3,
@@ -379,7 +379,7 @@
             ],
             "angle": 0,
             "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
-            "z_index": 2
+            "z_index": -100
         },
         {
             "name": "Entity",
@@ -457,10 +457,10 @@
     "lights": [],
     "spot_lights": [
         {
-            "entity_name": "Light1",
+            "entity_name": "SpotLight",
             "start_x": 900,
+            "start_y": 1080,
             "end_x": 900,
-            "start_y": 1080,
             "end_y": 0,
             "start_radius": 100,
             "end_radius": 500,
@@ -470,13 +470,14 @@
                 255,
                 255,
                 255
-            ]
+            ],
+            "mode": "soft"
         },
         {
-            "entity_name": "Light1",
+            "entity_name": "SpotLight",
             "start_x": 1900,
-            "end_x": 1900,
             "start_y": 1080,
+            "end_x": 1900,
             "end_y": 0,
             "start_radius": 100,
             "end_radius": 500,
@@ -486,13 +487,14 @@
                 255,
                 255,
                 255
-            ]
+            ],
+            "mode": "soft"
         },
         {
-            "entity_name": "Light1",
+            "entity_name": "SpotLight",
             "start_x": 2900,
-            "end_x": 2900,
             "start_y": 1080,
+            "end_x": 2900,
             "end_y": 0,
             "start_radius": 100,
             "end_radius": 500,
@@ -502,7 +504,8 @@
                 255,
                 255,
                 255
-            ]
+            ],
+            "mode": "soft"
         }
     ]
 }
