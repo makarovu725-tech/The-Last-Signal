@@ -15,8 +15,8 @@ class IrisObject(arcade.Sprite):
         self.sync_hit_box_to_texture()
 
     def from_json(self, json: dict) -> None:
-        self.center_x = json.get("name", "Entity")
-        self.center_x = json.get("z_index", 0)
+        self.entity_name = json.get("name", "Entity")
+        self.z_index = json.get("z_index", 0)
         self.center_x = json.get("pos", [0, 0])[0]
         self.center_y = json.get("pos", [0, 0])[1]
         self.scale_x = json.get("scale", [0, 0])[1]
@@ -28,7 +28,8 @@ class IrisObject(arcade.Sprite):
     def to_json(self) -> dict:
         d = {"name": self.entity_name, "pos": [self.center_x, self.center_y],
         "scale": [self.scale_x, self.scale_y], "angle": self.angle,
-        "texture": str(Path(self.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix())}
+        "texture": str(Path(self.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()),
+        "z_index": self.z_index}
         return d
 
     def __lt__(self, other):
@@ -81,6 +82,7 @@ class Enemy(Entity):
 
         # Состояние AI
         self.state = "idle"
+
 
 class Bullet(Entity):
     def __init__(self, path_or_texture = None, scale = 1, center_x = 0, center_y = 0, angle = 0, speed = 1000,

@@ -31,6 +31,7 @@ class Scene:
     path = ""
     _is_init: bool = False
     _cache: str = ''
+    window = None
 
     _cache_fields = {
         "scene_name", "player",
@@ -91,6 +92,8 @@ class Scene:
         # Игрок
         self.player = Player()
         self.player.from_json(d['player'])
+        print(str(self.player.texture.file_path))
+        print(self.player.z_index)
 
         # Стандартные спрайты
         if 'sprites' in d.keys():
@@ -129,6 +132,8 @@ class Scene:
 
         print(f'Scene;:from_json;: Сцена прочитана;;')
 
+        self.update()
+
     def to_json(self, file_path: str):
         root = {}
 
@@ -157,7 +162,6 @@ class Scene:
             json.dump(root, f, indent=4, ensure_ascii=False)
 
     def setup(self, width: int, height: int, window: arcade.Window):
-        self.camera = arcade.Camera2D()
         self.window = window
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
@@ -171,6 +175,9 @@ class Scene:
 
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
+
+    def update(self):
+        self._recalculare_cache()
 
     def init(self):
         if not self.player:

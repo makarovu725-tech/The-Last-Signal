@@ -33,10 +33,10 @@ def init():
 def change_scene_to_file(file_path: str):
     print(f'Engine;:change_scene_to_file;:')
     scene = Scene()
-    scene.from_json(file_path)
     scene.setup(get_window_settings()['screen_width'],
                 get_window_settings()['screen_height'],
                 Drawing.WINDOW)
+    scene.from_json(file_path)
     scene.init()
     set_scene(scene)
 
