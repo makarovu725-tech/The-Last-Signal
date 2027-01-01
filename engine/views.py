@@ -34,12 +34,17 @@ class GameView(arcade.Window):
 
         if self.scene:
             for spot in self.scene.spot_lights:
-                spot.changet.disconect(self.buffer_light._recalculare_cache)
+                spot.changet.disconnect(self.buffer_light._recalculare_cache)
+                self.scene.spot_lights.changed.disconnect(self.buffer_light._recalculare_cache)
 
         for spot in _scene.spot_lights:
             spot.changet.connect(
                 self.buffer_light._recalculare_cache
             )
+
+        _scene.spot_lights.changed.connect(
+            self.buffer_light._recalculare_cache
+        )
 
         self.scene = _scene
 
