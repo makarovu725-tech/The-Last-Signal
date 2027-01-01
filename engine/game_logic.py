@@ -14,9 +14,6 @@ def init():
     pass
 
 def update(delta_time):
-    #Камера
-    scene.camera.position = scene.player.position
-
     global velocity_y, is_on_ground_for_player
 
     scene.player.center_x += scene.player.change_x * delta_time

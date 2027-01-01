@@ -80,7 +80,7 @@ def init() -> None:
 
     Drawing.init(EditorLogic.update, EditorLogic.on_key_press, EditorLogic.on_key_release, EditorLogic.on_mouse_press,
                  EditorLogic.on_mouse_drag, EditorLogic.on_mouse_release, project['screen_width'], project['screen_height'],
-                 project['name'], True, False, project['vsync'])
+                 project['name'], True, False, project['vsync'], 'BasisRender')
     Drawing.closed.connect(APP.quit)
 
 

@@ -1,8 +1,14 @@
-from dataclasses import dataclass
 from irclasses.entities import *
+from irclasses.light import *
+from libs.arcade_cache_list import *
+
+from dataclasses import dataclass
 from pathlib import Path
 import arcade
+from arcade.future.light import Light
 import json
+import random
+import string
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -13,28 +19,62 @@ class Scene:
     player: Player = None
     camera: arcade.Camera2D = None
     generator = None
-    guns: arcade.SpriteList = None
-    bullets: arcade.SpriteList = None
-    enemys: arcade.SpriteList = None
-    walls: arcade.SpriteList = None
-    sprites: arcade.SpriteList = None
-    effects: arcade.SpriteList = None
-    exits: arcade.SpriteList = None
+    guns: SpriteListCache = None
+    bullets: SpriteListCache = None
+    enemys: SpriteListCache = None
+    walls: SpriteListCache = None
+    sprites: SpriteListCache = None
+    effects: SpriteListCache = None
+    exits: SpriteListCache = None
+    lights: LightList = None
+    spot_lights: LightList = None
     path = ""
     _is_init: bool = False
+    _cache: str = ''
+
+    _cache_fields = {
+        "scene_name", "player",
+        "camera", "generator",
+        "guns", "bullets",
+        "enemys", "walls",
+        "sprites", "effects",
+        "exits", "lights",
+        "spot_lights", "path"
+    }
 
     def __post_init__(self):
-        self.player_list: arcade.SpriteList = arcade.SpriteList()
-        self.generator: arcade.SpriteList = arcade.SpriteList()
-        self.guns: arcade.SpriteList = arcade.SpriteList()
-        self.bullets: arcade.SpriteList = arcade.SpriteList()
-        self.enemys: arcade.SpriteList = arcade.SpriteList()
-        self.walls: arcade.SpriteList = arcade.SpriteList()
-        self.sprites: arcade.SpriteList = arcade.SpriteList()
-        self.effects: arcade.SpriteList = arcade.SpriteList()
-        self.exits: arcade.SpriteList = arcade.SpriteList()
+        self.player_list: SpriteListCache = SpriteListCache()
+        self.player_list.cache_changet.connect(self._recalculare_cache)
+        self.generator: SpriteListCache = SpriteListCache()
+        self.generator.cache_changet.connect(self._recalculare_cache)
+        self.guns: SpriteListCache = SpriteListCache()
+        self.guns.cache_changet.connect(self._recalculare_cache)
+        self.bullets: SpriteListCache = SpriteListCache()
+        self.bullets.cache_changet.connect(self._recalculare_cache)
+        self.enemys: SpriteListCache = SpriteListCache()
+        self.enemys.cache_changet.connect(self._recalculare_cache)
+        self.walls: SpriteListCache = SpriteListCache()
+        self.walls.cache_changet.connect(self._recalculare_cache)
+        self.sprites: SpriteListCache = SpriteListCache()
+        self.sprites.cache_changet.connect(self._recalculare_cache)
+        self.effects: SpriteListCache = SpriteListCache()
+        self.effects.cache_changet.connect(self._recalculare_cache)
+        self.exits: SpriteListCache = SpriteListCache()
+        self.exits.cache_changet.connect(self._recalculare_cache)
+        self.lights = LightList(self)
+        self.lights.changed.connect(self._recalculare_cache)
+        self.spot_lights = LightList(self)
+        self.spot_lights.changed.connect(self._recalculare_cache)
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
+        self._recalculare_cache()
+
+    def _recalculare_cache(self, length: int = 10):
+        characters = string.ascii_letters + string.digits
+        self._cache = ''.join(random.choices(characters, k=length))
+
+    def get_cache(self) -> str:
+        return self._cache
 
     def from_json(self, path: str):
         print(f'Scene;:from_json;: Сцена считывается из json файла;;')
@@ -49,56 +89,43 @@ class Scene:
         self.scene_name = d['name']
 
         # Игрок
-        self.player = Player(d['player']['texture'],
-                             1,
-                             d['player']['pos'][0],
-                             d['player']['pos'][1],
-                             0,
-                             d['player']['name'])
-        self.player.z_index = d['player']['z']
-        self.player.scale_x = d['player']['scale'][0]
-        self.player.scale_y = d['player']['scale'][1]
-        self.player_list.append(self.player)
+        self.player = Player()
+        self.player.from_json(d['player'])
 
         # Стандартные спрайты
         if 'sprites' in d.keys():
             for json_sprite in d['sprites']:
-                sprite = arcade.Sprite(json_sprite['texture'],
-                                       json_sprite['scale'],
-                                       json_sprite['pos'][0],
-                                       json_sprite['pos'][1])
-                sprite.scale_x = json_sprite['scale'][0]
-                sprite.scale_y = json_sprite['scale'][1]
-                sprite.entity_name = json_sprite['name']
-                sprite.z_index = json_sprite['z']
+                sprite = IrisObject()
+                sprite.from_json(json_sprite)
                 self.sprites.append(sprite)
 
         # Враги
         if 'enemys' in d.keys():
             for json_sprite in d['enemys']:
-                enemy = Enemy(json_sprite['texture'],
-                               1,
-                               json_sprite['pos'][0],
-                               json_sprite['pos'][1],
-                               0,
-                               json_sprite['name'])
-                enemy.scale_x = json_sprite['scale'][0]
-                enemy.scale_y = json_sprite['scale'][1]
-                enemy.z_index = json_sprite['z']
+                enemy = Enemy()
+                enemy.from_json(json_sprite)
                 self.enemys.append(enemy)
 
         # Стены
         if 'walls' in d.keys():
             for json_sprite in d['walls']:
-                wall = arcade.Sprite(json_sprite['texture'],
-                                       1,
-                                       json_sprite['pos'][0],
-                                       json_sprite['pos'][1])
-                wall.scale_x = json_sprite['scale'][0]
-                wall.scale_y = json_sprite['scale'][1]
-                wall.entity_name = json_sprite['name']
-                wall.z_index = json_sprite['z']
+                wall = IrisObject()
+                wall.from_json(json_sprite)
                 self.walls.append(wall)
+
+        # Простой свет
+        if 'lights' in d.keys():
+            for json_light in d['lights']:
+                light = CurcleLight()
+                light.from_json(json_light)
+                self.lights.append(light)
+
+        # Свет конусом
+        if 'spot_lights' in d.keys():
+            for json_light in d['spot_lights']:
+                light = SpotLight(0, 0, 0, 0, 0, 0) # Создаём пустой свет
+                light.from_json(json_light) # Задаём параметры из json
+                self.spot_lights.append(light)
 
         print(f'Scene;:from_json;: Сцена прочитана;;')
 
@@ -109,43 +136,29 @@ class Scene:
         root['name'] = self.scene_name
         
         # Игрок
-        pos = [self.player.center_x, self.player.center_y]
-        scale = [self.player.scale_x, self.player.scale_y]
-        texture_path = Path(self.player.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-        root["player"] = {"name": self.player.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": self.player.z_index}
+        root["player"] = self.player.to_json()
 
         # Стандартные спрайты
-        sprites_arr = []
-        for sprite in self.sprites:
-            pos = [sprite.center_x, sprite.center_y]
-            scale = [sprite.scale_x, sprite.scale_y]
-            texture_path = Path(sprite.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            sprites_arr.append({"name": sprite.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": sprite.z_index})
-        root["sprites"] = sprites_arr
+        root["sprites"] = list(map(lambda x: x.to_json(), self.sprites))
 
         # Враги
-        enemy_arr = []
-        for enemy in self.enemys:
-            pos = [enemy.center_x, enemy.center_y]
-            scale = [enemy.scale_x, enemy.scale_y]
-            texture_path = Path(enemy.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            enemy_arr.append({"name": enemy.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": enemy.z_index})
-        root["enemys"] = enemy_arr
+        root["enemys"] = list(map(lambda x: x.to_json(), self.enemys))
 
         # Стены
-        wall_arr = []
-        for wall in self.walls:
-            pos = [wall.center_x, wall.center_y]
-            scale = [wall.scale_x, wall.scale_y]
-            texture_path = Path(wall.texture.file_path).resolve().relative_to(PROJECT_ROOT).as_posix()
-            wall_arr.append({"name": wall.entity_name, "pos": pos, "scale": scale, "texture": texture_path, "z": wall.z_index})
-        root["walls"] = wall_arr
+        root["walls"] = list(map(lambda x: x.to_json(), self.walls))
+
+        # Простой свет
+        root["lights"] = list(map(lambda x: x.to_json(), self.lights))
+
+        # Свет конусом
+        root["spot_lights"] = list(map(lambda x: x.to_json(), self.spot_lights))
 
         with open(file_path, mode='w', encoding='utf8') as f:
             json.dump(root, f, indent=4, ensure_ascii=False)
 
-    def setup(self, width: int, height: int):
+    def setup(self, width: int, height: int, window: arcade.Window):
         self.camera = arcade.Camera2D()
+        self.window = window
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
         
@@ -182,4 +195,12 @@ class Scene:
             return
         if not self.exits:
             return
-        _is_init = True
+        self._is_init = True
+
+    def __setattr__(self, name, value):
+        old_value = getattr(self, name, None)
+
+        super().__setattr__(name, value)
+
+        if (name in self._cache_fields and old_value != value and "_cache" in self.__dict__):
+            self._recalculare_cache()

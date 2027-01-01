@@ -8,3 +8,6 @@ class Signal:
     def emit(self, *args):
         for func in self.defs:
             func(*args)
+
+    def disconnect(self, func):
+        self.defs.remove(func)
