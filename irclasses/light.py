@@ -142,18 +142,24 @@ class LightLayerCache(LightLayer):
 
 class LightList(list):
     """Список источников света с поддержкой хеша"""
-    def __init__(self):
+    def __init__(self, scene):
         super().__init__()
         self.changed = Signal()
+        self.scene = scene
 
-    def append(self, light):
+    def append(self, light: SpotLight | CurcleLight):
         super().append(light)
+        light.changet.connect(self.scene.window.buffer_light._recalculare_cache)
+        self.scene.window.buffer_light._recalculare_cache()
         self.changed.emit()
 
-    def remove(self, light):
+    def remove(self, light: SpotLight | CurcleLight):
         super().remove(light)
+        light.changet.disconnect(self.scene.window.buffer_light._recalculare_cache)
+        self.scene.window.buffer_light._recalculare_cache()
         self.changed.emit()
 
     def clear(self):
         super().clear()
+        self.scene.window.buffer_light._recalculare_cache()
         self.changed.emit()

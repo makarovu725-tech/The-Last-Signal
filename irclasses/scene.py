@@ -61,9 +61,9 @@ class Scene:
         self.effects.cache_changet.connect(self._recalculare_cache)
         self.exits: SpriteListCache = SpriteListCache()
         self.exits.cache_changet.connect(self._recalculare_cache)
-        self.lights = LightList()
+        self.lights = LightList(self)
         self.lights.changed.connect(self._recalculare_cache)
-        self.spot_lights = LightList()
+        self.spot_lights = LightList(self)
         self.spot_lights.changed.connect(self._recalculare_cache)
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
@@ -156,8 +156,9 @@ class Scene:
         with open(file_path, mode='w', encoding='utf8') as f:
             json.dump(root, f, indent=4, ensure_ascii=False)
 
-    def setup(self, width: int, height: int):
+    def setup(self, width: int, height: int, window: arcade.Window):
         self.camera = arcade.Camera2D()
+        self.window = window
         if self.player and len(self.player_list) == 0:
             self.player_list.append(self.player)
         

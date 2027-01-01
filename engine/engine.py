@@ -35,7 +35,8 @@ def change_scene_to_file(file_path: str):
     scene = Scene()
     scene.from_json(file_path)
     scene.setup(get_window_settings()['screen_width'],
-                get_window_settings()['screen_height'])
+                get_window_settings()['screen_height'],
+                Drawing.WINDOW)
     scene.init()
     set_scene(scene)
 
