@@ -27,7 +27,7 @@ class Scene:
     sprites: SpriteListCache = None
     effects: SpriteListCache = None
     exits: SpriteListCache = None
-    lights: list[list] = None
+    lights: LightList = None
     spot_lights: LightList = None
     path = ""
     _is_init: bool = False
@@ -63,8 +63,8 @@ class Scene:
         self.effects.cache_changet.connect(self._recalculare_cache)
         self.exits: SpriteListCache = SpriteListCache()
         self.exits.cache_changet.connect(self._recalculare_cache)
-        self.lights = []
-        # self.lights.changed.connect(self._recalculare_cache)
+        self.lights = LightList(self)
+        self.lights.changed.connect(self._recalculare_cache)
         self.spot_lights = LightList(self)
         self.spot_lights.changed.connect(self._recalculare_cache)
         if self.player and len(self.player_list) == 0:

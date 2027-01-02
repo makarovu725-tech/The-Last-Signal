@@ -9,7 +9,7 @@ update = Signal(Scene)
 
 
 def get_sprite(texture: str) -> arcade.Sprite:
-    sprite = arcade.Sprite(texture)
+    sprite = IrisObject(texture)
     sprite.z_index = 0
     return sprite
 

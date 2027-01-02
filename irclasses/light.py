@@ -23,6 +23,7 @@ class CurcleLight(Light):
                               'color': lambda arg: setattr(self, 'color', str_to_int_tuple(arg)),
                               'mode': lambda arg: setattr(self, 'mode', arg),}
         self.editor_tags = {'color': 'color', 'mode': ['soft', 'hard']}
+        self.changet = Signal()
 
     def from_json(self, json: dict) -> None:
         self.center_x = json.get("center_x", 0)
@@ -44,19 +45,44 @@ class CurcleLight(Light):
 
     @property
     def center_x(self):
-        return self.position[0]
+        return self._center_x
 
     @center_x.setter
     def center_x(self, value):
-        self.position = (value, self.position[1])
+        self.position = (value, self._center_y)
 
     @property
     def center_y(self):
-        return self.position[1]
+        return self._center_y
 
     @center_y.setter
     def center_y(self, value):
-        self.position = (self.position[0], value)
+        self.position = (self._center_x, value)
+
+    @property
+    def color(self):
+        return self._color
+
+    @color.setter
+    def color(self, value):
+        self._color = value[:3]
+
+        if self._light_layer:
+            self._light_layer._rebuild = True
+
+    @property
+    def mode(self):
+        return 'hard' if self._attenuation == Light.HARD else 'soft'
+
+    @mode.setter
+    def mode(self, value):
+        if value not in ('hard', 'soft'):
+            raise ValueError("Invalid light mode")
+
+        self._attenuation = Light.HARD if value == 'hard' else Light.SOFT
+
+        if self._light_layer:
+            self._light_layer._rebuild = True
 
 
 class SubSpotLight(Light):

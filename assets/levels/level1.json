@@ -3,8 +3,8 @@
     "player": {
         "name": "Entity",
         "pos": [
-            728.0,
-            479.0
+            242.0,
+            730.0
         ],
         "scale": [
             0.3,
@@ -454,7 +454,20 @@
             "z_index": 2
         }
     ],
-    "lights": [],
+    "lights": [
+        {
+            "entity_name": "CurcleLight",
+            "center_x": 242.0,
+            "center_y": 723.0,
+            "radius": 50.0,
+            "color": [
+                255,
+                255,
+                255
+            ],
+            "mode": "soft"
+        }
+    ],
     "spot_lights": [
         {
             "entity_name": "SpotLight",
