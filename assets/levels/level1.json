@@ -3,8 +3,8 @@
     "player": {
         "name": "Entity",
         "pos": [
-            914.0,
-            494.0
+            728.0,
+            479.0
         ],
         "scale": [
             0.3,
@@ -370,8 +370,8 @@
         {
             "name": "Entity",
             "pos": [
-                951.0,
-                741.0
+                1976.0,
+                824.0
             ],
             "scale": [
                 0.3,
@@ -379,13 +379,13 @@
             ],
             "angle": 0,
             "texture": "assets/images/tiranide_medium/tiranide_medium0.png",
-            "z_index": -100
+            "z_index": 10
         },
         {
             "name": "Entity",
             "pos": [
-                2314.0,
-                860.0
+                2989.0,
+                920.0
             ],
             "scale": [
                 0.3,
@@ -398,8 +398,8 @@
         {
             "name": "Entity",
             "pos": [
-                3962.0,
-                849.0
+                4029.0,
+                815.0
             ],
             "scale": [
                 0.3,
@@ -492,12 +492,12 @@
         },
         {
             "entity_name": "SpotLight",
-            "start_x": 2900,
-            "start_y": 1080,
-            "end_x": 2900,
+            "start_x": 4000.0,
+            "start_y": 1080.0,
+            "end_x": 4000.0,
             "end_y": 0,
             "start_radius": 100,
-            "end_radius": 500,
+            "end_radius": 500.0,
             "steps": 5,
             "color": [
                 255,

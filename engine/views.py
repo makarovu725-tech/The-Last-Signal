@@ -30,7 +30,11 @@ class GameView(arcade.Window):
 
     def setup(self, _scene: Scene):
         self.light_layer.clear()
+        for light in self.light_layer:
+            self.light_layer.remove(light)
         self.buffer_light.clear()
+        for spot_light in self.buffer_light:
+            self.buffer_light.remove(spot_light)
         self.scene = _scene
 
     def on_draw(self):

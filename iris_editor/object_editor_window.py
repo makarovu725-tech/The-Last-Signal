@@ -82,8 +82,6 @@ class ObjectEditorWindow(QWidget):
             y += 1
 
 
-
-
 def main():
     app = QApplication(sys.argv)
     window = ObjectEditorWindow(app)

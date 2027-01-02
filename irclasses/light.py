@@ -10,6 +10,8 @@ class CurcleLight(Light):
     """Свет шаром"""
     editor_transcription: str = 'Обычный свет наследуемый от arcade.future.light.Light'
     editor_fields: dict[str, callable] = {}
+    editor_tags = {'color': 'color',
+                   'mode': ['soft', 'hard']}
 
     def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
         super().__init__(center_x, center_y, radius, color, mode)
@@ -87,6 +89,8 @@ class SpotLight:
                               'steps': lambda arg: setattr(self, 'steps', str_to_int(arg)),
                               'color': lambda arg: setattr(self, 'color', arg),
                               'mode': lambda arg: setattr(self, 'mode', arg)}
+        self.editor_tags = {'color': 'color',
+                            'mode': ['soft', 'hard']}
 
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits

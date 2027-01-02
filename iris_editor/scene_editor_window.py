@@ -7,7 +7,7 @@ import sys
 
 
 class SceneEditor(QWidget):
-    selected = pyqtSignal(arcade.Sprite)
+    selected = pyqtSignal(object)
 
     def __init__(self, app):
         super().__init__()
@@ -79,6 +79,7 @@ class SceneEditor(QWidget):
         player_button.clicked.connect(
             lambda checked=False, arg=scene.player: self.selected.emit(arg)
         )
+        player_button.setMinimumSize(400, 30)
         self.layout.addWidget(player_button)
         self.scene_buttons.append(player_button)
 
@@ -92,6 +93,7 @@ class SceneEditor(QWidget):
         ):
             for obj in objects:
                 button = QPushButton(obj.entity_name)
+                button.setMinimumSize(400, 30)
                 button.clicked.connect(
                     lambda checked=False, arg=obj: self.selected.emit(arg)
                 )
