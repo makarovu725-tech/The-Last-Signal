@@ -6,12 +6,12 @@ import arcade
 from arcade.future.light import *
 
 
+@dataclass
 class CurcleLight(Light):
     """Свет шаром"""
     editor_transcription: str = 'Обычный свет наследуемый от arcade.future.light.Light'
-    editor_fields: dict[str, callable] = {}
-    editor_tags = {'color': 'color',
-                   'mode': ['soft', 'hard']}
+    editor_fields: dict[str, callable] = None
+    editor_tags = None
 
     def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
         super().__init__(center_x, center_y, radius, color, mode)
@@ -22,6 +22,7 @@ class CurcleLight(Light):
                               'radius': lambda arg: setattr(self, 'radius', str_to_float(arg)),
                               'color': lambda arg: setattr(self, 'color', str_to_int_tuple(arg)),
                               'mode': lambda arg: setattr(self, 'mode', arg),}
+        self.editor_tags = {'color': 'color', 'mode': ['soft', 'hard']}
 
     def from_json(self, json: dict) -> None:
         self.center_x = json.get("center_x", 0)
@@ -40,6 +41,22 @@ class CurcleLight(Light):
             "mode": self.mode
             }
         return d
+
+    @property
+    def center_x(self):
+        return self.position[0]
+
+    @center_x.setter
+    def center_x(self, value):
+        self.position = (value, self.position[1])
+
+    @property
+    def center_y(self):
+        return self.position[1]
+
+    @center_y.setter
+    def center_y(self, value):
+        self.position = (self.position[0], value)
 
 
 class SubSpotLight(Light):

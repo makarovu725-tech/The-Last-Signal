@@ -53,6 +53,8 @@ def init() -> None:
     SCENE_EDITOR.enemy_action.triggered.connect(SceneEditorModule.add_enemy_to_scene)
     SCENE_EDITOR.sprite_action.triggered.connect(SceneEditorModule.add_sprite_to_scene)
     SCENE_EDITOR.wall_action.triggered.connect(SceneEditorModule.add_wall_to_scene)
+    SCENE_EDITOR.light_action.triggered.connect(SceneEditorModule.add_light_to_scene)
+    SCENE_EDITOR.spot_light_action.triggered.connect(SceneEditorModule.add_spot_light_to_scene)
     SceneEditorModule.update.connect(SCENE_EDITOR.setup)
 
     OBJECT_EDITOR = ObjectEditorWindow(APP)

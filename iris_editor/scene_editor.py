@@ -2,9 +2,6 @@ from irclasses.scene import *
 from irclasses.entities import *
 
 from libs.signal import *
-
-import copy
-
 import arcade
 
 scene: Scene = None
@@ -23,6 +20,33 @@ def add_sprite_to_scene() -> None:
         sprite = get_sprite("assets/images/no_texture.png")
         sprite.entity_name = "NewSprite"
         scene.sprites.append(sprite)
+    update.emit(scene)
+
+
+def add_sprite_to_scene() -> None:
+    global scene
+    if scene:
+        sprite = get_sprite("assets/images/no_texture.png")
+        sprite.entity_name = "NewSprite"
+        scene.sprites.append(sprite)
+    update.emit(scene)
+
+
+def add_light_to_scene() -> None:
+    global scene
+    if scene:
+        light = CurcleLight()
+        light.entity_name = "CurcleLight"
+        scene.lights.append(light)
+    update.emit(scene)
+
+
+def add_spot_light_to_scene() -> None:
+    global scene
+    if scene:
+        light = SpotLight()
+        light.entity_name = "SpotLight"
+        scene.lights.append(light)
     update.emit(scene)
 
 
