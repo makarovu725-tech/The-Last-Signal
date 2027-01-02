@@ -1,5 +1,6 @@
 from dataclasses import dataclass, fields
 from libs.arcade_cache_list import *
+from libs.classes_converter import *
 
 import arcade
 from arcade.future.light import *
@@ -7,9 +8,18 @@ from arcade.future.light import *
 
 class CurcleLight(Light):
     """Свет шаром"""
+    editor_transcription: str = 'Обычный свет наследуемый от arcade.future.light.Light'
+    editor_fields: dict[str, callable] = {}
+
     def __init__(self, center_x=0, center_y=0, radius=50.0, color=arcade.color.WHITE, mode='soft', entity_name="CurcleLight"):
         super().__init__(center_x, center_y, radius, color, mode)
         self.entity_name = entity_name
+        self.editor_fields = {'entity_name': lambda arg: setattr(self, 'entity_name', arg),
+                              'center_x': lambda arg: setattr(self, 'center_x', str_to_float(arg)),
+                              'center_y': lambda arg: setattr(self, 'center_y', str_to_float(arg)),
+                              'radius': lambda arg: setattr(self, 'radius', str_to_float(arg)),
+                              'color': lambda arg: setattr(self, 'color', arg),
+                              'mode': lambda arg: setattr(self, 'mode', arg),}
 
     def from_json(self, json: dict) -> None:
         self.center_x = json.get("center_x", 0)
@@ -51,6 +61,8 @@ class SpotLight:
     color = arcade.color.WHITE
     mode = 'soft'
     entity_name = "SpotLight"
+    editor_transcription: str = 'SpotLight - сложный конусообразный свет'
+    editor_fields: dict[str, callable] = None
 
     _cache_fields = {
         "start_x", "start_y",
@@ -65,6 +77,16 @@ class SpotLight:
         self._changet_steps: bool = False
         self.changet = Signal()
         self._recalculare_cache()
+        self.editor_fields = {'entity_name': lambda arg: setattr(self, 'entity_name', arg),
+                              'start_x': lambda arg: setattr(self, 'start_x', str_to_float(arg)),
+                              'start_y': lambda arg: setattr(self, 'start_y', str_to_float(arg)),
+                              'end_x': lambda arg: setattr(self, 'end_x', str_to_float(arg)),
+                              'end_y': lambda arg: setattr(self, 'end_y', str_to_float(arg)),
+                              'start_radius': lambda arg: setattr(self, 'start_radius', str_to_float(arg)),
+                              'end_radius': lambda arg: setattr(self, 'end_radius', str_to_float(arg)),
+                              'steps': lambda arg: setattr(self, 'steps', str_to_int(arg)),
+                              'color': lambda arg: setattr(self, 'color', arg),
+                              'mode': lambda arg: setattr(self, 'mode', arg)}
 
     def _recalculare_cache(self, length: int = 10):
         characters = string.ascii_letters + string.digits

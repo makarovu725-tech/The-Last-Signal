@@ -12,6 +12,7 @@ class IrisObject(arcade.Sprite):
     """Базовый объект"""
     editor_transcription: str = 'IrisObject - Простой обьект наследуемый от arcade.Sprite. Реализует z_index, entity_name и загрузку/сохранение json'
     editor_fields: dict[str, callable] = {}
+    editor_tags: dict[str, str] = {'texture': 'texture'}
 
     _cache_fields = {
         "start_x", "start_y",

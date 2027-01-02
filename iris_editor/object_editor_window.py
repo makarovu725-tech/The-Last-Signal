@@ -69,7 +69,7 @@ class ObjectEditorWindow(QWidget):
             line.show()
             self.buttons.append(line)
 
-            if field_name == 'texture':
+            if field_name in obj.editor_tags and obj.editor_tags[field_name] == 'texture':
                 line.setText(str(getattr(obj, field_name).file_path))
                 line.resize(400 - 100, line.height())
                 texture_btn = QPushButton('Выбрать', parent=self)

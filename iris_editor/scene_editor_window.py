@@ -1,6 +1,6 @@
 """Окно для редактирования сцены"""
-from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QToolButton, QMenu
-from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QToolButton, QMenu, QScrollArea, QVBoxLayout
+from PyQt6.QtCore import pyqtSignal, Qt
 from irclasses.scene import *
 import arcade
 import sys
@@ -23,6 +23,20 @@ class SceneEditor(QWidget):
 
         self.resize(400, height // 2)
         self.move(0, 0)
+
+        self.scroll_area = QScrollArea(parent=self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.resize(400, self.height() - 30)
+        self.scroll_area.move(0, 30)
+
+        self.content = QWidget()
+        self.layout = QVBoxLayout(self.content)
+
+        self.layout.setSpacing(2)
+        self.layout.setContentsMargins(0, 0, 0, 0)
+        self.layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        self.scroll_area.setWidget(self.content)
 
         # Удалить текущий спрайт
         self.del_btn = QPushButton("Удалить текущий спрайт", parent=self)
@@ -53,51 +67,37 @@ class SceneEditor(QWidget):
 
     def setup(self, scene: Scene):
         print(f'SceneEditorWindow;:setup;:')
+        print('SceneEditorWindow;:setup;:')
+
         # Очищаем старые кнопки
         for button in self.scene_buttons:
             button.deleteLater()
         self.scene_buttons.clear()
 
-        y = 1
-        
         # Игрок
-        player_button = QPushButton('Игрок', parent=self)
-        player_button.clicked.connect(lambda checked=False, arg=scene.player: self.selected.emit(arg))
-        player_button.resize(400, player_button.height())
-        player_button.move(0, y * 30)
+        player_button = QPushButton('Игрок')
+        player_button.clicked.connect(
+            lambda checked=False, arg=scene.player: self.selected.emit(arg)
+        )
+        self.layout.addWidget(player_button)
         self.scene_buttons.append(player_button)
-        player_button.show()
-        y += 1
 
-        # Враги
-        for enemy in scene.enemys:
-            enemy_button = QPushButton(enemy.entity_name, parent=self)
-            enemy_button.clicked.connect(lambda checked=False, arg=enemy: self.selected.emit(arg))
-            enemy_button.resize(400, enemy_button.height())
-            enemy_button.move(0, y * 30)
-            self.scene_buttons.append(enemy_button)
-            enemy_button.show()
-            y += 1
+        # Остальные объекты
+        for objects in (
+            scene.enemys,
+            scene.sprites,
+            scene.walls,
+            scene.lights,
+            scene.spot_lights
+        ):
+            for obj in objects:
+                button = QPushButton(obj.entity_name)
+                button.clicked.connect(
+                    lambda checked=False, arg=obj: self.selected.emit(arg)
+                )
 
-        # Спрайты
-        for sprite in scene.sprites:
-            sprite_button = QPushButton(sprite.entity_name, parent=self)
-            sprite_button.clicked.connect(lambda checked=False, arg=sprite: self.selected.emit(arg))
-            sprite_button.resize(400, sprite_button.height())
-            sprite_button.move(0, y * 30)
-            self.scene_buttons.append(sprite_button)
-            sprite_button.show()
-            y += 1
-
-        # Стены
-        for wall in scene.walls:
-            wall_button = QPushButton(wall.entity_name, parent=self)
-            wall_button.clicked.connect(lambda checked=False, arg=wall: self.selected.emit(arg))
-            wall_button.resize(400, wall_button.height())
-            wall_button.move(0, y * 30)
-            self.scene_buttons.append(wall_button)
-            wall_button.show()
-            y += 1
+                self.layout.addWidget(button)
+                self.scene_buttons.append(button)
 
 
 def main():
