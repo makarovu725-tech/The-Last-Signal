@@ -10,8 +10,10 @@ scene: Scene = None
 is_on_ground_for_player = True
 velocity_y = 0
 
+
 def init():
     pass
+
 
 def update(delta_time):
     global velocity_y, is_on_ground_for_player
