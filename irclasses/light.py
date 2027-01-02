@@ -20,7 +20,7 @@ class CurcleLight(Light):
                               'center_x': lambda arg: setattr(self, 'center_x', str_to_float(arg)),
                               'center_y': lambda arg: setattr(self, 'center_y', str_to_float(arg)),
                               'radius': lambda arg: setattr(self, 'radius', str_to_float(arg)),
-                              'color': lambda arg: setattr(self, 'color', arg),
+                              'color': lambda arg: setattr(self, 'color', str_to_int_tuple(arg)),
                               'mode': lambda arg: setattr(self, 'mode', arg),}
 
     def from_json(self, json: dict) -> None:
