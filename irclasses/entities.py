@@ -85,6 +85,7 @@ class Player(Entity):
         super().__init__(path_or_texture, scale, center_x, center_y, angle, entity_name, z_index, **kwargs)
         self.health = health
         self.max_health = max_health
+        self.weapon = None
 
     def take_damage(self, damage):
         self.health = max(0, self.health - damage)

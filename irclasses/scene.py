@@ -95,6 +95,15 @@ class Scene:
         self.player.from_json(d['player'])
         self.player_list.append(self.player)
 
+        #Оружие
+        self.player.weapon = Weapon(
+        owner=self.player,
+        bullets=self.bullets,
+        bullet_texture="assets/images/bullets/bullet.png",
+        bullet_speed=1000,
+        damage=30,
+        fire_rate=5)
+
         # Стандартные спрайты
         if 'sprites' in d.keys():
             for json_sprite in d['sprites']:
