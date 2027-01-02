@@ -138,4 +138,12 @@ class Bullet(Entity):
             #Получаем текущую скорость
             self.velocity_x = direction_x * self.speed
             self.velocity_y = direction_y * self.speed
+
+    def update(self, delta_time):
+        self.center_x = self.center_x + self.velocity_x * delta_time
+        self.center_y = self.center_y + self.velocity_y * delta_time
+        self.lifetime -= delta_time
+        if self.lifetime <= 0: 
+            self.remove_from_sprite_lists()
+
         
