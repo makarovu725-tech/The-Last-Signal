@@ -87,7 +87,7 @@ class SpotLight:
                               'start_radius': lambda arg: setattr(self, 'start_radius', str_to_float(arg)),
                               'end_radius': lambda arg: setattr(self, 'end_radius', str_to_float(arg)),
                               'steps': lambda arg: setattr(self, 'steps', str_to_int(arg)),
-                              'color': lambda arg: setattr(self, 'color', arg),
+                              'color': lambda arg: setattr(self, 'color', str_to_int_tuple(arg)),
                               'mode': lambda arg: setattr(self, 'mode', arg)}
         self.editor_tags = {'color': 'color',
                             'mode': ['soft', 'hard']}

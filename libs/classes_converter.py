@@ -15,16 +15,10 @@ def str_to_float(string: str) -> float:
 
 
 def str_to_int_arr(string: str) -> tuple:
-    arr = []
-    for symbol in string.split(','):
-        if symbol.isdigit():
-            arr.append(int(symbol))
-    return arr
+    string = string.strip().strip("()[]")
+    return list(int(value.strip()) for value in string.split(","))
 
 
 def str_to_int_tuple(string: str) -> tuple:
-    arr = []
-    for symbol in string.split(','):
-        if symbol.isdigit():
-            arr.append(int(symbol))
-    return tuple(arr)
+    string = string.strip().strip("()[]")
+    return tuple(int(value.strip()) for value in string.split(","))
