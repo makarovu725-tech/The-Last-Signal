@@ -1,6 +1,7 @@
 from irclasses.entities import *
 from irclasses.light import *
 from libs.arcade_cache_list import *
+from irclasses.weapon import Weapon
 
 from dataclasses import dataclass
 from pathlib import Path
